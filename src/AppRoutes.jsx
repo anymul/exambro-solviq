@@ -24,7 +24,7 @@ import NotFound from './pages/NotFound.jsx';
 export default function AppRoutes() {
   return (
     <Routes>
-      {/* Main ENEVOR LABS Landing Page */}
+      {/* Main Enevor Labs Landing Page */}
       <Route path="/" element={<App />} />
 
       {/* Flagship Product Pages */}

@@ -3,17 +3,17 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
 export default function SEO({ 
-    title = "ENEVOR LABS | Building the Intelligence Layer for Student Evaluation", 
-    description = "ENEVOR LABS builds AI-powered tools that make learning measurable, exam preparation precise, and outcomes predictable. Stop guessing. Start engineering your success.", 
-    keywords = "ENEVOR LABS, AI educational tools, student evaluation, exam preparation, learning analytics, EdTech India, CoachOne, PrepOne", 
+    title = "Enevor Labs | Building the Intelligence Layer That Closes the Learning Loop", 
+    description = "Enevor Labs builds AI-powered tools that make learning measurable, exam preparation precise, and outcomes predictable. Stop guessing. Start engineering your success.", 
+    keywords = "Enevor Labs, AI educational tools, student evaluation, exam preparation, learning analytics, EdTech India, CoachOne, PrepOne", 
     canonicalUrl = "https://enevorlabs.com/", 
     ogImage = "https://enevorlabs.com/social-banner.jpg",
     ogType = "website",
     schema = null,
-    author = "ENEVOR LABS Pvt. Ltd.",
+    author = "Enevor Labs Pvt. Ltd.",
     robots = "index, follow"
 }) {
-    const siteName = "ENEVOR LABS";
+    const siteName = "Enevor Labs";
     const schemas = Array.isArray(schema) ? schema.filter(Boolean) : (schema ? [schema] : []);
 
     return (

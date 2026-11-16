@@ -172,7 +172,7 @@ export default function Navbar({ theme = 'dark' }) {
                 className={`md:hidden fixed inset-0 bg-[#0b1413] text-white z-[110] transform transition-transform duration-300 ease-in-out flex flex-col ${mobileMenuOpen ? 'translate-y-0' : '-translate-y-full'}`}
             >
                 <div className="flex justify-between items-center px-5 py-4 border-b border-white/10">
-                    <Link to="/" onClick={() => setMobileMenuOpen(false)} aria-label="ENEVOR LABS home">
+                    <Link to="/" onClick={() => setMobileMenuOpen(false)} aria-label="Enevor Labs home">
                         <Logo onDark className="h-8 w-auto" />
                     </Link>
                     <button

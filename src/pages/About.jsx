@@ -131,12 +131,12 @@ function useScrollChoreography(rootRef) {
 const Hero = () => (
   <section className="co-sheet text-white overflow-hidden pt-28 pb-20 lg:pt-40 lg:pb-28">
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <p className="co-note text-xl text-[#ffd84d] mb-3 inline-block co-fade">About ENEVOR LABS</p>
+      <p className="co-note text-xl text-[#ffd84d] mb-3 inline-block co-fade">About Enevor Labs</p>
       <h1 className="font-display text-5xl md:text-7xl leading-[1.04] co-fade" style={{ '--d': '100ms' }}>
         Students work hard. Almost no one tells them what to fix.
       </h1>
       <p className="font-body text-lg md:text-xl text-teal-50/90 mt-8 max-w-2xl leading-relaxed co-fade" style={{ '--d': '250ms' }}>
-        ENEVOR LABS builds PrepOne for students and CoachOne for coaching institutes. Both close the loop between practice and feedback, the part of learning that classrooms rarely have time for.
+        Enevor Labs builds PrepOne for students and CoachOne for coaching institutes. Both close the loop between practice and feedback, the part of learning that classrooms rarely have time for.
       </p>
     </div>
   </section>
@@ -173,7 +173,7 @@ const Story = () => (
               They were not short of teaching. What they lacked was a learning loop: practise, find out exactly what went wrong, fix it, and try again. A coaching class of a hundred cannot give each student that kind of one-to-one attention, however good the teacher is.
             </p>
             <p>
-              So we started ENEVOR LABS to build it: tools that check a student's actual work, explain where the marks went, and say what to practise next. We began in Bihar, and we are building for all of India.
+              So we started Enevor Labs to build it: tools that check a student's actual work, explain where the marks went, and say what to practise next. We began in Bihar, and we are building for all of India.
             </p>
           </div>
         </div>
@@ -306,10 +306,10 @@ const FOUNDERS = [
     name: 'Anmol Kumar',
     role: 'Co-founder & CEO',
     photo: anmol,
-    alt: 'Anmol Kumar, co-founder and CEO of ENEVOR LABS',
+    alt: 'Anmol Kumar, co-founder and CEO of Enevor Labs',
     bio: [
       'Anmol is an IIT Gandhinagar alumnus in Mechanical Engineering who saw first-hand the gap between raw effort and measurable results in the Indian education system.',
-      'With a background in full-stack development and AI engineering, Anmol leads the product and the technology behind ENEVOR LABS: evaluation that is instant, fair and tells a student what to do next.'
+      'With a background in full-stack development and AI engineering, Anmol leads the product and the technology behind Enevor Labs: evaluation that is instant, fair and tells a student what to do next.'
     ],
     link: 'https://www.linkedin.com/in/anmolkumariitgn/'
   },
@@ -317,10 +317,10 @@ const FOUNDERS = [
     name: 'Abhinav Kumar',
     role: 'Co-founder, Operations',
     photo: abhinav,
-    alt: 'Abhinav Kumar, co-founder of ENEVOR LABS',
+    alt: 'Abhinav Kumar, co-founder of Enevor Labs',
     bio: [
       'Abhinav is an IIT Gandhinagar alumnus in Chemical Engineering. The problem that pulled Abhinav in is the root of it: students who never get a chance to fix their fundamentals, and so keep losing marks on things they should already know.',
-      'Abhinav loves solving that kind of problem with technology, and runs operations at ENEVOR LABS, from working with institutes to making sure what we build works for the students and teachers who use it.'
+      'Abhinav loves solving that kind of problem with technology, and runs operations at Enevor Labs, from working with institutes to making sure what we build works for the students and teachers who use it.'
     ]
   }
 ];
@@ -328,7 +328,7 @@ const FOUNDERS = [
 const FounderSection = () => (
   <section className="bg-white py-20 lg:py-28 overflow-hidden">
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 className="font-display text-3xl md:text-5xl leading-[1.08] text-[#032b2e] max-w-3xl">The people behind ENEVOR LABS</h2>
+      <h2 className="font-display text-3xl md:text-5xl leading-[1.08] text-[#032b2e] max-w-3xl">The people behind Enevor Labs</h2>
       <p className="mt-5 text-base md:text-lg text-gray-600 max-w-2xl leading-relaxed">
         Two IIT Gandhinagar alumni from Bihar, who met on campus and kept coming back to the same problem.
       </p>
@@ -429,9 +429,9 @@ export default function About() {
   return (
     <div ref={rootRef} className="min-h-screen bg-white font-body selection:bg-[#01696f] selection:text-white">
       <SEO
-        title="About ENEVOR LABS | PrepOne and CoachOne, Learning Feedback for Bihar and India"
-        description="ENEVOR LABS builds PrepOne for students and CoachOne for coaching institutes, closing the practice and feedback loop that large classes cannot give. Started in Bihar, built for India."
-        keywords="About ENEVOR LABS, ENEVOR LABS, IIT Gandhinagar EdTech, AI exam prep India, Anmol Kumar ENEVOR LABS"
+        title="About Enevor Labs | PrepOne and CoachOne, Learning Feedback for Bihar and India"
+        description="Enevor Labs builds PrepOne for students and CoachOne for coaching institutes, closing the practice and feedback loop that large classes cannot give. Started in Bihar, built for India."
+        keywords="About Enevor Labs, Enevor Labs, IIT Gandhinagar EdTech, AI exam prep India, Anmol Kumar Enevor Labs"
         canonicalUrl="https://enevorlabs.com/about"
         schema={[
           ENEVOR_ORGANIZATION_SCHEMA,
@@ -440,15 +440,15 @@ export default function About() {
             "@type": "AboutPage",
             "@id": "https://enevorlabs.com/about#webpage",
             "url": "https://enevorlabs.com/about",
-            "name": "About ENEVOR LABS",
-            "description": "ENEVOR LABS is an educational technology company born out of IIT Gandhinagar, building the intelligence layer for student evaluation and coaching institute management.",
+            "name": "About Enevor Labs",
+            "description": "Enevor Labs is an educational technology company born out of IIT Gandhinagar, building the intelligence layer that closes the learning loop for students and coaching institutes.",
             "mainEntity": {
               "@id": "https://enevorlabs.com/#organization"
             }
           },
           buildBreadcrumbSchema([
             { name: 'Home', url: '/' },
-            { name: 'About ENEVOR LABS', url: '/about' }
+            { name: 'About Enevor Labs', url: '/about' }
           ])
         ]}
       />

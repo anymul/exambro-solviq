@@ -13,8 +13,8 @@ export default function TermsOfService() {
     return (
         <div className="min-h-screen bg-[#F8F9FC] font-body selection:bg-[#4F46E5] selection:text-white">
             <SEO
-                title="Terms of Service | ENEVOR LABS Pvt. Ltd."
-                description="Read the terms and conditions for using ENEVOR LABS platforms including PrepOne and CoachOne."
+                title="Terms of Service | Enevor Labs Pvt. Ltd."
+                description="Read the terms and conditions for using Enevor Labs platforms including PrepOne and CoachOne."
                 canonicalUrl="https://enevorlabs.com/terms-of-service"
                 schema={[
                     buildBreadcrumbSchema([
@@ -32,7 +32,7 @@ export default function TermsOfService() {
                         <Scale className="w-8 h-8" />
                     </div>
                     <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">Terms of Service</h1>
-                    <p className="text-gray-400 text-lg">ENEVOR LABS Pvt. Ltd.</p>
+                    <p className="text-gray-400 text-lg">Enevor Labs Pvt. Ltd.</p>
                 </div>
             </div>
 
@@ -64,7 +64,7 @@ export default function TermsOfService() {
                         <div className="space-y-10 animate-fade-in">
                             <div className="mb-10">
                                 <h2 className="font-display text-3xl font-bold text-[#0F172A] mb-2">Terms of Service — PrepOne</h2>
-                                <p className="text-gray-600"><strong>Company:</strong> ENEVOR LABS Pvt. Ltd.</p>
+                                <p className="text-gray-600"><strong>Company:</strong> Enevor Labs Pvt. Ltd.</p>
                                 <p className="text-gray-600"><strong>Product:</strong> PrepOne (<a href={PREPONE_PLAY_STORE_URL} target="_blank" rel="noreferrer" className="text-indigo-600 hover:underline">Mobile Application</a>)</p>
                                 <p className="text-gray-600"><strong>Effective Date:</strong> June 14, 2026</p>
                                 <p className="text-gray-600"><strong>Last Updated:</strong> June 14, 2026</p>
@@ -74,7 +74,7 @@ export default function TermsOfService() {
 
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">1. Acceptance of Terms</h3>
-                                <p className="mb-3">These Terms of Service ("Terms") constitute a legally binding agreement between you ("User," "you") and <strong>ENEVOR LABS Pvt. Ltd.</strong> ("Company," "we," "us"), a private limited company incorporated under the Companies Act, 2013, with its registered office in Gandhinagar, Gujarat, India.</p>
+                                <p className="mb-3">These Terms of Service ("Terms") constitute a legally binding agreement between you ("User," "you") and <strong>Enevor Labs Pvt. Ltd.</strong> ("Company," "we," "us"), a private limited company incorporated under the Companies Act, 2013, with its registered office in Siwan, Bihar, India.</p>
                                 <p>By downloading, installing, registering, or using the <a href={PREPONE_PLAY_STORE_URL} target="_blank" rel="noreferrer" className="text-indigo-600 hover:underline"><strong>PrepOne</strong> mobile application</a>, you confirm that you have read, understood, and agree to be bound by these Terms and our Privacy Policy. If you do not agree, do not use the App.</p>
                             </section>
 
@@ -166,7 +166,7 @@ export default function TermsOfService() {
 
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">7. Intellectual Property</h3>
-                                <p className="mb-3">All content on PrepOne — including but not limited to question banks, AI-generated feedback, adaptive algorithms, UI/UX design, logos, and study materials — is the exclusive intellectual property of <strong>ENEVOR LABS Pvt. Ltd.</strong> and is protected under the Copyright Act, 1957 and other applicable laws.</p>
+                                <p className="mb-3">All content on PrepOne — including but not limited to question banks, AI-generated feedback, adaptive algorithms, UI/UX design, logos, and study materials — is the exclusive intellectual property of <strong>Enevor Labs Pvt. Ltd.</strong> and is protected under the Copyright Act, 1957 and other applicable laws.</p>
                                 <p>You are granted a <strong>limited, non-exclusive, non-transferable, revocable license</strong> to access and use PrepOne content solely for personal exam preparation during your active subscription period. No other rights are granted.</p>
                             </section>
 
@@ -177,7 +177,7 @@ export default function TermsOfService() {
                                 <p className="mb-2">When you submit answer text, images, or queries to PrepOne:</p>
                                 <ul className="space-y-2 pl-5 list-disc text-gray-700">
                                     <li>You retain ownership of your original content.</li>
-                                    <li>You grant ENEVOR LABS Pvt. Ltd. a non-exclusive, royalty-free license to process, store, and use such content solely to provide evaluation services and improve platform functionality.</li>
+                                    <li>You grant Enevor Labs Pvt. Ltd. a non-exclusive, royalty-free license to process, store, and use such content solely to provide evaluation services and improve platform functionality.</li>
                                     <li>You must not submit copyrighted material belonging to others without authorization.</li>
                                 </ul>
                             </section>
@@ -228,7 +228,7 @@ export default function TermsOfService() {
 
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">13. Indemnification</h3>
-                                <p>You agree to indemnify and hold harmless ENEVOR LABS Pvt. Ltd., its directors, employees, and partners from any claims, damages, or expenses (including legal fees) arising from: (a) your use of PrepOne; (b) your violation of these Terms; or (c) your violation of any third-party rights.</p>
+                                <p>You agree to indemnify and hold harmless Enevor Labs Pvt. Ltd., its directors, employees, and partners from any claims, damages, or expenses (including legal fees) arising from: (a) your use of PrepOne; (b) your violation of these Terms; or (c) your violation of any third-party rights.</p>
                             </section>
 
                             <hr className="border-gray-200" />
@@ -238,8 +238,8 @@ export default function TermsOfService() {
                                 <ul className="space-y-2 pl-5 list-disc text-gray-700">
                                     <li>These Terms are governed by the laws of India.</li>
                                     <li>Any disputes shall first be attempted to be resolved through mutual negotiation within 30 days.</li>
-                                    <li>If unresolved, disputes shall be subject to <strong>binding arbitration</strong> under the Arbitration and Conciliation Act, 1996, with the seat of arbitration in <strong>Ahmedabad, Gujarat</strong>.</li>
-                                    <li>Courts in <strong>Gandhinagar/Ahmedabad, Gujarat</strong> shall have exclusive jurisdiction for matters not subject to arbitration.</li>
+                                    <li>If unresolved, disputes shall be subject to <strong>binding arbitration</strong> under the Arbitration and Conciliation Act, 1996, with the seat of arbitration in <strong>Siwan, Bihar</strong>.</li>
+                                    <li>Courts in <strong>Siwan, Bihar</strong> shall have exclusive jurisdiction for matters not subject to arbitration.</li>
                                 </ul>
                             </section>
 
@@ -255,14 +255,14 @@ export default function TermsOfService() {
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">16. Contact Us</h3>
                                 <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                                    <p className="font-bold text-[#0F172A]">ENEVOR LABS Pvt. Ltd.</p>
-                                    <p className="text-gray-600 mb-4">Gandhinagar, Gujarat, India</p>
+                                    <p className="font-bold text-[#0F172A]">Enevor Labs Pvt. Ltd.</p>
+                                    <p className="text-gray-600 mb-4">Siwan, Bihar, India</p>
                                     <p className="text-gray-600"><strong>Email:</strong> <a href="mailto:support@enevorlabs.com" className="text-indigo-600 hover:underline">support@enevorlabs.com</a></p>
                                     <p className="text-gray-600"><strong>Grievance Officer Email:</strong> <a href="mailto:support@enevorlabs.com" className="text-indigo-600 hover:underline">support@enevorlabs.com</a></p>
                                 </div>
                             </section>
 
-                            <p className="text-sm text-gray-400 mt-8 text-center italic">© 2026 ENEVOR LABS Pvt. Ltd. All rights reserved.</p>
+                            <p className="text-sm text-gray-400 mt-8 text-center italic">© 2026 Enevor Labs Pvt. Ltd. All rights reserved.</p>
                         </div>
                     )}
 
@@ -273,7 +273,7 @@ export default function TermsOfService() {
                         <div className="space-y-10 animate-fade-in">
                             <div className="mb-10">
                                 <h2 className="font-display text-3xl font-bold text-[#0F172A] mb-2">Terms of Service — CoachOne</h2>
-                                <p className="text-gray-600"><strong>Company:</strong> ENEVOR LABS Pvt. Ltd.</p>
+                                <p className="text-gray-600"><strong>Company:</strong> Enevor Labs Pvt. Ltd.</p>
                                 <p className="text-gray-600"><strong>Product:</strong> CoachOne (Coaching Institute Management Platform)</p>
                                 <p className="text-gray-600"><strong>Effective Date:</strong> June 14, 2026</p>
                                 <p className="text-gray-600"><strong>Last Updated:</strong> June 14, 2026</p>
@@ -283,7 +283,7 @@ export default function TermsOfService() {
 
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">1. Acceptance of Terms</h3>
-                                <p className="mb-3">These Terms of Service ("Terms") form a legally binding agreement between <strong>ENEVOR LABS Pvt. Ltd.</strong> ("Company," "we," "us") and the coaching institute, its authorized representatives, and any staff accessing the CoachOne platform ("Institute," "Client," "you").</p>
+                                <p className="mb-3">These Terms of Service ("Terms") form a legally binding agreement between <strong>Enevor Labs Pvt. Ltd.</strong> ("Company," "we," "us") and the coaching institute, its authorized representatives, and any staff accessing the CoachOne platform ("Institute," "Client," "you").</p>
                                 <p>By registering for, accessing, or using <strong>CoachOne</strong>, you represent that you are authorized to bind your organization to these Terms and that your organization agrees to comply with them in full.</p>
                             </section>
 
@@ -361,7 +361,7 @@ export default function TermsOfService() {
                                     <li><strong>Lawful Use Only:</strong> Use CoachOne exclusively for legitimate institute management and educational purposes</li>
                                     <li><strong>Compliance:</strong> Comply with all applicable laws including DPDPA 2023, the RTE Act, and any state-level regulations governing educational institutions</li>
                                     <li><strong>Security:</strong> Maintain strong passwords, enable MFA, and restrict platform access to authorized personnel only</li>
-                                    <li><strong>Breach Notification:</strong> Notify ENEVOR LABS immediately at <strong>support@enevorlabs.com</strong> if you suspect unauthorized access to your CoachOne account or student data</li>
+                                    <li><strong>Breach Notification:</strong> Notify Enevor Labs immediately at <strong>support@enevorlabs.com</strong> if you suspect unauthorized access to your CoachOne account or student data</li>
                                 </ul>
                             </section>
 
@@ -386,13 +386,13 @@ export default function TermsOfService() {
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-4">7. Intellectual Property</h3>
 
                                 <h4 className="font-bold text-[#0F172A] text-lg mb-2">7.1 Platform IP</h4>
-                                <p className="mb-6">All platform technology, software, AI models, UI/UX, brand assets, and documentation are the exclusive intellectual property of <strong>ENEVOR LABS Pvt. Ltd.</strong> You are granted a limited, non-exclusive, non-transferable license to use CoachOne during your active subscription period.</p>
+                                <p className="mb-6">All platform technology, software, AI models, UI/UX, brand assets, and documentation are the exclusive intellectual property of <strong>Enevor Labs Pvt. Ltd.</strong> You are granted a limited, non-exclusive, non-transferable license to use CoachOne during your active subscription period.</p>
 
                                 <h4 className="font-bold text-[#0F172A] text-lg mb-2">7.2 Institute Content</h4>
                                 <ul className="space-y-2 pl-5 list-disc text-gray-700">
                                     <li>Question papers created using CoachOne's tools remain the intellectual property of the <strong>institute</strong>, subject to the following:
                                         <ul className="list-disc pl-5 mt-2">
-                                            <li>ENEVOR LABS may use anonymized, aggregated patterns from generated questions to improve platform AI features, unless the institute opts out in writing.</li>
+                                            <li>Enevor Labs may use anonymized, aggregated patterns from generated questions to improve platform AI features, unless the institute opts out in writing.</li>
                                         </ul>
                                     </li>
                                     <li>Student academic data entered into the platform belongs to the <strong>institute and respective students</strong>.</li>
@@ -417,11 +417,11 @@ export default function TermsOfService() {
 
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">9. Data Processing Agreement</h3>
-                                <p className="mb-2">By accepting these Terms, the institute also enters into a <strong>Data Processing Agreement (DPA)</strong> with ENEVOR LABS Pvt. Ltd., under which:</p>
+                                <p className="mb-2">By accepting these Terms, the institute also enters into a <strong>Data Processing Agreement (DPA)</strong> with Enevor Labs Pvt. Ltd., under which:</p>
                                 <ul className="space-y-2 pl-5 list-disc text-gray-700">
-                                    <li>ENEVOR LABS acts as a Data Processor for student and staff personal data</li>
+                                    <li>Enevor Labs acts as a Data Processor for student and staff personal data</li>
                                     <li>The institute acts as the Data Controller/Fiduciary</li>
-                                    <li>ENEVOR LABS shall process personal data only as instructed by the institute and as described in the CoachOne Privacy Policy</li>
+                                    <li>Enevor Labs shall process personal data only as instructed by the institute and as described in the CoachOne Privacy Policy</li>
                                     <li>Full DPA terms are available at <strong>coachone.solviq.in/dpa</strong></li>
                                 </ul>
                             </section>
@@ -449,7 +449,7 @@ export default function TermsOfService() {
 
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">11. Confidentiality</h3>
-                                <p>Both parties agree to maintain strict confidentiality of each other's proprietary information. The institute agrees not to disclose ENEVOR LABS' proprietary technology details, pricing structures, or unreleased feature information. ENEVOR LABS agrees not to disclose institute business data or student records to unauthorized parties.</p>
+                                <p>Both parties agree to maintain strict confidentiality of each other's proprietary information. The institute agrees not to disclose Enevor Labs' proprietary technology details, pricing structures, or unreleased feature information. Enevor Labs agrees not to disclose institute business data or student records to unauthorized parties.</p>
                             </section>
 
                             <hr className="border-gray-200" />
@@ -460,8 +460,8 @@ export default function TermsOfService() {
                                 <h4 className="font-bold text-[#0F172A] text-lg mb-2">12.1 By the Institute</h4>
                                 <p className="mb-4">You may terminate your subscription at any time by providing 30 days' written notice to <strong>support@enevorlabs.com</strong>. You may request a data export within the notice period.</p>
 
-                                <h4 className="font-bold text-[#0F172A] text-lg mb-2">12.2 By ENEVOR LABS</h4>
-                                <p className="mb-4">ENEVOR LABS may terminate or suspend your account:</p>
+                                <h4 className="font-bold text-[#0F172A] text-lg mb-2">12.2 By Enevor Labs</h4>
+                                <p className="mb-4">Enevor Labs may terminate or suspend your account:</p>
                                 <ul className="space-y-2 pl-5 list-disc text-gray-700 mb-4">
                                     <li>Immediately for material violations of these Terms, fraudulent activity, or legal non-compliance</li>
                                     <li>With 30 days' notice for any other reason</li>
@@ -476,8 +476,8 @@ export default function TermsOfService() {
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">13. Limitation of Liability</h3>
                                 <ul className="space-y-2 pl-5 list-disc text-gray-700">
-                                    <li>ENEVOR LABS' aggregate liability to the institute for any claim arising from use of CoachOne shall not exceed the <strong>total fees paid by the institute in the 6 months preceding the claim</strong>.</li>
-                                    <li>ENEVOR LABS is not liable for: loss of student data due to institute-side security failures, incorrect AI evaluations used for official certification decisions, or business losses resulting from platform downtime within the agreed SLA.</li>
+                                    <li>Enevor Labs' aggregate liability to the institute for any claim arising from use of CoachOne shall not exceed the <strong>total fees paid by the institute in the 6 months preceding the claim</strong>.</li>
+                                    <li>Enevor Labs is not liable for: loss of student data due to institute-side security failures, incorrect AI evaluations used for official certification decisions, or business losses resulting from platform downtime within the agreed SLA.</li>
                                     <li>Neither party is liable for indirect, special, or consequential damages.</li>
                                 </ul>
                             </section>
@@ -487,7 +487,7 @@ export default function TermsOfService() {
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">14. Indemnification</h3>
                                 <p className="mb-3">Each party shall indemnify and hold harmless the other from claims arising from: (a) its own breach of these Terms; (b) its violation of applicable law; or (c) its negligence or willful misconduct.</p>
-                                <p>The institute specifically indemnifies ENEVOR LABS against claims arising from the institute's failure to obtain proper consent from students or parents before entering their data into CoachOne.</p>
+                                <p>The institute specifically indemnifies Enevor Labs against claims arising from the institute's failure to obtain proper consent from students or parents before entering their data into CoachOne.</p>
                             </section>
 
                             <hr className="border-gray-200" />
@@ -497,8 +497,8 @@ export default function TermsOfService() {
                                 <ul className="space-y-2 pl-5 list-disc text-gray-700">
                                     <li>These Terms are governed by the laws of India.</li>
                                     <li>Disputes shall first be escalated to senior management of both parties for resolution within 30 days.</li>
-                                    <li>If unresolved, disputes shall be referred to <strong>binding arbitration</strong> under the Arbitration and Conciliation Act, 1996, with seat of arbitration in <strong>Ahmedabad, Gujarat</strong>.</li>
-                                    <li>Courts of <strong>Gandhinagar/Ahmedabad, Gujarat</strong> shall have exclusive jurisdiction for matters not subject to arbitration.</li>
+                                    <li>If unresolved, disputes shall be referred to <strong>binding arbitration</strong> under the Arbitration and Conciliation Act, 1996, with seat of arbitration in <strong>Siwan, Bihar</strong>.</li>
+                                    <li>Courts of <strong>Siwan, Bihar</strong> shall have exclusive jurisdiction for matters not subject to arbitration.</li>
                                 </ul>
                             </section>
 
@@ -506,7 +506,7 @@ export default function TermsOfService() {
 
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">16. Amendments</h3>
-                                <p>ENEVOR LABS may amend these Terms at any time with 30 days' advance notice to institute administrators via email. Continued use after the effective date constitutes acceptance. For Enterprise clients with signed MSAs, contractual terms in the MSA shall prevail over these general Terms.</p>
+                                <p>Enevor Labs may amend these Terms at any time with 30 days' advance notice to institute administrators via email. Continued use after the effective date constitutes acceptance. For Enterprise clients with signed MSAs, contractual terms in the MSA shall prevail over these general Terms.</p>
                             </section>
 
                             <hr className="border-gray-200" />
@@ -514,14 +514,14 @@ export default function TermsOfService() {
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">17. Contact Us</h3>
                                 <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                                    <p className="font-bold text-[#0F172A]">ENEVOR LABS Pvt. Ltd.</p>
-                                    <p className="text-gray-600 mb-4">Gandhinagar, Gujarat, India</p>
+                                    <p className="font-bold text-[#0F172A]">Enevor Labs Pvt. Ltd.</p>
+                                    <p className="text-gray-600 mb-4">Siwan, Bihar, India</p>
                                     <p className="text-gray-600"><strong>Email:</strong> <a href="mailto:support@enevorlabs.com" className="text-amber-600 hover:underline">support@enevorlabs.com</a></p>
                                     <p className="text-gray-600"><strong>Grievance Officer:</strong> <a href="mailto:support@enevorlabs.com" className="text-amber-600 hover:underline">support@enevorlabs.com</a></p>
                                 </div>
                             </section>
 
-                            <p className="text-sm text-gray-400 mt-8 text-center italic">© 2026 ENEVOR LABS Pvt. Ltd. All rights reserved.</p>
+                            <p className="text-sm text-gray-400 mt-8 text-center italic">© 2026 Enevor Labs Pvt. Ltd. All rights reserved.</p>
                         </div>
                     )}
                 </div>

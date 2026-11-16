@@ -8,8 +8,8 @@ export const ENEVOR_ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
   "@id": "https://enevorlabs.com/#organization",
-  "name": "ENEVOR LABS",
-  "legalName": "ENEVOR LABS Pvt. Ltd.",
+  "name": "Enevor Labs",
+  "legalName": "Enevor Labs Private Limited",
   "url": "https://enevorlabs.com",
   "logo": {
     "@type": "ImageObject",
@@ -18,7 +18,7 @@ export const ENEVOR_ORGANIZATION_SCHEMA = {
     "height": "630"
   },
   "image": "https://enevorlabs.com/social-banner.jpg",
-  "description": "ENEVOR LABS builds AI-powered tools that make learning measurable, exam preparation precise, and outcomes predictable for CBSE, Bihar Board students and coaching institutes.",
+  "description": "Enevor Labs builds AI-powered tools that make learning measurable, exam preparation precise, and outcomes predictable for CBSE, Bihar Board students and coaching institutes.",
   "founder": [
     {
       "@type": "Person",
@@ -36,10 +36,16 @@ export const ENEVOR_ORGANIZATION_SCHEMA = {
   ],
   "foundingLocation": {
     "@type": "Place",
-    "name": "IIT Gandhinagar, Gujarat, India"
+    "name": "Siwan, Bihar, India"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Siwan",
+    "addressRegion": "Bihar",
+    "addressCountry": "IN"
   },
   "sameAs": [
-    "https://www.linkedin.com/in/anmolkumariitgn/",
+    "https://www.linkedin.com/company/enevorlabs",
     "https://play.google.com/store/apps/details?id=com.solviq.prepone"
   ],
   "contactPoint": {
@@ -54,8 +60,8 @@ export const ENEVOR_WEBSITE_SCHEMA = {
   "@type": "WebSite",
   "@id": "https://enevorlabs.com/#website",
   "url": "https://enevorlabs.com/",
-  "name": "ENEVOR LABS",
-  "description": "Building the Intelligence Layer for Student Evaluation and Institute Management",
+  "name": "Enevor Labs",
+  "description": "Building the intelligence layer that closes the learning loop",
   "publisher": {
     "@id": "https://enevorlabs.com/#organization"
   }

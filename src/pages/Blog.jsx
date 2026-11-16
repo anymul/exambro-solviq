@@ -210,7 +210,7 @@ export default function SEOBlogHub() {
     return (
         <div className="min-h-screen bg-wash font-body selection:bg-sun selection:text-ink">
             <SEO
-                title="Download CBSE & Bihar Board Class 10 & 12 PYQs, Important Questions | ENEVOR LABS"
+                title="Download CBSE & Bihar Board Class 10 & 12 PYQs, Important Questions | Enevor Labs"
                 description="Free PDF downloads for CBSE and Bihar Board Class 10 & 12 Previous Year Question Papers (PYQs), chapter-wise important questions, and revision notes."
                 keywords="CBSE class 12 PYQ pdf, Bihar board class 12 important questions, BSEB previous year papers, CBSE marking scheme, class 12 revision notes"
                 canonicalUrl="https://enevorlabs.com/blog"

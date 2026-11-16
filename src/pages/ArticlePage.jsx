@@ -38,7 +38,7 @@ export default function DynamicArticlePage() {
             e.preventDefault();
             triggerWarning();
             if (e.clipboardData) {
-                e.clipboardData.setData('text/plain', 'Content protected by ENEVOR LABS PrepOne. Copying is disabled.');
+                e.clipboardData.setData('text/plain', 'Content protected by Enevor Labs PrepOne. Copying is disabled.');
             }
             return false;
         };
@@ -157,7 +157,7 @@ export default function DynamicArticlePage() {
     return (
         <div className="min-h-screen bg-wash font-body selection:bg-sun selection:text-ink">
             <SEO
-                title={`${article.title} | ENEVOR LABS PrepOne`}
+                title={`${article.title} | Enevor Labs PrepOne`}
                 description={article.seoDescription}
                 canonicalUrl={articleUrl}
                 ogImage={article.image}

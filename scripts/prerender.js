@@ -168,7 +168,7 @@ ${sitemapRoutes.map(r => `  <url>
 
   // Step C: Generate Robots.txt with AI Bot Rules
   console.log('🤖 Generating robots.txt with search & AI bot permissions...');
-  const robotsTxt = `# ENEVOR LABS - Robots Configuration
+  const robotsTxt = `# Enevor Labs - Robots Configuration
 # https://enevorlabs.com/
 
 # All standard search crawlers

@@ -1,4 +1,4 @@
-# ENEVOR LABS - Robots Configuration
+# Enevor Labs - Robots Configuration
 # https://enevorlabs.com/
 
 # All standard search crawlers
