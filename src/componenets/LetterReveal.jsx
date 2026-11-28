@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 
-const LetterReveal = ({ text, delay = 0, stagger = 25, className = "", threshold = 0.5 }) => {
+// animate={false} renders plain text: use it for the first headline on a page, so the largest paint
+// does not wait for JavaScript to start the reveal.
+const LetterReveal = ({ text, delay = 0, stagger = 25, className = "", threshold = 0.5, animate = true }) => {
   const [isMounted, setIsMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const containerRef = useRef(null);
@@ -32,6 +34,8 @@ const LetterReveal = ({ text, delay = 0, stagger = 25, className = "", threshold
     const timer = setTimeout(() => setIsMounted(true), delay);
     return () => clearTimeout(timer);
   }, [isVisible, delay]);
+
+  if (!animate) return <span className={className}>{text}</span>;
 
   // Split text while preserving whitespace
   const words = text.split(/(\s+)/);

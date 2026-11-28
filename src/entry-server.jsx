@@ -35,6 +35,11 @@ registerPages({
   StudyHub: byFile('./pages/StudyHub.jsx'),
   PercentageCalculator: byFile('./pages/PercentageCalculator.jsx'),
   Contact: byFile('./pages/Contact.jsx'),
+  ExamDates: byFile('./pages/ExamDates.jsx'),
+  TheoryMarksCalculator: byFile('./pages/TheoryMarksCalculator.jsx'),
+  RevisionPlanner: byFile('./pages/RevisionPlanner.jsx'),
+  CoachOneGuide: byFile('./pages/CoachOneGuide.jsx'),
+  Trust: byFile('./pages/Trust.jsx'),
   NotFound: byFile('./pages/NotFound.jsx'),
 });
 

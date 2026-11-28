@@ -1,5 +1,5 @@
-import markSrc from '../assets/enevor-mark.png';
-import markDarkSrc from '../assets/enevor-mark-dark.png';
+import markSrc from '../assets/enevor-mark-sm.webp';
+import markDarkSrc from '../assets/enevor-mark-dark-sm.webp';
 
 // Enevor Labs logo: the "e" ribbon mark plus a live-text wordmark that follows currentColor.
 // `onDark` swaps in a brightened mark, since the original's navy ribbons sink into the dark bands.

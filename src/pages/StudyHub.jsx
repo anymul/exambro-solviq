@@ -151,6 +151,15 @@ export default function StudyHub({ level }) {
                             </section>
                         ))}
 
+                        <section aria-labelledby="exam-heading" className="max-w-3xl">
+                            <h2 id="exam-heading" className="font-display text-2xl font-bold text-ink sm:text-3xl">Exam 2027 status</h2>
+                            {level === 12 ? (
+                                <p className="mt-4 leading-relaxed text-ink/80">The Class 12 sent-up exam ran from 19 to 28 November 2026, and we could not find a published BSEB date sheet for the annual exam yet. See <Link to="/exams/bihar-board-class-12-exam-2027" className="font-bold underline decoration-sun decoration-2 underline-offset-4">Bihar Board Class 12 exam 2027</Link> for what is confirmed. Taking CBSE? Read the <Link to="/exams/cbse-class-12-date-sheet-2027" className="font-bold underline decoration-sun decoration-2 underline-offset-4">CBSE Class 12 date sheet 2027</Link>.</p>
+                            ) : (
+                                <p className="mt-4 leading-relaxed text-ink/80">The Matric sent-up exam ran from 23 to 27 November 2026, according to a FirstBihar report of 31 October 2026 that attributes it to BSEB. We could not find a published date sheet for the annual Class 10 exam yet, and we will not guess one. The official date sheet will appear on the BSEB portal, biharboardonline.bihar.gov.in.</p>
+                            )}
+                        </section>
+
                         <section aria-labelledby="faq-heading" className="max-w-3xl">
                             <h2 id="faq-heading" className="font-display text-2xl font-bold text-ink sm:text-3xl">Common questions</h2>
                             <dl className="mt-6 space-y-5">
@@ -162,7 +171,7 @@ export default function StudyHub({ level }) {
                                 ))}
                             </dl>
                             <p className="mt-8 text-sm text-ink/70">
-                                Planning marks? Try the <Link to="/tools/board-percentage-calculator" className="font-bold underline decoration-sun decoration-2 underline-offset-4">board percentage calculator</Link>.
+                                Planning your preparation? Use the <Link to="/tools/board-revision-planner" className="font-bold underline decoration-sun decoration-2 underline-offset-4">revision planner</Link>, the <Link to="/tools/theory-marks-needed-calculator" className="font-bold underline decoration-sun decoration-2 underline-offset-4">theory marks calculator</Link> and the <Link to="/tools/board-percentage-calculator" className="font-bold underline decoration-sun decoration-2 underline-offset-4">percentage calculator</Link>.
                             </p>
                         </section>
                     </div>

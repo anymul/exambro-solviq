@@ -160,7 +160,9 @@ export function buildArticleSchema({
     "dateModified": dateModified || datePublished,
     "author": authorName.startsWith("Anmol Kumar")
       ? ENEVOR_AUTHOR_SCHEMA
-      : { "@type": "Person", "name": authorName },
+      : authorName === "Enevor Labs"
+        ? ENEVOR_PUBLISHER_REF
+        : { "@type": "Person", "name": authorName },
     "publisher": ENEVOR_PUBLISHER_REF,
     "inLanguage": "en-IN",
     "articleSection": category

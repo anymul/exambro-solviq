@@ -117,10 +117,10 @@ const Hero = () => {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
         <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] font-bold leading-[1.12] mb-6 tracking-tight">
-          <LetterReveal text="India's students deserve to know " className="inline-block" delay={100} />
+          <LetterReveal text="India's students deserve to know " className="inline-block" delay={100} animate={false} />
           <br className="hidden md:block" />
           <span className="relative inline-block text-[#a5b4fc]">
-            <LetterReveal text="exactly" className="inline-block" delay={500} />
+            <LetterReveal text="exactly" className="inline-block" delay={500} animate={false} />
             <svg
               className="absolute pointer-events-none"
               style={{ left: '-0.26em', top: '-0.12em', width: 'calc(100% + 0.46em)', height: 'calc(100% + 0.32em)' }}
@@ -140,7 +140,7 @@ const Hero = () => {
               />
             </svg>
           </span>
-          <LetterReveal text=" where they stand." className="inline-block" delay={800} />
+          <LetterReveal text=" where they stand." className="inline-block" delay={800} animate={false} />
         </h1>
 
         <p className="font-body text-base sm:text-lg text-[#a8b4c4] max-w-2xl mb-8 leading-relaxed co-fade" style={{ '--d': '1000ms' }}>
@@ -485,13 +485,15 @@ export default function App() {
       />
 
       <Navbar />
-      <Hero />
-      <ProblemStatement />
-      <Philosophy />
-      <PrepOneRow />
-      <CoachOneRow />
-      <EngineSection />
-      <Facts />
+      <main>
+        <Hero />
+        <ProblemStatement />
+        <Philosophy />
+        <PrepOneRow />
+        <CoachOneRow />
+        <EngineSection />
+        <Facts />
+      </main>
       <Footer />
     </div>
   );

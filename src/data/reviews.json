@@ -1,0 +1,25 @@
+{
+  "source": "Google Play",
+  "url": "https://play.google.com/store/apps/details?id=com.solviq.prepone&showAllReviews=true",
+  "note": "Quoted word for word from the public PrepOne Google Play listing. Chosen: 5-star reviews that say something specific. Reviews written by the founders or the team are not used.",
+  "reviews": [
+    {
+      "name": "Dilshant",
+      "date": "2026-11-27",
+      "stars": 5,
+      "text": "this is something which we really need... I mean it's the best kind of test prep app for 12th board."
+    },
+    {
+      "name": "Khushi",
+      "date": "2026-07-22",
+      "stars": 5,
+      "text": "The app experience is great! the Abhyas+ feature really gives challenging questions, answer checking features also working nice."
+    },
+    {
+      "name": "Yash",
+      "date": "2026-11-10",
+      "stars": 5,
+      "text": "extremely best app for preparation for boards exam that app is really healing in my study i never ever seen this type of application"
+    }
+  ]
+}

@@ -67,7 +67,7 @@ export default function TermsOfService() {
                                 <p className="text-gray-600"><strong>Company:</strong> Enevor Labs Pvt. Ltd.</p>
                                 <p className="text-gray-600"><strong>Product:</strong> PrepOne (<a href={PREPONE_PLAY_STORE_URL} target="_blank" rel="noreferrer" className="text-indigo-600 hover:underline">Mobile Application</a>)</p>
                                 <p className="text-gray-600"><strong>Effective Date:</strong> June 14, 2026</p>
-                                <p className="text-gray-600"><strong>Last Updated:</strong> June 14, 2026</p>
+                                <p className="text-gray-600"><strong>Last Updated:</strong> November 29, 2026</p>
                             </div>
 
                             <hr className="border-gray-200" />
@@ -276,7 +276,7 @@ export default function TermsOfService() {
                                 <p className="text-gray-600"><strong>Company:</strong> Enevor Labs Pvt. Ltd.</p>
                                 <p className="text-gray-600"><strong>Product:</strong> CoachOne (Coaching Institute Management Platform)</p>
                                 <p className="text-gray-600"><strong>Effective Date:</strong> June 14, 2026</p>
-                                <p className="text-gray-600"><strong>Last Updated:</strong> June 14, 2026</p>
+                                <p className="text-gray-600"><strong>Last Updated:</strong> November 29, 2026</p>
                             </div>
 
                             <hr className="border-gray-200" />
@@ -525,6 +525,42 @@ export default function TermsOfService() {
                         </div>
                     )}
                 </div>
+
+                {/* Website terms, common to both products */}
+                <section id="website-terms" aria-labelledby="website-terms-heading" className="mt-8 rounded-[2rem] border border-gray-100 bg-white p-8 text-[#334155] leading-relaxed shadow-xl md:p-12">
+                    <h2 id="website-terms-heading" className="font-display text-3xl font-bold text-[#0F172A] mb-2">Website Terms: enevorlabs.com</h2>
+                    <p className="text-gray-600 mb-8"><strong>Last Updated:</strong> November 29, 2026. These terms apply to everyone who visits this website, in addition to the PrepOne or CoachOne terms above.</p>
+                    <div className="space-y-8">
+                        <div>
+                            <h3 className="font-display text-xl font-bold text-[#0F172A] mb-2">1. Free study material</h3>
+                            <p>Study guides, question banks and tools on this website are free to read, print and use for your own learning. You may not copy them in bulk, republish or sell them, or use them to train a competing product without our written permission. Linking to a page is always fine.</p>
+                        </div>
+                        <div>
+                            <h3 className="font-display text-xl font-bold text-[#0F172A] mb-2">2. Accuracy and exam information</h3>
+                            <p>We prepare study material and exam information with care, but boards change patterns, dates and syllabi without notice. Always confirm dates, syllabus and marking schemes with your board or school before relying on them. Our material is a study aid and does not guarantee any exam result.</p>
+                        </div>
+                        <div>
+                            <h3 className="font-display text-xl font-bold text-[#0F172A] mb-2">3. Calculators and tools</h3>
+                            <p>Tools on this website give estimates from the numbers you enter. They run in your browser and we do not store what you type. Results are not official marks, grades or predictions.</p>
+                        </div>
+                        <div>
+                            <h3 className="font-display text-xl font-bold text-[#0F172A] mb-2">4. Cookies and analytics</h3>
+                            <p>With your permission, we use Google Analytics and Google Ads measurement cookies to see how the site is used, including which pages and which AI assistants or websites send visitors, and to measure our advertising. Nothing is set for these purposes until you choose Accept in the cookie banner. You can change your choice at any time with <strong>Cookie settings</strong> in the footer. Declining does not limit what you can read or use. See our Privacy Policy for details.</p>
+                        </div>
+                        <div>
+                            <h3 className="font-display text-xl font-bold text-[#0F172A] mb-2">5. Ratings and reviews</h3>
+                            <p>Ratings and reviews shown on this website come from our Google Play listing and are shown as published there, with the reviewer&apos;s first name where the reviewer made it public. We do not edit them.</p>
+                        </div>
+                        <div>
+                            <h3 className="font-display text-xl font-bold text-[#0F172A] mb-2">6. Third-party links</h3>
+                            <p>This website links to Google Play, YouTube and other sites we do not control. We are not responsible for their content or practices.</p>
+                        </div>
+                        <div>
+                            <h3 className="font-display text-xl font-bold text-[#0F172A] mb-2">7. Contact</h3>
+                            <p>Questions about these terms: <a href="mailto:support@enevorlabs.com" className="text-indigo-600 hover:underline">support@enevorlabs.com</a>.</p>
+                        </div>
+                    </div>
+                </section>
             </div>
 
             <Footer />

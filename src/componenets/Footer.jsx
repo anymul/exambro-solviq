@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, ArrowUpRight } from 'lucide-react';
 import Logo from './Logo';
 import { SOCIAL_LINKS } from './Schema';
+import { openConsentSettings } from '../consent';
 
 // --- Custom Brand SVGs ---
 const TwitterIcon = () => (
@@ -50,6 +51,7 @@ export default function Footer() {
                 { name: 'PrepOne for students', to: '/prepone' },
                 { name: 'CoachOne for institutes', to: '/coachone' },
                 { name: 'AI answer evaluation', to: '/prepone/ai-evaluation-students' },
+                { name: 'CoachOne pricing', to: '/coachone/pricing' },
                 { name: 'Book a demo', to: '/book-demo' }
             ]
         },
@@ -63,6 +65,10 @@ export default function Footer() {
                 { name: 'Study material and blog', to: '/blog' },
                 { name: 'Bihar Board Class 12', to: '/bihar-board/class-12' },
                 { name: 'Bihar Board Class 10', to: '/bihar-board/class-10' },
+                { name: 'CBSE Class 12 date sheet 2027', to: '/exams/cbse-class-12-date-sheet-2027' },
+                { name: 'Bihar Board Class 12 exam 2027', to: '/exams/bihar-board-class-12-exam-2027' },
+                { name: 'Revision planner', to: '/tools/board-revision-planner' },
+                { name: 'Theory marks calculator', to: '/tools/theory-marks-needed-calculator' },
                 { name: 'Percentage calculator', to: '/tools/board-percentage-calculator' }
             ]
         },
@@ -70,6 +76,8 @@ export default function Footer() {
             title: 'Company',
             links: [
                 { name: 'About us', to: '/about' },
+                { name: 'Team and authors', to: '/team' },
+                { name: 'Editorial policy', to: '/editorial-policy' },
                 { name: 'Contact', to: '/contact' },
                 { name: 'Download the app', to: '/prepone/download', hardLink: true },
                 { name: 'Privacy policy', to: '/privacy-policy' },
@@ -188,6 +196,7 @@ export default function Footer() {
                     <div className="flex items-center gap-6">
                         <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy policy</Link>
                         <Link to="/terms-of-service" className="hover:text-white transition-colors">Terms of service</Link>
+                        <button type="button" onClick={openConsentSettings} className="hover:text-white transition-colors cursor-pointer">Cookie settings</button>
                     </div>
                 </div>
 

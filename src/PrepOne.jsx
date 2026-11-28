@@ -20,6 +20,7 @@ import SEO from './componenets/SEO';
 import { DownloadLink, SectionHeading, AnswerSheet, PhoneShot, CtaBand, Hl } from './componenets/prepone/ui';
 import { CARD_BG, primaryButton } from './componenets/prepone/tokens';
 import BackendStatusBadge from './componenets/BackendStatusBadge';
+import Reviews from './componenets/prepone/Reviews';
 import playRating from './data/play-rating.json';
 import {
     buildPrepOneAppSchema,
@@ -1058,6 +1059,7 @@ export default function PrepOne() {
             <SubjectCatalog />
             <Compare />
             <PricingSection />
+            <Reviews />
             <FAQ />
             <CtaBand
                 title={<>Prep earlier. Prep better. <Hl>Score higher.</Hl></>}

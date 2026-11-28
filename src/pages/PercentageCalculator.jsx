@@ -13,7 +13,7 @@ const DESCRIPTION = 'Free board percentage calculator for CBSE and Bihar Board. 
 
 const FAQS = [
     ['How is the board percentage calculated?', 'Add the marks you scored in every subject, divide by the total of the maximum marks, and multiply by 100. For example, 432 out of 500 is 432 / 500 x 100 = 86.4%.'],
-    ['Does this calculator follow my board\'s best-of-five rule?', 'It can. Tick "Count only my best 5 subjects" to drop the lowest-scoring subject. Check your own board or school for which subjects they count, because rules differ by board, class and stream.'],
+    ['Does this calculator follow my board\'s best-of-five rule?', 'It can. Tick "Count only my best 5 subjects" to leave out the lowest-scoring subjects. CBSE has said it does not award an overall aggregate or division, and that an admitting institution or employer may calculate one, including which five subjects to count. So check the rule of the college or exam you are applying to.'],
     ['Can I work out the marks I need for a target percentage?', 'Yes. Use the second tool on this page: enter the total marks and the percentage you want, and it shows the marks you need.'],
     ['Is my data stored?', 'No. The calculation runs in your browser and nothing is sent anywhere.'],
 ];

@@ -32,7 +32,7 @@ export default function PrivacyPolicy() {
                         <Shield className="w-8 h-8" />
                     </div>
                     <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">Privacy Policy</h1>
-                    <p className="text-gray-400 text-lg">Enevor Labs Pvt. Ltd. • Last Updated: June 14, 2026</p>
+                    <p className="text-gray-400 text-lg">Enevor Labs Pvt. Ltd. • Last Updated: November 29, 2026</p>
                 </div>
             </div>
 
@@ -67,7 +67,7 @@ export default function PrivacyPolicy() {
                                 <p className="text-gray-600"><strong>Company:</strong> Enevor Labs Pvt. Ltd.</p>
                                 <p className="text-gray-600"><strong>Product:</strong> PrepOne (<a href={PREPONE_PLAY_STORE_URL} target="_blank" rel="noreferrer" className="text-indigo-600 hover:underline">Mobile Application</a>)</p>
                                 <p className="text-gray-600"><strong>Effective Date:</strong> June 14, 2026</p>
-                                <p className="text-gray-600"><strong>Last Updated:</strong> June 14, 2026</p>
+                                <p className="text-gray-600"><strong>Last Updated:</strong> November 29, 2026</p>
                             </div>
 
                             <hr className="border-gray-200" />
@@ -167,7 +167,7 @@ export default function PrivacyPolicy() {
                                     <li><strong>AI Services:</strong> Google Gemini API — for processing and evaluating subjective answers; responses are not retained by Google for model training under our enterprise agreement</li>
                                     <li><strong>Payment Processors:</strong> Razorpay / PhonePe — solely for payment processing</li>
                                     <li><strong>Analytics Services:</strong> Firebase Analytics, Google Crashlytics — for app performance and crash analysis</li>
-                                    <li><strong>Website Analytics:</strong> Google Analytics on enevorlabs.com — records page views, the site or AI assistant that referred you, and device type. It does not receive your name or account details, and we turn off Google signals and ad personalisation</li>
+                                    <li><strong>Website Analytics:</strong> Google Analytics and Google Ads measurement on enevorlabs.com, only if you accept cookies. See “Cookies on our website” below</li>
                                     <li><strong>Legal Authorities:</strong> Law enforcement or government authorities when required by applicable Indian law, court order, or to protect the safety of users</li>
                                 </ul>
                                 <p>All third-party service providers are contractually bound to process data only as instructed and to maintain appropriate security standards.</p>
@@ -278,7 +278,7 @@ export default function PrivacyPolicy() {
                                 <p className="text-gray-600"><strong>Company:</strong> Enevor Labs Pvt. Ltd.</p>
                                 <p className="text-gray-600"><strong>Product:</strong> CoachOne (Coaching Institute Management Platform)</p>
                                 <p className="text-gray-600"><strong>Effective Date:</strong> June 14, 2026</p>
-                                <p className="text-gray-600"><strong>Last Updated:</strong> June 14, 2026</p>
+                                <p className="text-gray-600"><strong>Last Updated:</strong> November 29, 2026</p>
                             </div>
 
                             <hr className="border-gray-200" />
@@ -514,6 +514,23 @@ export default function PrivacyPolicy() {
                         </div>
                     )}
                 </div>
+
+                {/* Website cookies, common to both products */}
+                <section id="website-cookies" aria-labelledby="website-cookies-heading" className="mt-8 rounded-[2rem] border border-gray-100 bg-white p-8 text-[#334155] leading-relaxed shadow-xl md:p-12">
+                    <h2 id="website-cookies-heading" className="font-display text-3xl font-bold text-[#0F172A] mb-2">Cookies on our website (enevorlabs.com)</h2>
+                    <p className="text-gray-600 mb-6"><strong>Last Updated:</strong> November 29, 2026</p>
+                    <div className="space-y-4">
+                        <p>When you first visit, a banner asks whether we may use cookies for analytics and ad measurement. <strong>Until you choose Accept, we do not set these cookies or send analytics or advertising identifiers to Google.</strong> The website works the same if you decline.</p>
+                        <ul className="space-y-2 pl-5 list-disc">
+                            <li><strong>What we collect if you accept:</strong> pages viewed, how you arrived (for example a search engine or an AI assistant), approximate location, device and browser type, and whether a visit led to installing the PrepOne app.</li>
+                            <li><strong>What we do not collect:</strong> your name, phone number, email or any PrepOne or CoachOne account details through these cookies.</li>
+                            <li><strong>Who processes it:</strong> Google LLC, through Google Analytics and Google Ads. We turn off Google signals and ad personalisation for Google Analytics.</li>
+                            <li><strong>Your choice:</strong> your answer is saved in your browser. Use <strong>Cookie settings</strong> in the footer to change it, or clear your browser data to be asked again.</li>
+                            <li><strong>Children:</strong> if you are under 18, please ask a parent or guardian before accepting.</li>
+                        </ul>
+                        <p>Our own servers also keep ordinary access logs (IP address, page requested, time) for security and to count visits to our download page.</p>
+                    </div>
+                </section>
             </div>
 
             <Footer />

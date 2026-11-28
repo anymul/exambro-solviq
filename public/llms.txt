@@ -18,6 +18,9 @@
 - [Student analytics](https://enevorlabs.com/student-analytics)
 - [AI handwritten copy checking](https://enevorlabs.com/ai-evaluation)
 - [Institute operations: admissions, fees, attendance](https://enevorlabs.com/institute-operations)
+- [Pricing](https://enevorlabs.com/coachone/pricing): from Rs 999 a month; AI copy checking Rs 1.50 a page
+- [Coaching institute management software](https://enevorlabs.com/coachone/coaching-institute-management-software)
+- [CoachOne vs Excel and WhatsApp](https://enevorlabs.com/coachone/vs-excel-and-whatsapp)
 - [Book a demo](https://enevorlabs.com/book-demo)
 
 ## Study material (free, by Anmol Kumar, IITGN)
@@ -25,8 +28,16 @@
 - [Bihar Board Class 12 hub](https://enevorlabs.com/bihar-board/class-12)
 - [Bihar Board Class 10 hub](https://enevorlabs.com/bihar-board/class-10)
 - [Board percentage calculator](https://enevorlabs.com/tools/board-percentage-calculator)
+- [Theory marks needed calculator](https://enevorlabs.com/tools/theory-marks-needed-calculator)
+- [Board revision planner](https://enevorlabs.com/tools/board-revision-planner)
+
+## Exam dates (checked against the board's own notice)
+- [CBSE Class 12 date sheet 2027](https://enevorlabs.com/exams/cbse-class-12-date-sheet-2027): exams 16 February to 9 April 2027, papers start 10:30 am
+- [Bihar Board Class 12 exam 2027](https://enevorlabs.com/exams/bihar-board-class-12-exam-2027): sent-up exam and what is confirmed
 
 ## Company
 - [About](https://enevorlabs.com/about)
+- [Team and authors](https://enevorlabs.com/team)
+- [Editorial policy](https://enevorlabs.com/editorial-policy)
 - [Contact](https://enevorlabs.com/contact): support@enevorlabs.com
 - [YouTube](https://www.youtube.com/@PrepOneApp) | [Instagram](https://www.instagram.com/preponeapp) | [X](https://x.com/enevorlabs) | [LinkedIn](https://www.linkedin.com/company/enevorlabs)

@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async'
 import AppRoutes from './AppRoutes.jsx'
 import { preloadRoute } from './routes.js'
 import ScrollToTop from './componenets/ScrollToTop.js'
+import ConsentBanner from './componenets/ConsentBanner.jsx'
 import { loadArticle } from './data/articles'
 import './index.css'
 
@@ -16,6 +17,7 @@ const app = (
       <BrowserRouter>
         <ScrollToTop />
         <AppRoutes />
+        <ConsentBanner />
       </BrowserRouter>
     </React.StrictMode>
   </HelmetProvider>

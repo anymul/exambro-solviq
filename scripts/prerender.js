@@ -37,6 +37,15 @@ const staticRoutes = [
   '/bihar-board/class-10',
   '/tools/board-percentage-calculator',
   '/contact',
+  '/exams/cbse-class-12-date-sheet-2027',
+  '/exams/bihar-board-class-12-exam-2027',
+  '/tools/theory-marks-needed-calculator',
+  '/tools/board-revision-planner',
+  '/coachone/pricing',
+  '/coachone/coaching-institute-management-software',
+  '/coachone/vs-excel-and-whatsapp',
+  '/team',
+  '/editorial-policy',
   '/terms-of-service',
   '/privacy-policy'
 ];
@@ -68,6 +77,15 @@ const routeSources = {
   '/bihar-board/class-10': ['src/pages/StudyHub.jsx'],
   '/tools/board-percentage-calculator': ['src/pages/PercentageCalculator.jsx'],
   '/contact': ['src/pages/Contact.jsx'],
+  '/exams/cbse-class-12-date-sheet-2027': ['src/pages/ExamDates.jsx', 'src/data/examDates.js'],
+  '/exams/bihar-board-class-12-exam-2027': ['src/pages/ExamDates.jsx', 'src/data/examDates.js'],
+  '/tools/theory-marks-needed-calculator': ['src/pages/TheoryMarksCalculator.jsx'],
+  '/tools/board-revision-planner': ['src/pages/RevisionPlanner.jsx'],
+  '/coachone/pricing': ['src/pages/CoachOneGuide.jsx', 'src/data/coachonePricing.js'],
+  '/coachone/coaching-institute-management-software': ['src/pages/CoachOneGuide.jsx'],
+  '/coachone/vs-excel-and-whatsapp': ['src/pages/CoachOneGuide.jsx'],
+  '/team': ['src/pages/Trust.jsx'],
+  '/editorial-policy': ['src/pages/Trust.jsx'],
   '/terms-of-service': ['src/pages/Terms.jsx'],
   '/privacy-policy': ['src/pages/Privacy.jsx']
 };
