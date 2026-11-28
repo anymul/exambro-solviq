@@ -167,6 +167,7 @@ export default function PrivacyPolicy() {
                                     <li><strong>AI Services:</strong> Google Gemini API — for processing and evaluating subjective answers; responses are not retained by Google for model training under our enterprise agreement</li>
                                     <li><strong>Payment Processors:</strong> Razorpay / PhonePe — solely for payment processing</li>
                                     <li><strong>Analytics Services:</strong> Firebase Analytics, Google Crashlytics — for app performance and crash analysis</li>
+                                    <li><strong>Website Analytics:</strong> Google Analytics on enevorlabs.com — records page views, the site or AI assistant that referred you, and device type. It does not receive your name or account details, and we turn off Google signals and ad personalisation</li>
                                     <li><strong>Legal Authorities:</strong> Law enforcement or government authorities when required by applicable Indian law, court order, or to protect the safety of users</li>
                                 </ul>
                                 <p>All third-party service providers are contractually bound to process data only as instructed and to maintain appropriate security standards.</p>
