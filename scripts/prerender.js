@@ -134,6 +134,8 @@ async function prerender() {
     .replace(/<meta\s+name=["']twitter:[^"']+["'][^>]*\/?>\s*/gi, '')
     .replace(/<link\s+rel=["']canonical["'][^>]*\/?>\s*/gi, '');
 
+  const katexCss = fs.readdirSync(path.resolve(distDir, 'assets')).find(f => /^ArticlePage-.*\.css$/.test(f));
+
   console.log(`⚡ Prerendering ${allRoutes.length} static and dynamic routes...`);
 
   const failed = [];
@@ -151,6 +153,11 @@ async function prerender() {
 
       // Inject rendered app HTML into root div
       let html = cleanTemplate.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+
+      // Article pages are full of KaTeX markup; link its stylesheet so the maths is styled before any JS runs.
+      if (url.startsWith('/study-material/') && katexCss) {
+        headTags += `<link rel="stylesheet" href="/assets/${katexCss}">\n`;
+      }
 
       // Inject head tags right before </head>
       html = html.replace('</head>', `${headTags}\n</head>`);

@@ -8,7 +8,7 @@
     "seoDescription": "Free Class 12 Physics notes for CBSE and Bihar Board. Chapter-wise formulas, marks weightage and revision tips for all 14 chapters.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-27",
+    "dateModified": "2026-11-28",
     "readTime": "12 min read"
   },
   {
@@ -20,7 +20,7 @@
     "seoDescription": "Free Class 12 Chemistry notes for CBSE and Bihar Board. Physical, inorganic and organic chapters with name reactions and formula sheets.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-25",
+    "dateModified": "2026-11-28",
     "readTime": "11 min read"
   },
   {
@@ -32,7 +32,7 @@
     "seoDescription": "Free Class 12 Maths notes and formula sheets for CBSE and Bihar Board. Calculus, vectors, 3D geometry, matrices and probability.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-23",
+    "dateModified": "2026-11-28",
     "readTime": "12 min read"
   },
   {
@@ -44,7 +44,7 @@
     "seoDescription": "Solved BSEB and CBSE Class 12 previous year question papers with step-by-step solutions for Physics, Maths and Biology.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-21",
+    "dateModified": "2026-11-28",
     "readTime": "10 min read"
   },
   {
@@ -56,7 +56,7 @@
     "seoDescription": "Bihar Board Class 12 VVI important questions for 2027 in Physics and Maths: chapter-wise guess questions, OMR practice and 2 and 5-mark solutions.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-19",
+    "dateModified": "2026-11-28",
     "readTime": "10 min read"
   },
   {
@@ -68,7 +68,7 @@
     "seoDescription": "Five most expected Class 12 Physics derivations for the Bihar Board 2027 exam, with complete step-by-step solutions.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-17",
+    "dateModified": "2026-11-28",
     "readTime": "10 min read"
   },
   {
@@ -80,7 +80,7 @@
     "seoDescription": "The 10 most repeated 5-mark physics derivations for CBSE and BSEB Class 12, including Gauss law, lens maker formula and Biot-Savart law.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-15",
+    "dateModified": "2026-11-28",
     "readTime": "15 min read"
   },
   {
@@ -92,7 +92,7 @@
     "seoDescription": "All 35 Class 12 Chemistry name reactions with equations, mechanisms, conversion pathways and distinction tests for CBSE and BSEB.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-13",
+    "dateModified": "2026-11-28",
     "readTime": "18 min read"
   },
   {
@@ -104,11 +104,15 @@
     "seoDescription": "300 objective MCQs for Bihar Board Class 12 Physics with answers and explanations in English and Hindi. All 14 chapters, built for the OMR section.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-11",
+    "dateModified": "2026-11-28",
     "readTime": "35 min read",
     "partLabel": "Questions 1-50",
     "partOrder": 1,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-physics-ray-optics-and-optical-instruments-important-questions",
+      "class-12-physics-current-electricity-important-questions"
+    ]
   },
   {
     "id": "9-2",
@@ -119,12 +123,16 @@
     "seoDescription": "Questions 51 to 100 from the 300-question Bihar Board Class 12 Physics objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-11",
+    "dateModified": "2026-11-28",
     "readTime": "50 min read",
     "parent": "bseb-class-12-physics-300-objective-questions-bank-pdf",
     "partLabel": "Questions 51-100",
     "partOrder": 2,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-physics-ray-optics-and-optical-instruments-important-questions",
+      "class-12-physics-current-electricity-important-questions"
+    ]
   },
   {
     "id": "9-3",
@@ -135,12 +143,16 @@
     "seoDescription": "Questions 101 to 150 from the 300-question Bihar Board Class 12 Physics objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-11",
+    "dateModified": "2026-11-28",
     "readTime": "47 min read",
     "parent": "bseb-class-12-physics-300-objective-questions-bank-pdf",
     "partLabel": "Questions 101-150",
     "partOrder": 3,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-physics-ray-optics-and-optical-instruments-important-questions",
+      "class-12-physics-current-electricity-important-questions"
+    ]
   },
   {
     "id": "9-4",
@@ -151,12 +163,17 @@
     "seoDescription": "Questions 151 to 200 from the 300-question Bihar Board Class 12 Physics objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-11",
+    "dateModified": "2026-11-28",
     "readTime": "42 min read",
     "parent": "bseb-class-12-physics-300-objective-questions-bank-pdf",
     "partLabel": "Questions 151-200",
     "partOrder": 4,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-physics-current-electricity-important-questions",
+      "class-12-physics-semiconductor-electronics-important-questions",
+      "class-12-physics-electrostatic-potential-and-capacitance-important-questions"
+    ]
   },
   {
     "id": "9-5",
@@ -167,12 +184,17 @@
     "seoDescription": "Questions 201 to 250 from the 300-question Bihar Board Class 12 Physics objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-11",
+    "dateModified": "2026-11-28",
     "readTime": "39 min read",
     "parent": "bseb-class-12-physics-300-objective-questions-bank-pdf",
     "partLabel": "Questions 201-250",
     "partOrder": 5,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-physics-semiconductor-electronics-important-questions",
+      "class-12-physics-current-electricity-important-questions",
+      "class-12-physics-electrostatic-potential-and-capacitance-important-questions"
+    ]
   },
   {
     "id": "9-6",
@@ -183,12 +205,17 @@
     "seoDescription": "Questions 251 to 300 from the 300-question Bihar Board Class 12 Physics objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-11",
+    "dateModified": "2026-11-28",
     "readTime": "41 min read",
     "parent": "bseb-class-12-physics-300-objective-questions-bank-pdf",
     "partLabel": "Questions 251-300",
     "partOrder": 6,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-physics-semiconductor-electronics-important-questions",
+      "class-12-physics-current-electricity-important-questions",
+      "class-12-physics-electrostatic-potential-and-capacitance-important-questions"
+    ]
   },
   {
     "id": 10,
@@ -199,11 +226,14 @@
     "seoDescription": "300 objective MCQs for Bihar Board Class 12 Chemistry covering physical, inorganic and organic, with answer keys and explanations.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-09",
+    "dateModified": "2026-11-28",
     "readTime": "35 min read",
     "partLabel": "Questions 1-100",
     "partOrder": 1,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-chemistry-amines-important-questions"
+    ]
   },
   {
     "id": "10-2",
@@ -214,12 +244,15 @@
     "seoDescription": "Questions 101 to 200 from the 300-question Bihar Board Class 12 Chemistry objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-09",
+    "dateModified": "2026-11-28",
     "readTime": "64 min read",
     "parent": "bseb-class-12-chemistry-300-objective-questions-bank-pdf",
     "partLabel": "Questions 101-200",
     "partOrder": 2,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-chemistry-amines-important-questions"
+    ]
   },
   {
     "id": "10-3",
@@ -230,12 +263,16 @@
     "seoDescription": "Questions 201 to 300 from the 300-question Bihar Board Class 12 Chemistry objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-09",
+    "dateModified": "2026-11-28",
     "readTime": "73 min read",
     "parent": "bseb-class-12-chemistry-300-objective-questions-bank-pdf",
     "partLabel": "Questions 201-300",
     "partOrder": 3,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-chemistry-amines-important-questions",
+      "class-12-chemistry-haloalkanes-and-haloarenes-important-questions"
+    ]
   },
   {
     "id": 11,
@@ -246,11 +283,16 @@
     "seoDescription": "300 objective questions for Bihar Board Class 12 Maths with answers and step hints across calculus, vectors and matrices.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-07",
+    "dateModified": "2026-11-28",
     "readTime": "40 min read",
     "partLabel": "Questions 1-30",
     "partOrder": 1,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-maths-relations-and-functions-important-questions",
+      "class-12-maths-matrices-important-questions",
+      "class-12-maths-inverse-trigonometric-functions-important-questions"
+    ]
   },
   {
     "id": "11-2",
@@ -261,12 +303,17 @@
     "seoDescription": "Questions 31 to 60 from the 300-question Bihar Board Class 12 Maths objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-07",
+    "dateModified": "2026-11-28",
     "readTime": "25 min read",
     "parent": "bseb-class-12-maths-300-objective-questions-bank-pdf",
     "partLabel": "Questions 31-60",
     "partOrder": 2,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-maths-matrices-important-questions",
+      "class-12-maths-relations-and-functions-important-questions",
+      "class-12-maths-inverse-trigonometric-functions-important-questions"
+    ]
   },
   {
     "id": "11-3",
@@ -277,12 +324,16 @@
     "seoDescription": "Questions 61 to 90 from the 300-question Bihar Board Class 12 Maths objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-07",
+    "dateModified": "2026-11-28",
     "readTime": "25 min read",
     "parent": "bseb-class-12-maths-300-objective-questions-bank-pdf",
     "partLabel": "Questions 61-90",
     "partOrder": 3,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-maths-matrices-important-questions",
+      "class-12-maths-inverse-trigonometric-functions-important-questions"
+    ]
   },
   {
     "id": "11-4",
@@ -293,12 +344,17 @@
     "seoDescription": "Questions 91 to 120 from the 300-question Bihar Board Class 12 Maths objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-07",
+    "dateModified": "2026-11-28",
     "readTime": "20 min read",
     "parent": "bseb-class-12-maths-300-objective-questions-bank-pdf",
     "partLabel": "Questions 91-120",
     "partOrder": 4,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-maths-relations-and-functions-important-questions",
+      "class-12-maths-inverse-trigonometric-functions-important-questions",
+      "class-12-maths-matrices-important-questions"
+    ]
   },
   {
     "id": "11-5",
@@ -309,12 +365,17 @@
     "seoDescription": "Questions 121 to 150 from the 300-question Bihar Board Class 12 Maths objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-07",
+    "dateModified": "2026-11-28",
     "readTime": "24 min read",
     "parent": "bseb-class-12-maths-300-objective-questions-bank-pdf",
     "partLabel": "Questions 121-150",
     "partOrder": 5,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-maths-matrices-important-questions",
+      "class-12-maths-inverse-trigonometric-functions-important-questions",
+      "class-12-maths-relations-and-functions-important-questions"
+    ]
   },
   {
     "id": "11-6",
@@ -325,12 +386,17 @@
     "seoDescription": "Questions 151 to 180 from the 300-question Bihar Board Class 12 Maths objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-07",
+    "dateModified": "2026-11-28",
     "readTime": "24 min read",
     "parent": "bseb-class-12-maths-300-objective-questions-bank-pdf",
     "partLabel": "Questions 151-180",
     "partOrder": 6,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-maths-determinants-important-questions",
+      "class-12-maths-matrices-important-questions",
+      "class-12-maths-continuity-and-differentiability-important-questions"
+    ]
   },
   {
     "id": "11-7",
@@ -341,12 +407,16 @@
     "seoDescription": "Questions 181 to 210 from the 300-question Bihar Board Class 12 Maths objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-07",
+    "dateModified": "2026-11-28",
     "readTime": "25 min read",
     "parent": "bseb-class-12-maths-300-objective-questions-bank-pdf",
     "partLabel": "Questions 181-210",
     "partOrder": 7,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-maths-applications-of-derivatives-important-questions",
+      "class-12-maths-continuity-and-differentiability-important-questions"
+    ]
   },
   {
     "id": "11-8",
@@ -357,12 +427,18 @@
     "seoDescription": "Questions 211 to 240 from the 300-question Bihar Board Class 12 Maths objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-07",
+    "dateModified": "2026-11-28",
     "readTime": "24 min read",
     "parent": "bseb-class-12-maths-300-objective-questions-bank-pdf",
     "partLabel": "Questions 211-240",
     "partOrder": 8,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-maths-differential-equations-important-questions",
+      "class-12-maths-applications-of-derivatives-important-questions",
+      "class-12-maths-matrices-important-questions",
+      "class-12-maths-determinants-important-questions"
+    ]
   },
   {
     "id": "11-9",
@@ -373,12 +449,17 @@
     "seoDescription": "Questions 241 to 270 from the 300-question Bihar Board Class 12 Maths objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-07",
+    "dateModified": "2026-11-28",
     "readTime": "24 min read",
     "parent": "bseb-class-12-maths-300-objective-questions-bank-pdf",
     "partLabel": "Questions 241-270",
     "partOrder": 9,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-maths-continuity-and-differentiability-important-questions",
+      "class-12-maths-determinants-important-questions",
+      "class-12-maths-applications-of-derivatives-important-questions"
+    ]
   },
   {
     "id": "11-10",
@@ -389,12 +470,16 @@
     "seoDescription": "Questions 271 to 300 from the 300-question Bihar Board Class 12 Maths objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-07",
+    "dateModified": "2026-11-28",
     "readTime": "23 min read",
     "parent": "bseb-class-12-maths-300-objective-questions-bank-pdf",
     "partLabel": "Questions 271-300",
     "partOrder": 10,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-maths-differential-equations-important-questions",
+      "class-12-maths-applications-of-derivatives-important-questions"
+    ]
   },
   {
     "id": 12,
@@ -405,11 +490,14 @@
     "seoDescription": "300 objective questions for Bihar Board Class 12 Biology with bilingual answers across genetics, reproduction and biotechnology.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-05",
+    "dateModified": "2026-11-28",
     "readTime": "30 min read",
     "partLabel": "Questions 1-100",
     "partOrder": 1,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-biology-molecular-basis-of-inheritance-important-questions"
+    ]
   },
   {
     "id": "12-2",
@@ -420,12 +508,16 @@
     "seoDescription": "Questions 101 to 200 from the 300-question Bihar Board Class 12 Biology objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-05",
+    "dateModified": "2026-11-28",
     "readTime": "76 min read",
     "parent": "bseb-class-12-biology-300-objective-questions-bank-pdf",
     "partLabel": "Questions 101-200",
     "partOrder": 2,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-biology-molecular-basis-of-inheritance-important-questions",
+      "class-12-biology-principles-of-inheritance-and-variation-important-questions"
+    ]
   },
   {
     "id": "12-3",
@@ -436,12 +528,16 @@
     "seoDescription": "Questions 201 to 300 from the 300-question Bihar Board Class 12 Biology objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-05",
+    "dateModified": "2026-11-28",
     "readTime": "76 min read",
     "parent": "bseb-class-12-biology-300-objective-questions-bank-pdf",
     "partLabel": "Questions 201-300",
     "partOrder": 3,
-    "partsKind": "mcq"
+    "partsKind": "mcq",
+    "related": [
+      "class-12-biology-principles-of-inheritance-and-variation-important-questions",
+      "class-12-biology-molecular-basis-of-inheritance-important-questions"
+    ]
   },
   {
     "id": 13,
@@ -452,7 +548,7 @@
     "seoDescription": "Class 12 Physics subjective questions chapter by chapter: short and long answers with step-wise model solutions for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-03",
+    "dateModified": "2026-11-28",
     "readTime": "45 min read",
     "partsKind": "chapter"
   },
@@ -465,7 +561,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Physics questions on Electric Charges and Fields with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-03",
+    "dateModified": "2026-11-28",
     "readTime": "10 min read",
     "parent": "class-12-physics-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Electric Charges and Fields",
@@ -481,12 +577,17 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Physics questions on Electrostatic Potential and Capacitance with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-03",
+    "dateModified": "2026-11-28",
     "readTime": "11 min read",
     "parent": "class-12-physics-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Electrostatic Potential and Capacitance",
     "partOrder": 2,
-    "partsKind": "chapter"
+    "partsKind": "chapter",
+    "related": [
+      "bseb-class-12-physics-mcq-questions-151-200",
+      "bseb-class-12-physics-mcq-questions-201-250",
+      "bseb-class-12-physics-mcq-questions-251-300"
+    ]
   },
   {
     "id": "13-3",
@@ -497,12 +598,18 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Physics questions on Current Electricity with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-03",
+    "dateModified": "2026-11-28",
     "readTime": "10 min read",
     "parent": "class-12-physics-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Current Electricity",
     "partOrder": 3,
-    "partsKind": "chapter"
+    "partsKind": "chapter",
+    "related": [
+      "bseb-class-12-physics-300-objective-questions-bank-pdf",
+      "bseb-class-12-physics-mcq-questions-101-150",
+      "bseb-class-12-physics-mcq-questions-151-200",
+      "bseb-class-12-physics-mcq-questions-201-250"
+    ]
   },
   {
     "id": "13-4",
@@ -513,7 +620,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Physics questions on Moving Charges and Magnetism with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-03",
+    "dateModified": "2026-11-28",
     "readTime": "11 min read",
     "parent": "class-12-physics-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Moving Charges and Magnetism",
@@ -529,7 +636,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Physics questions on Magnetism and Matter with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-03",
+    "dateModified": "2026-11-28",
     "readTime": "8 min read",
     "parent": "class-12-physics-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Magnetism and Matter",
@@ -545,7 +652,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Physics questions on Electromagnetic Induction with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-03",
+    "dateModified": "2026-11-28",
     "readTime": "7 min read",
     "parent": "class-12-physics-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Electromagnetic Induction",
@@ -561,7 +668,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Physics questions on Alternating Current with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-03",
+    "dateModified": "2026-11-28",
     "readTime": "9 min read",
     "parent": "class-12-physics-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Alternating Current",
@@ -577,7 +684,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Physics questions on Electromagnetic Waves with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-03",
+    "dateModified": "2026-11-28",
     "readTime": "7 min read",
     "parent": "class-12-physics-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Electromagnetic Waves",
@@ -593,12 +700,17 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Physics questions on Ray Optics and Optical Instruments with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-03",
+    "dateModified": "2026-11-28",
     "readTime": "9 min read",
     "parent": "class-12-physics-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Ray Optics and Optical Instruments",
     "partOrder": 9,
-    "partsKind": "chapter"
+    "partsKind": "chapter",
+    "related": [
+      "bseb-class-12-physics-300-objective-questions-bank-pdf",
+      "bseb-class-12-physics-mcq-questions-101-150",
+      "bseb-class-12-physics-mcq-questions-51-100"
+    ]
   },
   {
     "id": "13-10",
@@ -609,7 +721,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Physics questions on Wave Optics with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-03",
+    "dateModified": "2026-11-28",
     "readTime": "9 min read",
     "parent": "class-12-physics-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Wave Optics",
@@ -625,7 +737,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Physics questions on Dual Nature of Radiation and Matter with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-03",
+    "dateModified": "2026-11-28",
     "readTime": "9 min read",
     "parent": "class-12-physics-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Dual Nature of Radiation and Matter",
@@ -641,7 +753,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Physics questions on Nuclei with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-03",
+    "dateModified": "2026-11-28",
     "readTime": "9 min read",
     "parent": "class-12-physics-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Nuclei",
@@ -657,12 +769,17 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Physics questions on Semiconductor Electronics with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-03",
+    "dateModified": "2026-11-28",
     "readTime": "9 min read",
     "parent": "class-12-physics-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Semiconductor Electronics",
     "partOrder": 13,
-    "partsKind": "chapter"
+    "partsKind": "chapter",
+    "related": [
+      "bseb-class-12-physics-mcq-questions-151-200",
+      "bseb-class-12-physics-mcq-questions-201-250",
+      "bseb-class-12-physics-mcq-questions-251-300"
+    ]
   },
   {
     "id": 14,
@@ -673,7 +790,7 @@
     "seoDescription": "Class 12 Chemistry subjective questions chapter by chapter: short and long answers with detailed model solutions for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-01",
+    "dateModified": "2026-11-28",
     "readTime": "40 min read",
     "partsKind": "chapter"
   },
@@ -686,7 +803,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Chemistry questions on Solutions with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-01",
+    "dateModified": "2026-11-28",
     "readTime": "11 min read",
     "parent": "class-12-chemistry-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Solutions",
@@ -702,7 +819,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Chemistry questions on Electrochemistry with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-01",
+    "dateModified": "2026-11-28",
     "readTime": "11 min read",
     "parent": "class-12-chemistry-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Electrochemistry",
@@ -718,7 +835,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Chemistry questions on Chemical Kinetics with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-01",
+    "dateModified": "2026-11-28",
     "readTime": "11 min read",
     "parent": "class-12-chemistry-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Chemical Kinetics",
@@ -734,7 +851,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Chemistry questions on The d- and f-Block Elements with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-01",
+    "dateModified": "2026-11-28",
     "readTime": "11 min read",
     "parent": "class-12-chemistry-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "The d- and f-Block Elements",
@@ -750,7 +867,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Chemistry questions on Coordination Compounds with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-01",
+    "dateModified": "2026-11-28",
     "readTime": "9 min read",
     "parent": "class-12-chemistry-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Coordination Compounds",
@@ -766,12 +883,15 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Chemistry questions on Haloalkanes and Haloarenes with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-01",
+    "dateModified": "2026-11-28",
     "readTime": "13 min read",
     "parent": "class-12-chemistry-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Haloalkanes and Haloarenes",
     "partOrder": 6,
-    "partsKind": "chapter"
+    "partsKind": "chapter",
+    "related": [
+      "bseb-class-12-chemistry-mcq-questions-201-300"
+    ]
   },
   {
     "id": "14-7",
@@ -782,7 +902,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Chemistry questions on Alcohols, Phenols and Ethers with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-01",
+    "dateModified": "2026-11-28",
     "readTime": "11 min read",
     "parent": "class-12-chemistry-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Alcohols, Phenols and Ethers",
@@ -798,7 +918,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Chemistry questions on Aldehydes, Ketones and Carboxylic Acids with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-01",
+    "dateModified": "2026-11-28",
     "readTime": "12 min read",
     "parent": "class-12-chemistry-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Aldehydes, Ketones and Carboxylic Acids",
@@ -814,12 +934,17 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Chemistry questions on Amines with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-01",
+    "dateModified": "2026-11-28",
     "readTime": "11 min read",
     "parent": "class-12-chemistry-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Amines",
     "partOrder": 9,
-    "partsKind": "chapter"
+    "partsKind": "chapter",
+    "related": [
+      "bseb-class-12-chemistry-300-objective-questions-bank-pdf",
+      "bseb-class-12-chemistry-mcq-questions-101-200",
+      "bseb-class-12-chemistry-mcq-questions-201-300"
+    ]
   },
   {
     "id": "14-10",
@@ -830,7 +955,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Chemistry questions on Biomolecules with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-11-01",
+    "dateModified": "2026-11-28",
     "readTime": "9 min read",
     "parent": "class-12-chemistry-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Biomolecules",
@@ -846,7 +971,7 @@
     "seoDescription": "Class 12 Maths subjective questions chapter by chapter: short and long answers with step-by-step solutions for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-30",
+    "dateModified": "2026-11-28",
     "readTime": "50 min read",
     "partsKind": "chapter"
   },
@@ -859,12 +984,18 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Maths questions on Relations and Functions with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-30",
+    "dateModified": "2026-11-28",
     "readTime": "9 min read",
     "parent": "class-12-maths-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Relations and Functions",
     "partOrder": 1,
-    "partsKind": "chapter"
+    "partsKind": "chapter",
+    "related": [
+      "bseb-class-12-maths-300-objective-questions-bank-pdf",
+      "bseb-class-12-maths-mcq-questions-121-150",
+      "bseb-class-12-maths-mcq-questions-31-60",
+      "bseb-class-12-maths-mcq-questions-91-120"
+    ]
   },
   {
     "id": "15-2",
@@ -875,12 +1006,18 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Maths questions on Inverse Trigonometric Functions with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-30",
+    "dateModified": "2026-11-28",
     "readTime": "9 min read",
     "parent": "class-12-maths-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Inverse Trigonometric Functions",
     "partOrder": 2,
-    "partsKind": "chapter"
+    "partsKind": "chapter",
+    "related": [
+      "bseb-class-12-maths-300-objective-questions-bank-pdf",
+      "bseb-class-12-maths-mcq-questions-121-150",
+      "bseb-class-12-maths-mcq-questions-31-60",
+      "bseb-class-12-maths-mcq-questions-61-90"
+    ]
   },
   {
     "id": "15-3",
@@ -891,12 +1028,18 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Maths questions on Matrices with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-30",
+    "dateModified": "2026-11-28",
     "readTime": "10 min read",
     "parent": "class-12-maths-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Matrices",
     "partOrder": 3,
-    "partsKind": "chapter"
+    "partsKind": "chapter",
+    "related": [
+      "bseb-class-12-maths-300-objective-questions-bank-pdf",
+      "bseb-class-12-maths-mcq-questions-121-150",
+      "bseb-class-12-maths-mcq-questions-151-180",
+      "bseb-class-12-maths-mcq-questions-211-240"
+    ]
   },
   {
     "id": "15-4",
@@ -907,12 +1050,17 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Maths questions on Determinants with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-30",
+    "dateModified": "2026-11-28",
     "readTime": "8 min read",
     "parent": "class-12-maths-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Determinants",
     "partOrder": 4,
-    "partsKind": "chapter"
+    "partsKind": "chapter",
+    "related": [
+      "bseb-class-12-maths-mcq-questions-151-180",
+      "bseb-class-12-maths-mcq-questions-211-240",
+      "bseb-class-12-maths-mcq-questions-241-270"
+    ]
   },
   {
     "id": "15-5",
@@ -923,12 +1071,17 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Maths questions on Continuity and Differentiability with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-30",
+    "dateModified": "2026-11-28",
     "readTime": "7 min read",
     "parent": "class-12-maths-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Continuity and Differentiability",
     "partOrder": 5,
-    "partsKind": "chapter"
+    "partsKind": "chapter",
+    "related": [
+      "bseb-class-12-maths-mcq-questions-151-180",
+      "bseb-class-12-maths-mcq-questions-181-210",
+      "bseb-class-12-maths-mcq-questions-241-270"
+    ]
   },
   {
     "id": "15-6",
@@ -939,12 +1092,18 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Maths questions on Applications of Derivatives with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-30",
+    "dateModified": "2026-11-28",
     "readTime": "8 min read",
     "parent": "class-12-maths-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Applications of Derivatives",
     "partOrder": 6,
-    "partsKind": "chapter"
+    "partsKind": "chapter",
+    "related": [
+      "bseb-class-12-maths-mcq-questions-181-210",
+      "bseb-class-12-maths-mcq-questions-211-240",
+      "bseb-class-12-maths-mcq-questions-241-270",
+      "bseb-class-12-maths-mcq-questions-271-300"
+    ]
   },
   {
     "id": "15-7",
@@ -955,7 +1114,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Maths questions on Integrals with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-30",
+    "dateModified": "2026-11-28",
     "readTime": "5 min read",
     "parent": "class-12-maths-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Integrals",
@@ -971,7 +1130,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Maths questions on Application of Integrals with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-30",
+    "dateModified": "2026-11-28",
     "readTime": "8 min read",
     "parent": "class-12-maths-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Application of Integrals",
@@ -987,12 +1146,16 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Maths questions on Differential Equations with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-30",
+    "dateModified": "2026-11-28",
     "readTime": "9 min read",
     "parent": "class-12-maths-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Differential Equations",
     "partOrder": 9,
-    "partsKind": "chapter"
+    "partsKind": "chapter",
+    "related": [
+      "bseb-class-12-maths-mcq-questions-211-240",
+      "bseb-class-12-maths-mcq-questions-271-300"
+    ]
   },
   {
     "id": "15-10",
@@ -1003,7 +1166,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Maths questions on Vector Algebra with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-30",
+    "dateModified": "2026-11-28",
     "readTime": "7 min read",
     "parent": "class-12-maths-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Vector Algebra",
@@ -1019,7 +1182,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Maths questions on Three Dimensional Geometry with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-30",
+    "dateModified": "2026-11-28",
     "readTime": "8 min read",
     "parent": "class-12-maths-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Three Dimensional Geometry",
@@ -1035,7 +1198,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Maths questions on Linear Programming with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-30",
+    "dateModified": "2026-11-28",
     "readTime": "8 min read",
     "parent": "class-12-maths-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Linear Programming",
@@ -1051,7 +1214,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Maths questions on Probability with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-30",
+    "dateModified": "2026-11-28",
     "readTime": "9 min read",
     "parent": "class-12-maths-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Probability",
@@ -1067,7 +1230,7 @@
     "seoDescription": "Class 12 Biology subjective questions chapter by chapter: short and long answers with step-wise model answers for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-28",
+    "dateModified": "2026-11-28",
     "readTime": "40 min read",
     "partsKind": "chapter"
   },
@@ -1080,7 +1243,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Biology questions on Sexual Reproduction in Flowering Plants with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-28",
+    "dateModified": "2026-11-28",
     "readTime": "11 min read",
     "parent": "class-12-biology-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Sexual Reproduction in Flowering Plants",
@@ -1096,7 +1259,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Biology questions on Human Reproduction with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-28",
+    "dateModified": "2026-11-28",
     "readTime": "11 min read",
     "parent": "class-12-biology-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Human Reproduction",
@@ -1112,7 +1275,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Biology questions on Reproductive Health with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-28",
+    "dateModified": "2026-11-28",
     "readTime": "12 min read",
     "parent": "class-12-biology-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Reproductive Health",
@@ -1128,12 +1291,16 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Biology questions on Principles of Inheritance and Variation with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-28",
+    "dateModified": "2026-11-28",
     "readTime": "11 min read",
     "parent": "class-12-biology-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Principles of Inheritance and Variation",
     "partOrder": 4,
-    "partsKind": "chapter"
+    "partsKind": "chapter",
+    "related": [
+      "bseb-class-12-biology-mcq-questions-101-200",
+      "bseb-class-12-biology-mcq-questions-201-300"
+    ]
   },
   {
     "id": "16-5",
@@ -1144,12 +1311,17 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Biology questions on Molecular Basis of Inheritance with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-28",
+    "dateModified": "2026-11-28",
     "readTime": "12 min read",
     "parent": "class-12-biology-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Molecular Basis of Inheritance",
     "partOrder": 5,
-    "partsKind": "chapter"
+    "partsKind": "chapter",
+    "related": [
+      "bseb-class-12-biology-300-objective-questions-bank-pdf",
+      "bseb-class-12-biology-mcq-questions-101-200",
+      "bseb-class-12-biology-mcq-questions-201-300"
+    ]
   },
   {
     "id": "16-6",
@@ -1160,7 +1332,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Biology questions on Evolution with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-28",
+    "dateModified": "2026-11-28",
     "readTime": "11 min read",
     "parent": "class-12-biology-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Evolution",
@@ -1176,7 +1348,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Biology questions on Human Health and Disease with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-28",
+    "dateModified": "2026-11-28",
     "readTime": "11 min read",
     "parent": "class-12-biology-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Human Health and Disease",
@@ -1192,7 +1364,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Biology questions on Microbes in Human Welfare with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-28",
+    "dateModified": "2026-11-28",
     "readTime": "11 min read",
     "parent": "class-12-biology-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Microbes in Human Welfare",
@@ -1208,7 +1380,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Biology questions on Biotechnology: Principles and Processes with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-28",
+    "dateModified": "2026-11-28",
     "readTime": "13 min read",
     "parent": "class-12-biology-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Biotechnology: Principles and Processes",
@@ -1224,7 +1396,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Biology questions on Biotechnology and its Applications with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-28",
+    "dateModified": "2026-11-28",
     "readTime": "13 min read",
     "parent": "class-12-biology-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Biotechnology and its Applications",
@@ -1240,7 +1412,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Biology questions on Organisms and Populations with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-28",
+    "dateModified": "2026-11-28",
     "readTime": "12 min read",
     "parent": "class-12-biology-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Organisms and Populations",
@@ -1256,7 +1428,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Biology questions on Ecosystem with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-28",
+    "dateModified": "2026-11-28",
     "readTime": "12 min read",
     "parent": "class-12-biology-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Ecosystem",
@@ -1272,7 +1444,7 @@
     "seoDescription": "10 short-answer and 5 long-answer Class 12 Biology questions on Biodiversity and Conservation with model answers, for CBSE and Bihar Board.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-28",
+    "dateModified": "2026-11-28",
     "readTime": "11 min read",
     "parent": "class-12-biology-chapterwise-subjective-questions-bank-pdf",
     "partLabel": "Biodiversity and Conservation",
@@ -1288,7 +1460,7 @@
     "seoDescription": "Bihar Board Class 12 Hindi VVI questions with answers: Digant Bhag 2 prose and poetry plus Hindi Vyakaran (samas, sandhi, muhavare).",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-26",
+    "dateModified": "2026-11-28",
     "readTime": "20 min read"
   },
   {
@@ -1300,7 +1472,7 @@
     "seoDescription": "Bihar Board Class 12 English VVI questions: Rainbow Part 2 prose and poetry plus grammar (voice, narration, prepositions).",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-24",
+    "dateModified": "2026-11-28",
     "readTime": "20 min read"
   },
   {
@@ -1312,7 +1484,7 @@
     "seoDescription": "200 VVI objective questions for Bihar Board Class 10 Science (physics, chemistry, biology) with verified answers for the matric OMR.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-22",
+    "dateModified": "2026-11-28",
     "readTime": "25 min read"
   },
   {
@@ -1324,7 +1496,7 @@
     "seoDescription": "200 VVI objective questions for Bihar Board Class 10 Maths with answers: trigonometry, coordinate geometry, real numbers and algebra.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-20",
+    "dateModified": "2026-11-28",
     "readTime": "30 min read",
     "partLabel": "Questions 1-50",
     "partOrder": 1,
@@ -1339,7 +1511,7 @@
     "seoDescription": "Questions 51 to 100 from the 200-question Bihar Board Class 10 Maths objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-20",
+    "dateModified": "2026-11-28",
     "readTime": "10 min read",
     "parent": "bseb-class-10-matric-maths-200-objective-questions-bank-pdf",
     "partLabel": "Questions 51-100",
@@ -1355,7 +1527,7 @@
     "seoDescription": "Questions 101 to 150 from the 200-question Bihar Board Class 10 Maths objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-20",
+    "dateModified": "2026-11-28",
     "readTime": "18 min read",
     "parent": "bseb-class-10-matric-maths-200-objective-questions-bank-pdf",
     "partLabel": "Questions 101-150",
@@ -1371,7 +1543,7 @@
     "seoDescription": "Questions 151 to 200 from the 200-question Bihar Board Class 10 Maths objective bank, with answers and explanations in English and Hindi.",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-20",
+    "dateModified": "2026-11-28",
     "readTime": "15 min read",
     "parent": "bseb-class-10-matric-maths-200-objective-questions-bank-pdf",
     "partLabel": "Questions 151-200",
@@ -1387,7 +1559,7 @@
     "seoDescription": "Class 12 practical viva questions and answers: Physics (Ohm law, meter bridge, lens) and Chemistry (salt analysis, KMnO4 titration).",
     "author": "Anmol Kumar, IITGN",
     "datePublished": "2026-09-18",
-    "dateModified": "2026-10-18",
+    "dateModified": "2026-11-28",
     "readTime": "15 min read"
   }
 ]

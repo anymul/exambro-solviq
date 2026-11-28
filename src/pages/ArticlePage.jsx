@@ -1,7 +1,7 @@
-import { useMemo, useEffect, useState } from 'react';
+import '../styles/katex.css';
+import { useEffect, useState } from 'react';
 import { useParams, useLocation, Link, Navigate } from 'react-router-dom';
-import { ArrowLeft, Clock, Calendar, ArrowRight, ShieldAlert } from 'lucide-react';
-import katex from 'katex';
+import { ArrowLeft, Clock, Calendar, ArrowRight } from 'lucide-react';
 import Navbar from '../componenets/Navbar';
 import Footer from '../componenets/Footer';
 import SEO from '../componenets/SEO';
@@ -82,7 +82,6 @@ function SeriesPager({ series, current }) {
 export default function DynamicArticlePage() {
     const { slug } = useParams();
     const { pathname } = useLocation();
-    const [securityWarning, setSecurityWarning] = useState(false);
     const [, setLoaded] = useState(0);
 
     const meta = getArticleMeta(slug);
@@ -93,102 +92,8 @@ export default function DynamicArticlePage() {
         if (meta && !getArticle(slug)) loadArticle(slug).then(() => setLoaded((n) => n + 1));
     }, [slug, meta]);
 
-    // Enforce Anti-Copy, Anti-Right Click, and DevTools/Shortcut Protection
-    useEffect(() => {
-        const triggerWarning = () => {
-            setSecurityWarning(true);
-            setTimeout(() => setSecurityWarning(false), 2500);
-        };
-
-        const handleContextMenu = (e) => {
-            e.preventDefault();
-            triggerWarning();
-            return false;
-        };
-
-        const handleCopy = (e) => {
-            e.preventDefault();
-            triggerWarning();
-            if (e.clipboardData) {
-                e.clipboardData.setData('text/plain', 'Content protected by Enevor Labs PrepOne. Copying is disabled.');
-            }
-            return false;
-        };
-
-        const handleCut = (e) => {
-            e.preventDefault();
-            triggerWarning();
-            return false;
-        };
-
-        const handleKeyDown = (e) => {
-            // Block Ctrl+C, Ctrl+A, Ctrl+U (view source), Ctrl+S (save page), Ctrl+P (optional bypass), F12, Ctrl+Shift+I
-            const isCtrlOrCmd = e.ctrlKey || e.metaKey;
-            if (
-                (isCtrlOrCmd && ['c', 'a', 'u', 's'].includes(e.key.toLowerCase())) ||
-                e.key === 'F12' ||
-                (isCtrlOrCmd && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase()))
-            ) {
-                e.preventDefault();
-                triggerWarning();
-                return false;
-            }
-        };
-
-        document.addEventListener('contextmenu', handleContextMenu);
-        document.addEventListener('copy', handleCopy);
-        document.addEventListener('cut', handleCut);
-        document.addEventListener('keydown', handleKeyDown);
-
-        return () => {
-            document.removeEventListener('contextmenu', handleContextMenu);
-            document.removeEventListener('copy', handleCopy);
-            document.removeEventListener('cut', handleCut);
-            document.removeEventListener('keydown', handleKeyDown);
-        };
-    }, []);
-
-    const processedContent = useMemo(() => {
-        const rawContent = article?.content || '';
-        if (!rawContent) return '';
-        try {
-            const cleanLatex = (eq) => {
-                return eq.trim()
-                    .replace(/&amp;/g, '&')
-                    .replace(/&#039;/g, "'")
-                    .replace(/&apos;/g, "'")
-                    .replace(/&quot;/g, '"')
-                    .replace(/&lt;/g, '<')
-                    .replace(/&gt;/g, '>')
-                    .replace(/\\ओमेगा/g, '\\omega')
-                    .replace(/\\गामा/g, '\\gamma')
-                    .replace(/\\लॉग/g, '\\log')
-                    .replace(/\\गुना/g, '\\times')
-                    .replace(/\\कप/g, '\\cup');
-            };
-
-            // 1. Display math: $$ ... $$ and \[ ... \]
-            let res = rawContent.replace(/\$\$([\s\S]+?)\$\$/g, (_, eq) => {
-                return katex.renderToString(cleanLatex(eq), { displayMode: true, throwOnError: false });
-            }).replace(/\\\[([\s\S]+?)\\\]/g, (_, eq) => {
-                return katex.renderToString(cleanLatex(eq), { displayMode: true, throwOnError: false });
-            });
-
-            // 2. Inline math: \( ... \) and $ ... $
-            res = res.replace(/\\\(([\s\S]+?)\\\)/g, (_, eq) => {
-                return katex.renderToString(cleanLatex(eq), { displayMode: false, throwOnError: false });
-            }).replace(/\$([^$\n]+?)\$/g, (_, eq) => {
-                return katex.renderToString(cleanLatex(eq), { displayMode: false, throwOnError: false });
-            });
-
-            // Clean any residual HTML numeric entities in surrounding text
-            res = res.replace(/&#039;/g, "'");
-
-            return res;
-        } catch {
-            return rawContent;
-        }
-    }, [article?.content]);
+    // Maths is already rendered to KaTeX HTML by scripts/build-articles.js.
+    const processedContent = article?.content || '';
 
     // /blogs/:slug is an old alias of /study-material/:slug.
     if (pathname.startsWith('/blogs/')) {
@@ -214,6 +119,9 @@ export default function DynamicArticlePage() {
     const metaTitle = meta.seoTitle.length + ' | PrepOne'.length <= 60 ? `${meta.seoTitle} | PrepOne` : meta.seoTitle;
     const series = getSeries(meta.slug);
     const rootSlug = meta.parent || meta.slug;
+    const relatedPractice = (meta.related || []).map(getArticleMeta).filter(Boolean);
+    const hubPath = meta.slug.includes('class-10') ? '/bihar-board/class-10' : '/bihar-board/class-12';
+    const hubLabel = meta.slug.includes('class-10') ? 'Bihar Board Class 10 study material' : 'Bihar Board Class 12 study material';
 
     const articleSchemas = [
         buildArticleSchema({
@@ -258,17 +166,6 @@ export default function DynamicArticlePage() {
             />
             <Navbar />
 
-            {/* Content Protection Warning Toast */}
-            {securityWarning && (
-                <div role="alert" className="sticker fixed bottom-6 right-6 z-50 flex max-w-sm items-center gap-3 bg-coral px-4 py-3 text-ink">
-                    <ShieldAlert className="h-5 w-5 shrink-0" />
-                    <div className="text-xs">
-                        <div className="font-extrabold">Content protected</div>
-                        <div className="font-medium">Copying and right-click are disabled to protect this study material.</div>
-                    </div>
-                </div>
-            )}
-
             <main>
                 <header className="graph-paper bg-brand pb-12 pt-28 text-white lg:pb-16 lg:pt-36">
                     <div className="mx-auto max-w-4xl px-4 sm:px-6">
@@ -303,19 +200,41 @@ export default function DynamicArticlePage() {
                     {!article ? (
                         <p className="mx-auto max-w-3xl text-lg text-ink/70" role="status">Loading the guide...</p>
                     ) : hasParts ? (
-                        <div className="article-content protected-content mx-auto max-w-3xl select-none text-lg leading-relaxed text-ink/85">
+                        <div className="article-content mx-auto max-w-3xl text-lg leading-relaxed text-ink/85">
                             <div dangerouslySetInnerHTML={{ __html: contentBefore }} />
                             <SeriesNav series={series} current={meta.slug} />
                             <div dangerouslySetInnerHTML={{ __html: contentAfter }} />
                         </div>
                     ) : (
                         <div
-                            className="article-content protected-content mx-auto max-w-3xl select-none text-lg leading-relaxed text-ink/85"
+                            className="article-content mx-auto max-w-3xl text-lg leading-relaxed text-ink/85"
                             dangerouslySetInnerHTML={{ __html: processedContent }}
                         />
                     )}
 
                     {article && series && <SeriesPager series={series} current={meta.slug} />}
+
+                    {article && relatedPractice.length > 0 && (
+                        <nav aria-label="Related practice" className="mx-auto mt-12 max-w-3xl">
+                            <h2 className="font-display text-xl font-bold text-ink">
+                                {meta.partsKind === 'chapter' || meta.parent && getArticleMeta(meta.parent)?.partsKind === 'chapter' ? 'Practise this chapter with MCQs' : 'Chapter-wise written practice for these topics'}
+                            </h2>
+                            <ul className="mt-4 flex flex-wrap gap-2.5">
+                                {relatedPractice.map((r) => (
+                                    <li key={r.slug}>
+                                        <Link to={`/study-material/${r.slug}`} className="sticker-sm block bg-white px-3.5 py-1.5 text-xs font-extrabold text-ink">
+                                            {r.partsKind === 'chapter' || r.parent && getArticleMeta(r.parent)?.partsKind === 'chapter' ? r.seoTitle : `${r.seoTitle.replace(/ with Answers$/, '')}`}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                    )}
+
+                    <p className="mx-auto mt-10 max-w-3xl text-sm font-bold text-ink/70">
+                        More: <Link to={hubPath} className="underline decoration-sun decoration-2 underline-offset-4">{hubLabel}</Link>
+                        {' '}and the <Link to="/tools/board-percentage-calculator" className="underline decoration-sun decoration-2 underline-offset-4">board percentage calculator</Link>.
+                    </p>
 
                     {/* Related articles for the internal link graph */}
                     <div className="mx-auto mt-16 max-w-3xl border-t-2 border-dashed border-ink/25 pt-10">

@@ -8,7 +8,7 @@ import index from './blogs-index.json';
 
 export const articleIndex = index;
 
-const loaders = import.meta.glob('./articles/*.json', { import: 'default' });
+const loaders = import.meta.glob('./articles-built/*.json', { import: 'default' });
 const cache = new Map();
 
 export function registerArticles(map) {
@@ -25,7 +25,7 @@ export function getArticle(slug) {
 
 export async function loadArticle(slug) {
     if (cache.has(slug)) return cache.get(slug);
-    const load = loaders[`./articles/${slug}.json`];
+    const load = loaders[`./articles-built/${slug}.json`];
     if (!load) return null;
     const article = await load();
     cache.set(slug, article);

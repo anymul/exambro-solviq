@@ -1,0 +1,2 @@
+/* KaTeX styles for prerendered article maths. Imported here (not from 'katex') so article pages do not pull in the KaTeX script. */
+@import 'katex/dist/katex.min.css';

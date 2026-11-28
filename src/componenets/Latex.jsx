@@ -1,3 +1,4 @@
+import 'katex/dist/katex.min.css';
 import { useMemo } from 'react';
 import katex from 'katex';
 

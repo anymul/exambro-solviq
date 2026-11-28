@@ -114,22 +114,6 @@
   font-weight: 700;
 }
 
-/* Content Protection & Copy Prevention */
-.protected-content {
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  -khtml-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-}
-
-.protected-content img {
-  -webkit-user-drag: none;
-  user-drag: none;
-  pointer-events: none;
-}
-
 @media print {
   nav, footer, .no-print {
     display: none !important;
@@ -137,11 +121,6 @@
   body {
     background: #fff !important;
     color: #000 !important;
-  }
-  /* Prevent text extraction in print to protect proprietary questions */
-  .protected-content {
-    -webkit-user-select: none !important;
-    user-select: none !important;
   }
   details {
     display: block !important;

@@ -5,7 +5,7 @@ import Navbar from '../componenets/Navbar';
 import Footer from '../componenets/Footer';
 import anmol from '../assets/anmol.webp';
 import abhinav from '../assets/abhinav.webp';
-import growth from '../assets/growth.png';
+import growth from '../assets/growth.webp';
 import SEO from '../componenets/SEO';
 import { DownloadLink } from '../componenets/prepone/ui';
 import { DemoLink } from '../componenets/coachone/ui';

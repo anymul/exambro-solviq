@@ -44,7 +44,9 @@ export default function Navbar({ theme = 'dark' }) {
         { name: 'PYQs', path: '/prepone/pyqs' },
         { name: 'AI Evaluation', path: '/prepone/ai-evaluation-students' },
         { name: 'Revision Notes', path: '/prepone/revision-notes' },
-        { name: 'Board Pe Charcha', path: '/workshops' }
+        { name: 'Board Pe Charcha', path: '/workshops' },
+        { name: 'Bihar Board Class 12 Material', path: '/bihar-board/class-12' },
+        { name: 'Bihar Board Class 10 Material', path: '/bihar-board/class-10' }
     ];
 
     const instituteLinks = [
@@ -201,7 +203,7 @@ export default function Navbar({ theme = 'dark' }) {
                     {[
                         { title: 'PrepOne for students', links: studentLinks },
                         { title: 'CoachOne for institutes', links: instituteLinks },
-                        { title: 'Company', links: [{ name: 'Blog', path: '/blog' }, { name: 'About Us', path: '/about' }] }
+                        { title: 'Company', links: [{ name: 'Blog', path: '/blog' }, { name: 'About Us', path: '/about' }, { name: 'Contact', path: '/contact' }] }
                     ].map((group) => (
                         <div key={group.title}>
                             <h3 className="text-sm font-bold text-white/55 mb-3 px-1">{group.title}</h3>
