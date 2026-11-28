@@ -20,7 +20,7 @@ export default function AIEvaluationMarketingPage() {
     return (
         <div className="min-h-screen bg-white font-body selection:bg-[#01696f] selection:text-white">
             <SEO
-                title="AI Handwritten Copy Checking Software for Coaching Institutes | CoachOne"
+                title="AI Handwritten Copy Checking for Coaching | CoachOne"
                 description="Check 100+ handwritten subjective test papers in minutes. Step-by-step board marking, teacher review mode, and instant WhatsApp parent report cards."
                 keywords="AI copy checking, handwritten answer checking software, coaching test evaluation, CBSE step marking software, paper checker for institutes"
                 canonicalUrl="https://enevorlabs.com/ai-evaluation"

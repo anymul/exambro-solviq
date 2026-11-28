@@ -1345,8 +1345,8 @@ export default function CoachOne() {
     return (
         <div className="min-h-screen bg-white font-body selection:bg-[#01696f] selection:text-white">
             <SEO
-                title="CoachOne | All-in-One Software for Coaching Institutes & Academies"
-                description="Complete software for coaching institutes. AI handwritten copy checking with step marks, test paper generator with a 1 lakh+ verified question bank, student mistake analysis, and automated WhatsApp parent report cards."
+                title="CoachOne: Software for Coaching Institutes"
+                description="Run your coaching institute with CoachOne: AI handwritten copy checking, a 1 lakh+ question bank, mistake analysis and WhatsApp parent reports."
                 keywords="coaching institute software, AI copy checking, test paper generator, CBSE step marking software, coaching CRM, parent WhatsApp report cards, coaching ERP India"
                 canonicalUrl="https://enevorlabs.com/coachone"
                 schema={[

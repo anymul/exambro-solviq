@@ -1,11 +1,11 @@
 // components/SEO.jsx
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { SITE_URL } from './Schema';
 
 export default function SEO({ 
-    title = "Enevor Labs | Building the Intelligence Layer That Closes the Learning Loop", 
-    description = "Enevor Labs builds AI-powered tools that make learning measurable, exam preparation precise, and outcomes predictable. Stop guessing. Start engineering your success.", 
-    keywords = "Enevor Labs, AI educational tools, student evaluation, exam preparation, learning analytics, EdTech India, CoachOne, PrepOne", 
+    title = "Enevor Labs | The Intelligence Layer for Learning", 
+    description = "Enevor Labs builds AI tools that make learning measurable: PrepOne for board exam students and CoachOne for coaching institutes. Based in Bihar.", 
     canonicalUrl = "https://enevorlabs.com/", 
     ogImage = "https://enevorlabs.com/social-banner.jpg",
     ogType = "website",
@@ -14,7 +14,20 @@ export default function SEO({
     robots = "index, follow"
 }) {
     const siteName = "Enevor Labs";
-    const schemas = Array.isArray(schema) ? schema.filter(Boolean) : (schema ? [schema] : []);
+    const pageSchemas = Array.isArray(schema) ? schema.filter(Boolean) : (schema ? [schema] : []);
+
+    // Every indexable page also declares itself as a WebPage inside the site.
+    const webPage = canonicalUrl && !robots.startsWith('noindex') ? {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": `${canonicalUrl}#webpage`,
+        "url": canonicalUrl,
+        "name": title,
+        "description": description,
+        "inLanguage": "en-IN",
+        "isPartOf": { "@id": `${SITE_URL}/#website` }
+    } : null;
+    const schemas = webPage ? [...pageSchemas, webPage] : pageSchemas;
 
     return (
         <Helmet>
@@ -22,7 +35,6 @@ export default function SEO({
             <title>{title}</title>
             <meta name="title" content={title} />
             <meta name="description" content={description} />
-            {keywords && <meta name="keywords" content={keywords} />}
             <meta name="author" content={author} />
             <meta name="robots" content={robots} />
             <meta name="googlebot" content={robots} />

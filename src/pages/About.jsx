@@ -429,8 +429,8 @@ export default function About() {
   return (
     <div ref={rootRef} className="min-h-screen bg-white font-body selection:bg-[#01696f] selection:text-white">
       <SEO
-        title="About Enevor Labs | PrepOne and CoachOne, Learning Feedback for Bihar and India"
-        description="Enevor Labs builds PrepOne for students and CoachOne for coaching institutes, closing the practice and feedback loop that large classes cannot give. Started in Bihar, built for India."
+        title="About Enevor Labs: PrepOne and CoachOne from Bihar"
+        description="Enevor Labs builds PrepOne for students and CoachOne for coaching institutes, closing the practice and feedback loop. Started in Bihar."
         keywords="About Enevor Labs, Enevor Labs, IIT Gandhinagar EdTech, AI exam prep India, Anmol Kumar Enevor Labs"
         canonicalUrl="https://enevorlabs.com/about"
         schema={[

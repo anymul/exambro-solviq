@@ -39,7 +39,7 @@ export default function TestManagementMarketingPage() {
         <div className="min-h-screen bg-white font-body selection:bg-[#01696f] selection:text-white">
             <SEO
                 title="Academic Test Studio & Question Bank | CoachOne"
-                description="Create balanced CBSE, State Board, JEE, and NEET test papers in minutes. Pull from 1 lakh+ verified MCQ and subjective questions, included in every plan, with formatted LaTeX math and watermarked PDF exports."
+                description="Build CBSE, State Board, JEE and NEET test papers in minutes from 1 lakh+ verified questions, with LaTeX math and watermarked PDF export."
                 keywords="coaching test paper maker, CBSE question bank, test paper creator, coaching institute test management, LaTeX question editor, pre-board test generator"
                 canonicalUrl="https://enevorlabs.com/test-management"
                 schema={[

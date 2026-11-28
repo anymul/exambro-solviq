@@ -455,8 +455,8 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F8F9FC] font-body selection:bg-[#4F46E5] selection:text-white">
       <SEO
-        title="Enevor Labs | Building the Intelligence Layer That Closes the Learning Loop"
-        description="Enevor Labs builds AI-powered tools that make learning measurable, exam preparation precise, and outcomes predictable. Stop guessing. Start engineering your success."
+        title="Enevor Labs | The Intelligence Layer for Learning"
+        description="Enevor Labs builds AI tools that make learning measurable: PrepOne for board exam students and CoachOne for coaching institutes. Based in Bihar."
         keywords="Enevor Labs, AI educational tools, student evaluation, exam preparation, learning analytics, EdTech India, CoachOne, PrepOne"
         canonicalUrl="https://enevorlabs.com/"
         schema={[

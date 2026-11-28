@@ -225,8 +225,8 @@ export default function WorkshopsPage() {
     return (
         <div className="min-h-screen bg-white font-body text-ink selection:bg-hilite selection:text-ink">
             <SEO
-                title="Board Pe Charcha | Live Board Exam Workshops by IITians | PrepOne"
-                description="Board Pe Charcha is PrepOne's series of live learning and practice workshops for CBSE and Bihar Board students in Classes 10 to 12, taught by IITians. Concepts, question practice and exam hacks on one topic at a time."
+                title="Board Pe Charcha: Live Board Exam Workshops | PrepOne"
+                description="Board Pe Charcha is PrepOne's series of live workshops for CBSE and Bihar Board Classes 10 to 12, taught by IITians, one topic at a time."
                 keywords="board exam workshops, CBSE class 10 workshop, CBSE class 12 workshop, live classes by IITians, board exam preparation, PrepOne workshops, Board Pe Charcha"
                 canonicalUrl="https://enevorlabs.com/workshops"
                 schema={[

@@ -20,6 +20,7 @@ import SEO from './componenets/SEO';
 import { DownloadLink, SectionHeading, AnswerSheet, PhoneShot, CtaBand, Hl } from './componenets/prepone/ui';
 import { CARD_BG, primaryButton } from './componenets/prepone/tokens';
 import BackendStatusBadge from './componenets/BackendStatusBadge';
+import playRating from './data/play-rating.json';
 import {
     buildPrepOneAppSchema,
     buildFaqSchema,
@@ -62,7 +63,10 @@ const Hero = () => (
                         See how an answer gets marked
                     </a>
                 </div>
-                <p className="mt-3 text-sm text-white/75">Free to download. Android only for now.</p>
+                <p className="mt-3 text-sm text-white/75">
+                    Free to download. Android only for now.
+                    {playRating?.ratingCount > 0 && ` Rated ${playRating.ratingValue} out of 5 on Google Play (${playRating.ratingCount} ratings).`}
+                </p>
 
                 <ul className="mt-9 flex flex-wrap gap-3">
                     {[
@@ -1032,8 +1036,8 @@ export default function PrepOne() {
     return (
         <div ref={rootRef} className="min-h-screen bg-white font-body text-ink selection:bg-hilite selection:text-ink">
             <SEO
-                title="PrepOne: CBSE & BSEB Exam Prep | Your Personal AI Exam Strategist"
-                description="Prepare smarter for CBSE Class 12 and Bihar Board Class 10 & 12 with PrepOne. AI handwritten answer evaluation, ABHYAS+ personalized practice, chapter PYQs, and realistic board mock tests. Built by IITians."
+                title="PrepOne: AI Exam Prep for CBSE and Bihar Board"
+                description="PrepOne marks your handwritten answers in 60 seconds with step marks. CBSE and Bihar Board Class 10 and 12 practice, PYQs and mock tests."
                 keywords="PrepOne, CBSE Class 12 Science preparation, Bihar Board Class 10 Matric, Bihar Board Class 12 Inter, BSEB exam prep, AI subjective answer evaluation, handwritten answer evaluation, board exam mock tests, chapter PYQ practice, ABHYAS adaptive practice, Enevor Labs"
                 canonicalUrl="https://enevorlabs.com/prepone"
                 schema={[

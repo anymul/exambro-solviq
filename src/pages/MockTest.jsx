@@ -221,8 +221,8 @@ export default function MockTestsPage() {
     return (
         <div className="min-h-screen bg-white font-body text-ink selection:bg-hilite selection:text-ink">
             <SEO
-                title="PrepOne Mock Tests | AI-Evaluated, Board-Aligned Practice Papers"
-                description="Experience the future of exam prep with PrepOne's AI-evaluated mock tests. Download full-length, board-aligned papers, practice on physical paper, and get instant AI feedback to boost your performance."
+                title="PrepOne Mock Tests: AI-Marked, Board-Aligned Papers"
+                description="Full-length CBSE and Bihar Board mock tests. Write on paper, upload a photo and get AI feedback with step marks on every answer."
                 canonicalUrl="https://enevorlabs.com/prepone/mock-tests"
                 schema={[
                     buildBreadcrumbSchema([

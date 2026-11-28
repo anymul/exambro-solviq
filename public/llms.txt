@@ -1,0 +1,32 @@
+# Enevor Labs
+
+> Enevor Labs is an education technology company based in Siwan, Bihar, India, founded by two IIT Gandhinagar alumni. It builds PrepOne, an Android app that marks handwritten board exam answers with step marks, and CoachOne, software for coaching institutes.
+
+## Products
+- [PrepOne](https://enevorlabs.com/prepone): AI exam preparation for CBSE and Bihar Board (BSEB) Class 10 and 12 students. Handwritten answer marking in about 60 seconds, chapter-wise PYQs, adaptive practice, mock tests and spaced-repetition revision. Free to download on Google Play.
+- [CoachOne](https://enevorlabs.com/coachone): Software for coaching institutes. AI handwritten copy checking, a test paper builder with a question bank, student analytics and WhatsApp parent reports. Plans start at Rs 999 per month.
+
+## PrepOne features
+- [AutoScore AI: handwritten answer marking](https://enevorlabs.com/prepone/ai-evaluation-students)
+- [Previous year questions](https://enevorlabs.com/prepone/pyqs)
+- [Mock tests](https://enevorlabs.com/prepone/mock-tests)
+- [Revision notes and flashcards](https://enevorlabs.com/prepone/revision-notes)
+- [Board Pe Charcha live workshops](https://enevorlabs.com/workshops)
+
+## CoachOne features
+- [Test management and question bank](https://enevorlabs.com/test-management)
+- [Student analytics](https://enevorlabs.com/student-analytics)
+- [AI handwritten copy checking](https://enevorlabs.com/ai-evaluation)
+- [Institute operations: admissions, fees, attendance](https://enevorlabs.com/institute-operations)
+- [Book a demo](https://enevorlabs.com/book-demo)
+
+## Study material (free, by Anmol Kumar, IITGN)
+- [Study hub](https://enevorlabs.com/blog): notes, MCQ banks, VVI questions, derivations, name reactions and practical viva for Class 10 and 12
+- [Bihar Board Class 12 hub](https://enevorlabs.com/bihar-board/class-12)
+- [Bihar Board Class 10 hub](https://enevorlabs.com/bihar-board/class-10)
+- [Board percentage calculator](https://enevorlabs.com/tools/board-percentage-calculator)
+
+## Company
+- [About](https://enevorlabs.com/about)
+- [Contact](https://enevorlabs.com/contact): support@enevorlabs.com
+- [YouTube](https://www.youtube.com/@PrepOneApp) | [Instagram](https://www.instagram.com/preponeapp) | [X](https://x.com/enevorlabs) | [LinkedIn](https://www.linkedin.com/company/enevorlabs)

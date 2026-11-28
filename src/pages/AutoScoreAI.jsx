@@ -114,8 +114,8 @@ export default function AIEvaluationStudentPage() {
     return (
         <div className="min-h-screen bg-white font-body text-ink selection:bg-hilite selection:text-ink">
             <SEO
-                title="AutoScore AI | 60-Second Handwritten Answer Evaluation | PrepOne"
-                description="Get instant feedback on your handwritten answers with PrepOne's AutoScore AI. Step-by-step grading against official CBSE & Bihar Board rubrics in 60 seconds."
+                title="AutoScore AI: Handwritten Answers Marked in 60 Seconds"
+                description="Photograph your handwritten answer and get step-by-step marks against CBSE and Bihar Board rubrics in about 60 seconds."
                 keywords="AI grading, handwritten answer evaluation, CBSE step marking, Bihar board answer checker, student performance tracking"
                 canonicalUrl="https://enevorlabs.com/prepone/ai-evaluation-students"
                 schema={[
