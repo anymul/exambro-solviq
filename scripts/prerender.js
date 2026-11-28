@@ -2,6 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { execSync } from 'child_process';
 import { build } from 'vite';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -9,19 +10,18 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.resolve(rootDir, 'dist');
 const ssrDir = path.resolve(rootDir, 'dist-ssr');
-const blogsPath = path.resolve(rootDir, 'src/data/blogs.json');
+const blogsPath = path.resolve(rootDir, 'src/data/blogs-index.json');
 
 const blogs = JSON.parse(fs.readFileSync(blogsPath, 'utf8'));
 
-// 1. All routes to prerender
+// 1. All routes to prerender. Aliases (/blogs, /study-material, /blogs/:slug) are not prerendered:
+// nginx redirects them (deploy/nginx-seo.conf) and the app redirects them client-side.
 const staticRoutes = [
   '/',
   '/prepone',
   '/coachone',
   '/about',
   '/blog',
-  '/blogs',
-  '/study-material',
   '/test-management',
   '/student-analytics',
   '/ai-evaluation',
@@ -32,41 +32,68 @@ const staticRoutes = [
   '/prepone/ai-evaluation-students',
   '/prepone/revision-notes',
   '/workshops',
+  '/workshops/register',
+  '/bihar-board/class-12',
+  '/bihar-board/class-10',
+  '/tools/board-percentage-calculator',
+  '/contact',
   '/terms-of-service',
   '/privacy-policy'
 ];
 
-const blogRoutes = blogs.flatMap(b => [
-  `/study-material/${b.slug}`,
-  `/blogs/${b.slug}`
-]);
+// Pages that should not appear in the sitemap.
+const noindexRoutes = new Set(['/workshops/register']);
+
+const blogRoutes = blogs.map(b => `/study-material/${b.slug}`);
 
 const allRoutes = [...new Set([...staticRoutes, ...blogRoutes])];
 
-// Canonical routes for sitemap (excluding aliases/redirects)
-const sitemapRoutes = [
-  { url: 'https://enevorlabs.com/', priority: '1.0', changefreq: 'daily' },
-  { url: 'https://enevorlabs.com/prepone', priority: '0.9', changefreq: 'weekly' },
-  { url: 'https://enevorlabs.com/coachone', priority: '0.9', changefreq: 'weekly' },
-  { url: 'https://enevorlabs.com/about', priority: '0.8', changefreq: 'monthly' },
-  { url: 'https://enevorlabs.com/blog', priority: '0.8', changefreq: 'weekly' },
-  { url: 'https://enevorlabs.com/test-management', priority: '0.7', changefreq: 'monthly' },
-  { url: 'https://enevorlabs.com/student-analytics', priority: '0.7', changefreq: 'monthly' },
-  { url: 'https://enevorlabs.com/ai-evaluation', priority: '0.7', changefreq: 'monthly' },
-  { url: 'https://enevorlabs.com/institute-operations', priority: '0.7', changefreq: 'monthly' },
-  { url: 'https://enevorlabs.com/book-demo', priority: '0.7', changefreq: 'monthly' },
-  { url: 'https://enevorlabs.com/prepone/mock-tests', priority: '0.8', changefreq: 'weekly' },
-  { url: 'https://enevorlabs.com/prepone/pyqs', priority: '0.8', changefreq: 'weekly' },
-  { url: 'https://enevorlabs.com/prepone/ai-evaluation-students', priority: '0.8', changefreq: 'weekly' },
-  { url: 'https://enevorlabs.com/prepone/revision-notes', priority: '0.8', changefreq: 'weekly' },
-  { url: 'https://enevorlabs.com/workshops', priority: '0.8', changefreq: 'weekly' },
-  { url: 'https://enevorlabs.com/terms-of-service', priority: '0.3', changefreq: 'yearly' },
-  { url: 'https://enevorlabs.com/privacy-policy', priority: '0.3', changefreq: 'yearly' },
-  ...blogs.map(b => ({
-    url: `https://enevorlabs.com/study-material/${b.slug}`,
-    priority: '0.8',
-    changefreq: 'monthly'
-  }))
+// Sitemap lastmod: the article's own date, or the last git commit that touched the page's source.
+const routeSources = {
+  '/': ['src/App.jsx'],
+  '/prepone': ['src/PrepOne.jsx'],
+  '/coachone': ['src/CoachOne.jsx'],
+  '/about': ['src/pages/About.jsx'],
+  '/test-management': ['src/pages/TestManagement.jsx'],
+  '/student-analytics': ['src/pages/StudentAnalytics.jsx'],
+  '/ai-evaluation': ['src/pages/AIEvaluationWorkflow.jsx'],
+  '/institute-operations': ['src/pages/InstituteOperations.jsx'],
+  '/book-demo': ['src/pages/BookDemo.jsx'],
+  '/prepone/mock-tests': ['src/pages/MockTest.jsx'],
+  '/prepone/pyqs': ['src/pages/pyq.jsx'],
+  '/prepone/ai-evaluation-students': ['src/pages/AutoScoreAI.jsx'],
+  '/prepone/revision-notes': ['src/pages/Revision.jsx'],
+  '/workshops': ['src/pages/Workshops.jsx', 'src/data/workshops.js'],
+  '/bihar-board/class-12': ['src/pages/StudyHub.jsx'],
+  '/bihar-board/class-10': ['src/pages/StudyHub.jsx'],
+  '/tools/board-percentage-calculator': ['src/pages/PercentageCalculator.jsx'],
+  '/contact': ['src/pages/Contact.jsx'],
+  '/terms-of-service': ['src/pages/Terms.jsx'],
+  '/privacy-policy': ['src/pages/Privacy.jsx']
+};
+
+function gitDate(files) {
+  try {
+    const out = execSync(`git log -1 --format=%cs -- ${files.join(' ')}`, { cwd: rootDir, encoding: 'utf8' }).trim();
+    return out || null;
+  } catch {
+    return null;
+  }
+}
+
+const latestArticleDate = blogs.map(b => b.dateModified).sort().pop();
+
+function lastmodFor(route) {
+  if (route === '/blog') return latestArticleDate;
+  const sources = routeSources[route];
+  return (sources && gitDate(sources)) || new Date().toISOString().split('T')[0];
+}
+
+const sitemapEntries = [
+  ...staticRoutes
+    .filter(r => !noindexRoutes.has(r))
+    .map(r => ({ url: `https://enevorlabs.com${r === '/' ? '/' : r}`, lastmod: lastmodFor(r) })),
+  ...blogs.map(b => ({ url: `https://enevorlabs.com/study-material/${b.slug}`, lastmod: b.dateModified }))
 ];
 
 async function prerender() {
@@ -109,6 +136,7 @@ async function prerender() {
 
   console.log(`⚡ Prerendering ${allRoutes.length} static and dynamic routes...`);
 
+  const failed = [];
   for (const url of allRoutes) {
     try {
       const { appHtml, helmet } = render(url);
@@ -143,75 +171,37 @@ async function prerender() {
       console.log(`  ✓ Generated: ${url} -> ${path.relative(distDir, filePath)}`);
     } catch (err) {
       console.error(`  ✗ Error rendering ${url}:`, err);
+      failed.push(url);
     }
   }
+  if (failed.length) throw new Error(`Prerender failed for ${failed.length} route(s): ${failed.join(', ')}`);
 
-  // Step B: Generate Sitemap XML
-  console.log('🗺️  Generating authoritative sitemap.xml...');
-  const today = new Date().toISOString().split('T')[0];
+  // Step B: 404 page (served by nginx for unknown URLs with a real 404 status)
+  {
+    const { appHtml, helmet } = render('/__not-found__');
+    let headTags = '';
+    if (helmet) {
+      headTags = [helmet.title, helmet.meta, helmet.link].filter(Boolean).map(x => x.toString()).join('\n');
+    }
+    const html = cleanTemplate
+      .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
+      .replace('</head>', `${headTags}\n</head>`);
+    fs.writeFileSync(path.resolve(distDir, '404.html'), html, 'utf8');
+    console.log('  ✓ Generated: 404.html');
+  }
+
+  // Step C: Generate sitemap.xml (dist only; lastmod comes from article dates and git history)
+  console.log('🗺️  Generating sitemap.xml...');
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-${sitemapRoutes.map(r => `  <url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapEntries.map(r => `  <url>
     <loc>${r.url}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>${r.changefreq}</changefreq>
-    <priority>${r.priority}</priority>
+    <lastmod>${r.lastmod}</lastmod>
   </url>`).join('\n')}
-</urlset>`;
-
-  fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
-  fs.writeFileSync(path.resolve(rootDir, 'public/sitemap.xml'), sitemapXml, 'utf8');
-  console.log(`  ✓ Written dist/sitemap.xml and public/sitemap.xml (${sitemapRoutes.length} URLs)`);
-
-  // Step C: Generate Robots.txt with AI Bot Rules
-  console.log('🤖 Generating robots.txt with search & AI bot permissions...');
-  const robotsTxt = `# Enevor Labs - Robots Configuration
-# https://enevorlabs.com/
-
-# All standard search crawlers
-User-agent: *
-Allow: /
-Disallow: /api/
-Disallow: /prepone/download
-
-# AI & LLM Search Engine Crawlers (AEO / GEO indexing)
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: Bytespider
-Allow: /
-
-# Sitemap Reference
-Sitemap: https://enevorlabs.com/sitemap.xml
+</urlset>
 `;
-
-  fs.writeFileSync(path.resolve(distDir, 'robots.txt'), robotsTxt, 'utf8');
-  fs.writeFileSync(path.resolve(rootDir, 'public/robots.txt'), robotsTxt, 'utf8');
-  console.log('  ✓ Written dist/robots.txt and public/robots.txt');
+  fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+  console.log(`  ✓ Written dist/sitemap.xml (${sitemapEntries.length} URLs)`);
 
   // Step D: Clean up SSR build dir
   if (fs.existsSync(ssrDir)) {

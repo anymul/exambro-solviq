@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Home, ArrowLeft, ShieldAlert, Sparkles } from 'lucide-react';
 import Navbar from '../componenets/Navbar';
 import Footer from '../componenets/Footer';
+import SEO from '../componenets/SEO';
 
 export default function NotFound() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -21,6 +22,7 @@ export default function NotFound() {
 
   return (
     <div className="min-h-screen bg-[#4d2c8f] font-body selection:bg-red-500 selection:text-white flex flex-col">
+      <SEO title="Page not found | Enevor Labs" description="This page does not exist. Head back to Enevor Labs, PrepOne or CoachOne." canonicalUrl={null} robots="noindex, follow" />
       <Navbar />
       
       <main className="flex-grow flex items-center justify-center py-32 px-4 relative overflow-hidden">

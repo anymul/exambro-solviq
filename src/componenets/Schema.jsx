@@ -1,8 +1,43 @@
 // components/Schema.jsx
 
+import playRating from '../data/play-rating.json';
+
 /**
  * Reusable JSON-LD schema helper components for Schema.org compliance.
  */
+
+export const SITE_URL = 'https://enevorlabs.com';
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.solviq.prepone';
+export const SOCIAL_LINKS = {
+  x: 'https://x.com/enevorlabs',
+  instagram: 'https://www.instagram.com/preponeapp',
+  linkedin: 'https://www.linkedin.com/company/enevorlabs',
+  youtube: 'https://www.youtube.com/@PrepOneApp'
+};
+
+// Reference to the organization defined on the home page, with enough detail to stand alone.
+export const ENEVOR_PUBLISHER_REF = {
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  "name": "Enevor Labs",
+  "url": SITE_URL,
+  "logo": {
+    "@type": "ImageObject",
+    "url": `${SITE_URL}/icon-512.png`,
+    "width": 512,
+    "height": 512
+  }
+};
+
+export const ENEVOR_AUTHOR_SCHEMA = {
+  "@type": "Person",
+  "name": "Anmol Kumar",
+  "url": "https://www.linkedin.com/in/anmolkumariitgn/",
+  "sameAs": "https://www.linkedin.com/in/anmolkumariitgn/",
+  "jobTitle": "Co-founder & CEO, Enevor Labs",
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "IIT Gandhinagar" },
+  "worksFor": { "@id": `${SITE_URL}/#organization` }
+};
 
 export const ENEVOR_ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
@@ -13,9 +48,9 @@ export const ENEVOR_ORGANIZATION_SCHEMA = {
   "url": "https://enevorlabs.com",
   "logo": {
     "@type": "ImageObject",
-    "url": "https://enevorlabs.com/social-banner.jpg",
-    "width": "1200",
-    "height": "630"
+    "url": "https://enevorlabs.com/icon-512.png",
+    "width": 512,
+    "height": 512
   },
   "image": "https://enevorlabs.com/social-banner.jpg",
   "description": "Enevor Labs builds AI-powered tools that make learning measurable, exam preparation precise, and outcomes predictable for CBSE, Bihar Board students and coaching institutes.",
@@ -25,6 +60,7 @@ export const ENEVOR_ORGANIZATION_SCHEMA = {
       "name": "Anmol Kumar",
       "jobTitle": "Co-founder & CEO",
       "alumniOf": "IIT Gandhinagar",
+      "url": "https://www.linkedin.com/in/anmolkumariitgn/",
       "sameAs": "https://www.linkedin.com/in/anmolkumariitgn/"
     },
     {
@@ -45,13 +81,19 @@ export const ENEVOR_ORGANIZATION_SCHEMA = {
     "addressCountry": "IN"
   },
   "sameAs": [
-    "https://www.linkedin.com/company/enevorlabs",
-    "https://play.google.com/store/apps/details?id=com.solviq.prepone"
+    SOCIAL_LINKS.x,
+    SOCIAL_LINKS.instagram,
+    SOCIAL_LINKS.linkedin,
+    SOCIAL_LINKS.youtube,
+    PLAY_STORE_URL
   ],
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "customer support",
-    "url": "https://enevorlabs.com/about"
+    "email": "support@enevorlabs.com",
+    "url": "https://enevorlabs.com/contact",
+    "areaServed": "IN",
+    "availableLanguage": ["English", "Hindi"]
   }
 };
 
@@ -99,29 +141,28 @@ export function buildArticleSchema({
   title,
   description,
   url,
-  imageUrl,
   datePublished,
   dateModified,
-  authorName = "PrepOne Academic Team",
+  authorName = "Anmol Kumar, IITGN",
   category
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@type": "Article",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": url
     },
-    "headline": title,
+    "headline": title.length > 110 ? `${title.slice(0, 107)}...` : title,
     "description": description,
-    "image": imageUrl ? [imageUrl] : ["https://enevorlabs.com/social-banner.jpg"],
+    "image": ["https://enevorlabs.com/social-banner.jpg"],
     "datePublished": datePublished,
     "dateModified": dateModified || datePublished,
-    "author": {
-      "@type": "Person",
-      "name": authorName
-    },
-    "publisher": ENEVOR_ORGANIZATION_SCHEMA,
+    "author": authorName.startsWith("Anmol Kumar")
+      ? ENEVOR_AUTHOR_SCHEMA
+      : { "@type": "Person", "name": authorName },
+    "publisher": ENEVOR_PUBLISHER_REF,
+    "inLanguage": "en-IN",
     "articleSection": category
   };
 }
@@ -134,17 +175,20 @@ export function buildPrepOneAppSchema() {
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Android, Web",
     "url": "https://enevorlabs.com/prepone",
-    "downloadUrl": "https://play.google.com/store/apps/details?id=com.solviq.prepone",
+    "downloadUrl": PLAY_STORE_URL,
     "image": "https://enevorlabs.com/social-banner.jpg",
     "description": "PrepOne is an AI-powered board exam strategist app for CBSE and Bihar Board Class 10 & 12 students. Features Abhyas+ adaptive practice, 60-second AutoScore AI handwritten answer grading, and Spaced Repetition flashcards.",
     "author": ENEVOR_ORGANIZATION_SCHEMA,
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "reviewCount": "1250",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
+    // Real rating, read from Google Play at build time (scripts/fetch-play-rating.js). Omitted if unavailable.
+    ...(playRating && playRating.ratingCount > 0 ? {
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": String(playRating.ratingValue),
+        "ratingCount": String(playRating.ratingCount),
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    } : {}),
     "offers": [
       {
         "@type": "Offer",

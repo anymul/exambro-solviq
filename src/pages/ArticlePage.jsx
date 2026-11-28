@@ -1,25 +1,97 @@
 import { useMemo, useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, useLocation, Link, Navigate } from 'react-router-dom';
 import { ArrowLeft, Clock, Calendar, ArrowRight, ShieldAlert } from 'lucide-react';
 import katex from 'katex';
 import Navbar from '../componenets/Navbar';
 import Footer from '../componenets/Footer';
 import SEO from '../componenets/SEO';
-import { buildArticleSchema, buildBreadcrumbSchema } from '../componenets/Schema';
+import { buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema } from '../componenets/Schema';
 import { CtaBand, Hl } from '../componenets/prepone/ui';
 import { CARD_BG } from '../componenets/prepone/tokens';
 
-// IMPORT YOUR JSON DATA DIRECTLY
-import blogsData from '../data/blogs.json'; 
+import { articleIndex, getArticleMeta, getArticle, loadArticle, getSeries, formatDate } from '../data/articles';
 
 // The display face has no em dash glyph, so headings show a colon instead.
 const displayTitle = (title) => title.replace(/\s*—\s*/g, ': ');
 
+const PARTS_MARK = '<!--PARTS-->';
+
+// Questions and answers from the visible FAQ block, for FAQPage structured data.
+function extractFaqs(html) {
+    const start = html.indexOf('Frequently Asked Questions');
+    if (start < 0) return [];
+    const text = (s) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const faqs = [];
+    const re = /<summary[^>]*>([\s\S]*?)<\/summary>\s*<p[^>]*>([\s\S]*?)<\/p>/g;
+    let m;
+    while ((m = re.exec(html.slice(start)))) faqs.push({ q: text(m[1]), a: text(m[2]) });
+    return faqs;
+}
+
+function SeriesNav({ series, current }) {
+    const isMcq = series.kind === 'mcq';
+    const parts = isMcq ? series.parts : series.parts.filter((p) => p.slug !== series.parent.slug);
+    return (
+        <nav aria-label={isMcq ? 'Question sets' : 'Chapters'} className="my-8">
+            <h2 className="font-display text-xl font-bold text-ink">{isMcq ? 'Jump to a question set' : 'Choose a chapter'}</h2>
+            <ul className="mt-4 flex flex-wrap gap-2.5">
+                {parts.map((p) => (
+                    <li key={p.slug}>
+                        <Link
+                            to={`/study-material/${p.slug}`}
+                            aria-current={p.slug === current ? 'page' : undefined}
+                            className={`sticker-sm block px-3.5 py-1.5 text-xs font-extrabold text-ink ${p.slug === current ? 'bg-sun' : 'bg-white'}`}
+                        >
+                            {p.partLabel}
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        </nav>
+    );
+}
+
+function SeriesPager({ series, current }) {
+    const isMcq = series.kind === 'mcq';
+    const parts = isMcq ? series.parts : series.parts.filter((p) => p.slug !== series.parent.slug);
+    const i = parts.findIndex((p) => p.slug === current);
+    const prev = i > 0 ? parts[i - 1] : null;
+    const next = i >= 0 && i < parts.length - 1 ? parts[i + 1] : null;
+    const showHub = !isMcq || current !== series.parent.slug;
+    return (
+        <div className="mx-auto mt-12 flex max-w-3xl flex-wrap items-center justify-between gap-3 border-t-2 border-dashed border-ink/25 pt-8">
+            {prev ? (
+                <Link to={`/study-material/${prev.slug}`} className="sticker-sm flex items-center bg-white px-4 py-2 text-sm font-extrabold text-ink">
+                    <ArrowLeft className="mr-1.5 h-4 w-4" /> {prev.partLabel}
+                </Link>
+            ) : <span />}
+            {showHub && (
+                <Link to={`/study-material/${series.parent.slug}`} className="text-sm font-extrabold text-ink underline decoration-sun decoration-2 underline-offset-4">
+                    {isMcq ? 'Full question bank' : 'All chapters'}
+                </Link>
+            )}
+            {next ? (
+                <Link to={`/study-material/${next.slug}`} className="sticker-sm flex items-center bg-sun px-4 py-2 text-sm font-extrabold text-ink">
+                    {next.partLabel} <ArrowRight className="ml-1.5 h-4 w-4" />
+                </Link>
+            ) : <span />}
+        </div>
+    );
+}
+
 export default function DynamicArticlePage() {
     const { slug } = useParams();
+    const { pathname } = useLocation();
     const [securityWarning, setSecurityWarning] = useState(false);
+    const [, setLoaded] = useState(0);
 
-    const article = blogsData.find((post) => post.slug === slug);
+    const meta = getArticleMeta(slug);
+    const article = getArticle(slug);
+
+    // On a client-side navigation the body is not in memory yet; main.jsx pre-loads it for direct visits.
+    useEffect(() => {
+        if (meta && !getArticle(slug)) loadArticle(slug).then(() => setLoaded((n) => n + 1));
+    }, [slug, meta]);
 
     // Enforce Anti-Copy, Anti-Right Click, and DevTools/Shortcut Protection
     useEffect(() => {
@@ -118,9 +190,15 @@ export default function DynamicArticlePage() {
         }
     }, [article?.content]);
 
-    if (!article) {
+    // /blogs/:slug is an old alias of /study-material/:slug.
+    if (pathname.startsWith('/blogs/')) {
+        return <Navigate to={`/study-material/${slug}`} replace />;
+    }
+
+    if (!meta) {
         return (
             <div className="min-h-screen bg-wash font-body">
+                <SEO title="Guide not found | Enevor Labs" description="This study guide does not exist." canonicalUrl={null} robots="noindex, follow" />
                 <Navbar />
                 <main className="graph-paper flex min-h-screen flex-col items-center justify-center bg-brand px-4 text-center text-white">
                     <h1 className="font-display text-4xl font-bold sm:text-5xl">Guide not found</h1>
@@ -131,38 +209,51 @@ export default function DynamicArticlePage() {
         );
     }
 
-    const articleUrl = `https://enevorlabs.com/study-material/${article.slug}`;
+    const articleUrl = `https://enevorlabs.com/study-material/${meta.slug}`;
+    // Brand suffix only while the whole title still fits in a search result.
+    const metaTitle = meta.seoTitle.length + ' | PrepOne'.length <= 60 ? `${meta.seoTitle} | PrepOne` : meta.seoTitle;
+    const series = getSeries(meta.slug);
+    const rootSlug = meta.parent || meta.slug;
 
     const articleSchemas = [
         buildArticleSchema({
-            title: article.title,
-            description: article.seoDescription,
+            title: meta.title,
+            description: meta.seoDescription,
             url: articleUrl,
-            imageUrl: article.image,
-            datePublished: article.date,
-            authorName: article.author || "PrepOne Academic Team",
-            category: article.category
+            datePublished: meta.datePublished,
+            dateModified: meta.dateModified,
+            authorName: meta.author,
+            category: meta.category
         }),
         buildBreadcrumbSchema([
             { name: 'Home', url: '/' },
             { name: 'Study Hub', url: '/blog' },
-            { name: article.category, url: '/blog' },
-            { name: article.title, url: `/study-material/${article.slug}` }
+            ...(meta.parent
+                ? [{ name: getArticleMeta(meta.parent).title, url: `/study-material/${meta.parent}` }]
+                : []),
+            { name: meta.title, url: `/study-material/${meta.slug}` }
         ])
     ];
+    const faqs = article ? extractFaqs(article.content) : [];
+    if (faqs.length) articleSchemas.push(buildFaqSchema(faqs));
 
-    // Related articles for internal link graph
-    const relatedArticles = blogsData.filter(b => b.slug !== slug).slice(0, 3);
+    // Other guides, same category first. Parts of a series are reached from their parent guide.
+    const relatedArticles = articleIndex
+        .filter((b) => !b.parent && b.slug !== rootSlug)
+        .sort((a, b) => Number(b.category === meta.category) - Number(a.category === meta.category))
+        .slice(0, 3);
+
+    const [contentBefore, contentAfter] = processedContent.split(PARTS_MARK);
+    const hasParts = series && contentAfter !== undefined;
 
     return (
         <div className="min-h-screen bg-wash font-body selection:bg-sun selection:text-ink">
             <SEO
-                title={`${article.title} | Enevor Labs PrepOne`}
-                description={article.seoDescription}
+                title={metaTitle}
+                description={meta.seoDescription}
                 canonicalUrl={articleUrl}
-                ogImage={article.image}
                 ogType="article"
-                author={article.author}
+                author={meta.author}
                 schema={articleSchemas}
             />
             <Navbar />
@@ -181,30 +272,50 @@ export default function DynamicArticlePage() {
             <main>
                 <header className="graph-paper bg-brand pb-12 pt-28 text-white lg:pb-16 lg:pt-36">
                     <div className="mx-auto max-w-4xl px-4 sm:px-6">
-                        <nav aria-label="Breadcrumb" className="mb-6 flex items-center text-sm font-bold text-white/85">
+                        <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center text-sm font-bold text-white/85">
                             <Link to="/blog" className="flex items-center underline decoration-sun decoration-2 underline-offset-4 hover:text-sun">
                                 <ArrowLeft className="mr-1 h-4 w-4" /> Study hub
                             </Link>
                             <span className="mx-2 text-white/50">/</span>
-                            <span>{article.category}</span>
+                            {meta.parent ? (
+                                <Link to={`/study-material/${meta.parent}`} className="underline decoration-sun decoration-2 underline-offset-4 hover:text-sun">
+                                    {series?.parent.category}
+                                </Link>
+                            ) : (
+                                <span>{meta.category}</span>
+                            )}
                         </nav>
                         <h1 className="font-display lining-nums text-balance text-3xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
-                            {displayTitle(article.title)}
+                            {displayTitle(meta.title)}
                         </h1>
                         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-bold text-white/85">
-                            <span className="sticker-sm -rotate-1 bg-white px-3 py-1 text-xs font-extrabold text-ink">{article.author}</span>
-                            <span className="flex items-center"><Calendar className="mr-1.5 h-4 w-4" /> {article.date}</span>
-                            <span className="flex items-center"><Clock className="mr-1.5 h-4 w-4" /> {article.readTime}</span>
+                            <span className="sticker-sm -rotate-1 bg-white px-3 py-1 text-xs font-extrabold text-ink">{meta.author}</span>
+                            <span className="flex items-center">
+                                <Calendar className="mr-1.5 h-4 w-4" /> Last updated <time dateTime={meta.dateModified} className="ml-1">{formatDate(meta.dateModified)}</time>
+                            </span>
+                            <span className="flex items-center"><Clock className="mr-1.5 h-4 w-4" /> {meta.readTime}</span>
                         </div>
                     </div>
                 </header>
 
                 <div className="bg-white">
                 <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:py-16">
-                    <div
-                        className="article-content protected-content mx-auto max-w-3xl select-none text-lg leading-relaxed text-ink/85"
-                        dangerouslySetInnerHTML={{ __html: processedContent }}
-                    />
+                    {!article ? (
+                        <p className="mx-auto max-w-3xl text-lg text-ink/70" role="status">Loading the guide...</p>
+                    ) : hasParts ? (
+                        <div className="article-content protected-content mx-auto max-w-3xl select-none text-lg leading-relaxed text-ink/85">
+                            <div dangerouslySetInnerHTML={{ __html: contentBefore }} />
+                            <SeriesNav series={series} current={meta.slug} />
+                            <div dangerouslySetInnerHTML={{ __html: contentAfter }} />
+                        </div>
+                    ) : (
+                        <div
+                            className="article-content protected-content mx-auto max-w-3xl select-none text-lg leading-relaxed text-ink/85"
+                            dangerouslySetInnerHTML={{ __html: processedContent }}
+                        />
+                    )}
+
+                    {article && series && <SeriesPager series={series} current={meta.slug} />}
 
                     {/* Related articles for the internal link graph */}
                     <div className="mx-auto mt-16 max-w-3xl border-t-2 border-dashed border-ink/25 pt-10">

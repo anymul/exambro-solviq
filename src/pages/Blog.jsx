@@ -7,7 +7,10 @@ import SEO from '../componenets/SEO';
 import { buildBreadcrumbSchema, ENEVOR_ORGANIZATION_SCHEMA } from '../componenets/Schema';
 import { CtaBand, Hl } from '../componenets/prepone/ui';
 import { CARD_BG } from '../componenets/prepone/tokens';
-import blogsData from '../data/blogs.json';
+import { articleIndex, formatDate } from '../data/articles';
+
+// The hub lists each guide once; MCQ sets and chapter pages are reached from their parent guide.
+const blogsData = articleIndex.filter((a) => !a.parent);
 
 // Each category keeps one pastel across the hub, so a subject is recognisable at a glance.
 const categoryColour = (categories, category) => CARD_BG[Math.max(0, categories.indexOf(category) - 1) % CARD_BG.length];
@@ -134,7 +137,7 @@ const ArticleGrid = ({ posts, categories, isFiltered, resetFilters }) => (
                             <h3 className="font-display lining-nums line-clamp-3 text-balance text-xl font-bold leading-snug">{displayTitle(post.title)}</h3>
                             <p className="mt-3 line-clamp-3 flex-grow text-sm leading-relaxed text-ink/75">{post.seoDescription || post.excerpt}</p>
                             <div className="mt-5 flex items-center justify-between border-t-2 border-dashed border-ink/25 pt-4">
-                                <span className="text-xs font-bold text-ink/65">{post.date}</span>
+                                <span className="text-xs font-bold text-ink/65">Updated {formatDate(post.dateModified)}</span>
                                 <span className="flex items-center text-sm font-extrabold">Read <ArrowRight className="ml-1 h-4 w-4" /></span>
                             </div>
                         </Link>
@@ -190,7 +193,7 @@ export default function SEOBlogHub() {
             "@id": "https://enevorlabs.com/blog#collection",
             "url": "https://enevorlabs.com/blog",
             "name": "CBSE & Bihar Board Class 10 & 12 Study Material & PYQs Hub",
-            "description": "Free PDF downloads for CBSE and Bihar Board Class 10 & 12 Previous Year Question Papers (PYQs), chapter-wise important questions, and revision notes.",
+            "description": "Free CBSE and Bihar Board study material for Class 10 and 12: notes, MCQ banks, VVI questions, derivations and previous year papers.",
             "mainEntity": {
                 "@type": "ItemList",
                 "itemListElement": blogsData.map((post, idx) => ({
@@ -210,7 +213,7 @@ export default function SEOBlogHub() {
     return (
         <div className="min-h-screen bg-wash font-body selection:bg-sun selection:text-ink">
             <SEO
-                title="Download CBSE & Bihar Board Class 10 & 12 PYQs, Important Questions | Enevor Labs"
+                title="CBSE and Bihar Board Class 10 and 12 Study Material"
                 description="Free PDF downloads for CBSE and Bihar Board Class 10 & 12 Previous Year Question Papers (PYQs), chapter-wise important questions, and revision notes."
                 keywords="CBSE class 12 PYQ pdf, Bihar board class 12 important questions, BSEB previous year papers, CBSE marking scheme, class 12 revision notes"
                 canonicalUrl="https://enevorlabs.com/blog"

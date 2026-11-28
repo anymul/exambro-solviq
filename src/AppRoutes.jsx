@@ -19,6 +19,9 @@ import TermsOfService from './pages/Terms.jsx';
 import PrivacyPolicy from './pages/Privacy.jsx';
 import Workshops from './pages/Workshops.jsx';
 import WorkshopRegister from './pages/WorkshopRegister.jsx';
+import StudyHub from './pages/StudyHub.jsx';
+import PercentageCalculator from './pages/PercentageCalculator.jsx';
+import Contact from './pages/Contact.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 export default function AppRoutes() {
@@ -51,6 +54,12 @@ export default function AppRoutes() {
       <Route path="/prepone/revision-notes" element={<RevisionNotes />} />
       <Route path="/workshops" element={<Workshops />} />
       <Route path="/workshops/register" element={<WorkshopRegister />} />
+
+      {/* Study hubs, tools and company pages */}
+      <Route path="/bihar-board/class-12" element={<StudyHub level={12} />} />
+      <Route path="/bihar-board/class-10" element={<StudyHub level={10} />} />
+      <Route path="/tools/board-percentage-calculator" element={<PercentageCalculator />} />
+      <Route path="/contact" element={<Contact />} />
 
       {/* Dynamic Programmatic Articles */}
       <Route path="/study-material/:slug" element={<ArticlePage />} />
