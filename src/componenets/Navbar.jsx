@@ -9,7 +9,7 @@ const PRODUCT = {
     coachone: { name: 'CoachOne', tagline: 'Software for coaching institutes', accent: '#01696f', tint: '#eef6f5' }
 };
 const COACHONE_PATHS = ['/coachone', '/test-management', '/ai-evaluation', '/student-analytics', '/institute-operations', '/book-demo'];
-const DASHBOARD_URL = 'https://coachone.solviq.in';
+const DASHBOARD_URL = 'https://coachone.enevorlabs.com';
 
 const detectProduct = (pathname) => {
     if (pathname.startsWith('/prepone') || pathname.startsWith('/workshops')) return 'prepone';

@@ -74,7 +74,7 @@ const Hero = () => (
                         Book a 20-minute demo
                     </DemoLink>
                     <a
-                        href="https://coachone.solviq.in"
+                        href="https://coachone.enevorlabs.com"
                         onClick={() => trackCta('hero_dashboard')}
                         className="text-white border border-white/35 hover:bg-white/10 px-6 py-4 rounded-xl inline-flex items-center justify-center whitespace-nowrap transition-colors font-bold text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >

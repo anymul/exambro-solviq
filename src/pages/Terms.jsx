@@ -329,7 +329,7 @@ export default function TermsOfService() {
                                     <li>Number of active students enrolled</li>
                                     <li>Feature tier (Basic / Professional / Enterprise)</li>
                                 </ul>
-                                <p className="mb-6">Current pricing is available at <strong>coachone.solviq.in/pricing</strong> and may change with 30 days' advance notice to existing subscribers.</p>
+                                <p className="mb-6">Current pricing is available at <a href="https://enevorlabs.com/coachone/pricing" className="text-indigo-600 hover:underline"><strong>enevorlabs.com/coachone/pricing</strong></a> and may change with 30 days' advance notice to existing subscribers.</p>
 
                                 <h4 className="font-bold text-[#0F172A] text-lg mb-2">4.2 Billing</h4>
                                 <ul className="space-y-2 pl-5 list-disc text-gray-700 mb-6">
@@ -422,7 +422,7 @@ export default function TermsOfService() {
                                     <li>Enevor Labs acts as a Data Processor for student and staff personal data</li>
                                     <li>The institute acts as the Data Controller/Fiduciary</li>
                                     <li>Enevor Labs shall process personal data only as instructed by the institute and as described in the CoachOne Privacy Policy</li>
-                                    <li>Full DPA terms are available at <strong>coachone.solviq.in/dpa</strong></li>
+                                    <li>This section forms the Data Processing Agreement. A signed copy or additional terms can be requested at <strong>support@enevorlabs.com</strong></li>
                                 </ul>
                             </section>
 
