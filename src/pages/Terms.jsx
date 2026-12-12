@@ -274,7 +274,7 @@ export default function TermsOfService() {
                             <div className="mb-10">
                                 <h2 className="font-display text-3xl font-bold text-[#0F172A] mb-2">Terms of Service — CoachOne</h2>
                                 <p className="text-gray-600"><strong>Company:</strong> Enevor Labs Pvt. Ltd.</p>
-                                <p className="text-gray-600"><strong>Product:</strong> CoachOne (Coaching Institute Management Platform)</p>
+                                <p className="text-gray-600"><strong>Product:</strong> CoachOne (Institute Management Platform)</p>
                                 <p className="text-gray-600"><strong>Effective Date:</strong> June 14, 2026</p>
                                 <p className="text-gray-600"><strong>Last Updated:</strong> November 29, 2026</p>
                             </div>
@@ -283,7 +283,7 @@ export default function TermsOfService() {
 
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">1. Acceptance of Terms</h3>
-                                <p className="mb-3">These Terms of Service ("Terms") form a legally binding agreement between <strong>Enevor Labs Pvt. Ltd.</strong> ("Company," "we," "us") and the coaching institute, its authorized representatives, and any staff accessing the CoachOne platform ("Institute," "Client," "you").</p>
+                                <p className="mb-3">These Terms of Service ("Terms") form a legally binding agreement between <strong>Enevor Labs Pvt. Ltd.</strong> ("Company," "we," "us") and the institute, its authorized representatives, and any staff accessing the CoachOne platform ("Institute," "Client," "you"). "Institute" means any organisation that uses CoachOne's services, such as a coaching institute, school, tuition centre or training academy.</p>
                                 <p>By registering for, accessing, or using <strong>CoachOne</strong>, you represent that you are authorized to bind your organization to these Terms and that your organization agrees to comply with them in full.</p>
                             </section>
 
@@ -369,7 +369,7 @@ export default function TermsOfService() {
 
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-4">6. Prohibited Use</h3>
-                                <p className="mb-3">Coaching institutes must not use CoachOne to:</p>
+                                <p className="mb-3">Institutes must not use CoachOne to:</p>
                                 <ul className="space-y-2 pl-5 list-disc text-gray-700">
                                     <li>Process data of individuals who have not given their consent</li>
                                     <li>Conduct fraudulent examinations or manipulate student performance records</li>

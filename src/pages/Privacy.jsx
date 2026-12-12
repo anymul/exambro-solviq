@@ -276,7 +276,7 @@ export default function PrivacyPolicy() {
                             <div className="mb-10">
                                 <h2 className="font-display text-3xl font-bold text-[#0F172A] mb-2">Privacy Policy — CoachOne</h2>
                                 <p className="text-gray-600"><strong>Company:</strong> Enevor Labs Pvt. Ltd.</p>
-                                <p className="text-gray-600"><strong>Product:</strong> CoachOne (Coaching Institute Management Platform)</p>
+                                <p className="text-gray-600"><strong>Product:</strong> CoachOne (Institute Management Platform)</p>
                                 <p className="text-gray-600"><strong>Effective Date:</strong> June 14, 2026</p>
                                 <p className="text-gray-600"><strong>Last Updated:</strong> November 29, 2026</p>
                             </div>
@@ -285,11 +285,11 @@ export default function PrivacyPolicy() {
 
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">1. Introduction</h3>
-                                <p className="mb-3">Enevor Labs Pvt. Ltd. ("Company," "we," "us," or "our"), incorporated under the Companies Act, 2013 with its registered office in Siwan, Bihar, India, operates <strong>CoachOne</strong> — a B2B Coaching Operating System (OS) designed for coaching institutes to manage students, conduct tests, generate AI-powered question papers, and manage fees and staff.</p>
+                                <p className="mb-3">Enevor Labs Pvt. Ltd. ("Company," "we," "us," or "our"), incorporated under the Companies Act, 2013 with its registered office in Siwan, Bihar, India, operates <strong>CoachOne</strong> — a B2B Operating System (OS) designed for institutes to manage students, conduct tests, generate AI-powered question papers, and manage fees and staff. In this policy, <strong>"Institute"</strong> means any organisation that uses CoachOne's services, such as a coaching institute, school, tuition centre or training academy.</p>
                                 <p className="mb-3">This Privacy Policy governs how we collect, process, store, and protect data relating to:</p>
                                 <ul className="space-y-2 pl-5 list-disc text-gray-700 mb-4">
-                                    <li><strong>Coaching Institute Administrators and Staff</strong> (Business Customers)</li>
-                                    <li><strong>Students</strong> of enrolled coaching institutes (End Users)</li>
+                                    <li><strong>Institute Administrators and Staff</strong> (Business Customers)</li>
+                                    <li><strong>Students</strong> of enrolled institutes (End Users)</li>
                                     <li><strong>Parents/Guardians</strong> of enrolled students</li>
                                 </ul>
                                 <p>This policy complies with the <strong>Information Technology Act, 2000</strong>, the <strong>IT (SPDI) Rules, 2011</strong>, the <strong>Digital Personal Data Protection Act, 2023 (DPDPA)</strong>, and applicable data processing obligations under B2B contracts.</p>
@@ -301,9 +301,9 @@ export default function PrivacyPolicy() {
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">2. Data Controller and Processor Relationship</h3>
                                 <p className="mb-3">CoachOne operates under a <strong>dual data relationship</strong>:</p>
                                 <ul className="space-y-2 pl-5 list-disc text-gray-700">
-                                    <li><strong>Enevor Labs Pvt. Ltd.</strong> acts as a <strong>Data Processor</strong> for student personal data entered by coaching institutes.</li>
-                                    <li><strong>Coaching Institutes</strong> act as independent <strong>Data Controllers/Fiduciaries</strong> for the student and parent data they collect and enter into CoachOne.</li>
-                                    <li>Coaching institutes are solely responsible for obtaining valid consent from students, parents/guardians, and staff before entering their data into CoachOne.</li>
+                                    <li><strong>Enevor Labs Pvt. Ltd.</strong> acts as a <strong>Data Processor</strong> for student personal data entered by institutes.</li>
+                                    <li><strong>Institutes</strong> act as independent <strong>Data Controllers/Fiduciaries</strong> for the student and parent data they collect and enter into CoachOne.</li>
+                                    <li>Institutes are solely responsible for obtaining valid consent from students, parents/guardians, and staff before entering their data into CoachOne.</li>
                                     <li>Enevor Labs Pvt. Ltd. acts as the primary <strong>Data Fiduciary</strong> for institute administrator and staff account data.</li>
                                 </ul>
                             </section>
@@ -313,7 +313,7 @@ export default function PrivacyPolicy() {
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-4">3. Data We Collect</h3>
 
-                                <h4 className="font-bold text-[#0F172A] text-lg mb-2">3.1 Coaching Institute (Business Account) Data</h4>
+                                <h4 className="font-bold text-[#0F172A] text-lg mb-2">3.1 Institute (Business Account) Data</h4>
                                 <ul className="space-y-2 pl-5 list-disc text-gray-700 mb-6">
                                     <li><strong>Admin/Owner Account:</strong> Name, business email, phone number, institute name, GSTIN, registered address</li>
                                     <li><strong>Staff Accounts:</strong> Staff name, role (teacher/coordinator/admin), contact email and phone</li>
@@ -321,7 +321,7 @@ export default function PrivacyPolicy() {
                                     <li><strong>Institute Configuration:</strong> Batch structure, subjects, exam calendars, branding assets (logo)</li>
                                 </ul>
 
-                                <h4 className="font-bold text-[#0F172A] text-lg mb-2">3.2 Student Data (Entered by Coaching Institute)</h4>
+                                <h4 className="font-bold text-[#0F172A] text-lg mb-2">3.2 Student Data (Entered by Institute)</h4>
                                 <ul className="space-y-2 pl-5 list-disc text-gray-700 mb-6">
                                     <li><strong>Identity Data:</strong> Student name, date of birth, gender, student enrollment ID</li>
                                     <li><strong>Contact Data:</strong> Student phone number, email address, parent/guardian contact details, home address</li>
@@ -362,11 +362,11 @@ export default function PrivacyPolicy() {
                                         </thead>
                                         <tbody className="text-gray-600">
                                             <tr className="border-b border-gray-100"><td className="p-3">Providing institute management dashboard</td><td className="p-3">Admin & staff account data</td><td className="p-3">Enevor Labs (Controller)</td></tr>
-                                            <tr className="border-b border-gray-100 bg-gray-50"><td className="p-3">Student enrollment and batch management</td><td className="p-3">Student identity & academic data</td><td className="p-3">Coaching Institute (Controller)</td></tr>
-                                            <tr className="border-b border-gray-100"><td className="p-3">Test generation and AI question paper creation</td><td className="p-3">Syllabus config, past performance data</td><td className="p-3">Coaching Institute (Controller)</td></tr>
-                                            <tr className="border-b border-gray-100 bg-gray-50"><td className="p-3">AI answer evaluation and result generation</td><td className="p-3">Student answer submissions</td><td className="p-3">Coaching Institute (Controller)</td></tr>
-                                            <tr className="border-b border-gray-100"><td className="p-3">Fee management and payment reminders</td><td className="p-3">Fee records, student contact</td><td className="p-3">Coaching Institute (Controller)</td></tr>
-                                            <tr className="border-b border-gray-100 bg-gray-50"><td className="p-3">Attendance tracking and reporting</td><td className="p-3">Attendance records</td><td className="p-3">Coaching Institute (Controller)</td></tr>
+                                            <tr className="border-b border-gray-100 bg-gray-50"><td className="p-3">Student enrollment and batch management</td><td className="p-3">Student identity & academic data</td><td className="p-3">Institute (Controller)</td></tr>
+                                            <tr className="border-b border-gray-100"><td className="p-3">Test generation and AI question paper creation</td><td className="p-3">Syllabus config, past performance data</td><td className="p-3">Institute (Controller)</td></tr>
+                                            <tr className="border-b border-gray-100 bg-gray-50"><td className="p-3">AI answer evaluation and result generation</td><td className="p-3">Student answer submissions</td><td className="p-3">Institute (Controller)</td></tr>
+                                            <tr className="border-b border-gray-100"><td className="p-3">Fee management and payment reminders</td><td className="p-3">Fee records, student contact</td><td className="p-3">Institute (Controller)</td></tr>
+                                            <tr className="border-b border-gray-100 bg-gray-50"><td className="p-3">Attendance tracking and reporting</td><td className="p-3">Attendance records</td><td className="p-3">Institute (Controller)</td></tr>
                                             <tr className="border-b border-gray-100"><td className="p-3">Platform performance analytics</td><td className="p-3">Anonymized aggregate usage data</td><td className="p-3">Enevor Labs (Controller)</td></tr>
                                             <tr className="border-b border-gray-100 bg-gray-50"><td className="p-3">Billing and subscription management</td><td className="p-3">Institute billing data</td><td className="p-3">Enevor Labs (Controller)</td></tr>
                                             <tr className="border-b border-gray-100"><td className="p-3">Customer support and onboarding</td><td className="p-3">Account and configuration data</td><td className="p-3">Enevor Labs (Controller)</td></tr>
@@ -374,7 +374,7 @@ export default function PrivacyPolicy() {
                                         </tbody>
                                     </table>
                                 </div>
-                                <p>We <strong>do not</strong> use student data entered by coaching institutes for training our AI models without explicit, separate written consent from the institute.</p>
+                                <p>We <strong>do not</strong> use student data entered by institutes for training our AI models without explicit, separate written consent from the institute.</p>
                             </section>
 
                             <hr className="border-gray-200" />
@@ -434,8 +434,8 @@ export default function PrivacyPolicy() {
                             <hr className="border-gray-200" />
 
                             <section>
-                                <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">7. Coaching Institute Responsibilities</h3>
-                                <p className="mb-3">By using CoachOne, coaching institutes agree to:</p>
+                                <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">7. Institute Responsibilities</h3>
+                                <p className="mb-3">By using CoachOne, institutes agree to:</p>
                                 <ul className="space-y-2 pl-5 list-disc text-gray-700">
                                     <li>Obtain valid and documented consent from students, parents/guardians, and staff before entering their data into CoachOne</li>
                                     <li>Provide students and parents with a copy of this Privacy Policy or their own privacy disclosure that accurately describes data processing through CoachOne</li>
@@ -449,7 +449,7 @@ export default function PrivacyPolicy() {
 
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">8. Rights of Students and Parents</h3>
-                                <p className="mb-3">Students and parents whose data is processed via CoachOne may exercise the following rights under DPDPA 2023 by contacting their <strong>coaching institute administrator</strong> (as Data Controller) or directly contacting Enevor Labs at <strong>support@enevorlabs.com</strong>:</p>
+                                <p className="mb-3">Students and parents whose data is processed via CoachOne may exercise the following rights under DPDPA 2023 by contacting their <strong>institute administrator</strong> (as Data Controller) or directly contacting Enevor Labs at <strong>support@enevorlabs.com</strong>:</p>
                                 <ul className="space-y-2 pl-5 list-disc text-gray-700">
                                     <li><strong>Right to Access:</strong> Obtain a copy of personal data held</li>
                                     <li><strong>Right to Correction:</strong> Request rectification of inaccurate data</li>
@@ -479,7 +479,7 @@ export default function PrivacyPolicy() {
 
                             <section>
                                 <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">10. Children's Data (Students Under 18)</h3>
-                                <p>A significant portion of students managed through CoachOne may be minors. Coaching institutes (as Data Controllers) are solely responsible for obtaining verifiable parental or guardian consent for all students under 18. Enevor Labs will process such data only on the lawful instructions of the institute.</p>
+                                <p>A significant portion of students managed through CoachOne may be minors. Institutes (as Data Controllers) are solely responsible for obtaining verifiable parental or guardian consent for all students under 18. Enevor Labs will process such data only on the lawful instructions of the institute.</p>
                             </section>
 
                             <hr className="border-gray-200" />
