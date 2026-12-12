@@ -22,14 +22,14 @@ export const AppScreenshot = ({ src, alt, width, height, priority }) => (
 );
 
 // Real screenshot from the PrepOne student app, in a phone frame.
-export const PhoneScreenshot = ({ src, alt, className = '' }) => (
+export const PhoneScreenshot = ({ src, alt, className = '', width = 540, height = 1200 }) => (
     <figure className={`mx-auto w-full max-w-[250px] overflow-hidden rounded-[2rem] border-[6px] border-[#032b2e] bg-white shadow-xl shadow-[#032b2e]/25 ${className}`}>
-        <img src={src} alt={alt} width="540" height="1200" loading="lazy" decoding="async" className="block h-auto w-full" />
+        <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" className="block h-auto w-full" />
     </figure>
 );
 
-export const DemoLink = ({ location, className, children, ...rest }) => (
-    <Link to="/book-demo" onClick={() => trackCta(location)} className={className} {...rest}>
+export const DemoLink = ({ location, to = '/book-demo', className, children, ...rest }) => (
+    <Link to={to} onClick={() => trackCta(location)} className={className} {...rest}>
         {children}
     </Link>
 );
@@ -48,7 +48,7 @@ export const SectionHead = ({ title, children, light, center }) => (
 );
 
 // Teal ruled-sheet hero. `visual` is the right-hand real screenshot.
-export const PageHero = ({ eyebrow, title, sub, cta = 'Book a 20-minute demo', location, secondary, note, visual }) => (
+export const PageHero = ({ eyebrow, title, sub, cta = 'Book a 20-minute demo', location, demoTo, secondary, note, visual }) => (
     <section className="co-sheet text-white overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
             <div className="lg:col-span-5">
@@ -60,7 +60,7 @@ export const PageHero = ({ eyebrow, title, sub, cta = 'Book a 20-minute demo', l
                     {sub}
                 </p>
                 <div className="mt-8 flex flex-col sm:flex-row gap-3 co-fade" style={{ '--d': '400ms' }}>
-                    <DemoLink location={location} className={BTN_ON_TEAL}>
+                    <DemoLink location={location} to={demoTo} className={BTN_ON_TEAL}>
                         <Calendar className="w-5 h-5 mr-3" />
                         {cta}
                     </DemoLink>
@@ -148,7 +148,7 @@ export const IconGrid = ({ bg = 'bg-white', title, intro, items, cols = 'lg:grid
 );
 
 // Closing teal band with the demo button.
-export const CtaBand = ({ title, body, location }) => (
+export const CtaBand = ({ title, body, location, demoTo }) => (
     <section className="co-sheet text-white py-20 lg:py-28 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-8">
@@ -156,7 +156,7 @@ export const CtaBand = ({ title, body, location }) => (
                 <p className="mt-6 text-lg text-teal-50/90 leading-relaxed max-w-2xl">{body}</p>
             </div>
             <div className="lg:col-span-4 lg:text-right">
-                <DemoLink location={location} className={`${BTN_ON_TEAL} text-lg`}>
+                <DemoLink location={location} to={demoTo} className={`${BTN_ON_TEAL} text-lg`}>
                     <Calendar className="w-5 h-5 mr-3" />
                     Book a 20-minute demo
                 </DemoLink>

@@ -50,8 +50,10 @@ export default function Footer() {
             links: [
                 { name: 'PrepOne for students', to: '/prepone' },
                 { name: 'CoachOne for institutes', to: '/coachone' },
+                { name: 'CoachOne for Schools', to: '/coachone/schools' },
                 { name: 'AI answer evaluation', to: '/prepone/ai-evaluation-students' },
                 { name: 'CoachOne pricing', to: '/coachone/pricing' },
+                { name: 'School software pricing', to: '/coachone/schools/pricing' },
                 { name: 'Book a demo', to: '/book-demo' }
             ]
         },
@@ -97,7 +99,7 @@ export default function Footer() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
                 {/* The two products */}
-                <div className="grid md:grid-cols-2 gap-4 pt-16">
+                <div className="grid md:grid-cols-3 gap-4 pt-16">
                     <Link to="/prepone" className="group rounded-2xl bg-[#4F46E5] p-7 flex items-start justify-between gap-6 transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                         <div>
                             <div className="text-xl font-extrabold">PrepOne</div>
@@ -116,6 +118,15 @@ export default function Footer() {
                         </div>
                         <ArrowUpRight className="w-6 h-6 flex-shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </Link>
+                    <Link to="/coachone/schools" className="group rounded-2xl bg-[#ffd84d] text-[#032b2e] p-7 flex items-start justify-between gap-6 transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                        <div>
+                            <div className="text-xl font-extrabold">CoachOne for Schools</div>
+                            <p className="mt-1.5 text-sm text-[#032b2e]/80 leading-relaxed max-w-xs">
+                                Admissions, attendance, fees, report cards and a parent app for your school.
+                            </p>
+                        </div>
+                        <ArrowUpRight className="w-6 h-6 flex-shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </Link>
                 </div>
 
                 {/* Brand and links */}
@@ -125,7 +136,7 @@ export default function Footer() {
                             <Logo onDark className="h-8 md:h-9 w-auto" />
                         </Link>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-sm">
-                            AI-powered exam preparation and automated subjective evaluation for CBSE &amp; BSEB students, paired with test operations for coaching institutes.
+                            AI-powered exam preparation and automated subjective evaluation for CBSE &amp; BSEB students, paired with test operations for coaching institutes and school management software for schools.
                         </p>
                         <div className="flex items-center gap-2.5">
                             {socials.map(({ label, href, Icon }) => (

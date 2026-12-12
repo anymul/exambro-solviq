@@ -11,6 +11,7 @@ import prepHomeImg from './assets/UI_Home_Feed.webp';
 import prepAutoscoreImg from './assets/scanner_evaluation.webp';
 import prepReportImg from './assets/post_test_analysis.webp';
 import coachDashboardImg from './assets/coachone/dashboard-home.webp';
+import schoolBriefImg from './assets/schools/school-morning-brief.webp';
 import ProblemStatement from './componenets/ProblemStatement';
 import SEO from './componenets/SEO';
 import { 
@@ -144,7 +145,7 @@ const Hero = () => {
         </h1>
 
         <p className="font-body text-base sm:text-lg text-[#a8b4c4] max-w-2xl mb-8 leading-relaxed co-fade" style={{ '--d': '1000ms' }}>
-          Education shouldn't be an act of guessing in the dark. Enevor Labs builds the intelligence layer that transforms subjective tests into clear, measurable understanding for every student and coaching institute in India.
+          Education shouldn't be an act of guessing in the dark. Enevor Labs builds the intelligence layer that transforms subjective tests into clear, measurable understanding for every student, coaching institute and school in India.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto co-fade" style={{ '--d': '1200ms' }}>
@@ -154,6 +155,10 @@ const Hero = () => {
           </Link>
           <Link to="/coachone" className="group w-full sm:w-auto bg-[#01696f] hover:bg-[#015257] text-white px-5 py-3 rounded-lg font-body font-bold text-sm transition-colors flex items-center justify-center whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
             I Run a Coaching
+            <ArrowRight className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" />
+          </Link>
+          <Link to="/coachone/schools" className="group w-full sm:w-auto bg-[#ffd84d] hover:bg-[#ffe27a] text-[#032b2e] px-5 py-3 rounded-lg font-body font-bold text-sm transition-colors flex items-center justify-center whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            I Run a School
             <ArrowRight className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
@@ -346,6 +351,59 @@ const CoachOneRow = () => (
   </section>
 );
 
+const SchoolsRow = () => (
+  <section className="bg-white py-20 lg:py-28 overflow-hidden">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
+      <div className="lg:col-span-5">
+        <p className="text-sm font-bold text-[#01696f] mb-4">CoachOne for Schools</p>
+        <h2 className="font-display text-4xl md:text-5xl font-bold leading-[1.08] text-[#032b2e]">
+          Run your school from one screen.
+        </h2>
+        <p className="mt-5 text-lg text-gray-600 leading-relaxed max-w-lg">
+          School management software for admissions, attendance, fees, timetable, exams and report cards, with a parent app and a teacher app on every phone.
+        </p>
+        <ul className="mt-7 space-y-3">
+          {[
+            'A morning brief: who is away, which classes need cover, who has not been in for days',
+            'Attendance, leave and fee dues that the office, teachers and parents all see the same way',
+            'A parent app and a teacher app that install on the home screen with your school’s name and logo'
+          ].map((t) => (
+            <li key={t} className="flex items-start">
+              <CheckCircle2 className="w-5 h-5 text-[#01696f] mr-3 mt-0.5 flex-shrink-0" />
+              <span className="text-gray-700">{t}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-9 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-6 gap-y-4">
+          <Link
+            to="/book-demo?for=school"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap bg-[#01696f] hover:bg-[#015257] text-white px-6 py-3.5 rounded-xl font-bold transition-colors shadow-lg shadow-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01696f]"
+          >
+            <Calendar className="w-5 h-5" />
+            Book a school demo
+          </Link>
+          <Link to="/coachone/schools" className="inline-flex items-center whitespace-nowrap font-bold text-[#01696f] hover:text-[#015257]">
+            See everything in CoachOne for Schools <ArrowRight className="w-4 h-4 ml-1.5" />
+          </Link>
+        </div>
+      </div>
+      <div className="lg:col-span-7">
+        <figure className="rounded-xl overflow-hidden bg-white border border-gray-200 shadow-2xl shadow-[#032b2e]/15">
+          <img
+            src={schoolBriefImg}
+            alt="CoachOne morning brief for a school principal: periods with no cover and suggested substitutes, a student absent three days in a row, late marks and fees collected yesterday"
+            width={2000}
+            height={1250}
+            loading="lazy"
+            decoding="async"
+            className="block w-full h-auto"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+);
+
 // 6. How the evaluation engine reads an answer: a marked answer sheet
 const MARKED_LINES = [
   { text: 'Gauss: total flux  ∮ E·dA = q / ε₀', mark: '+1.0' },
@@ -456,8 +514,8 @@ export default function App() {
     <div className="min-h-screen bg-[#F8F9FC] font-body selection:bg-[#4F46E5] selection:text-white">
       <SEO
         title="Enevor Labs | The Intelligence Layer for Learning"
-        description="Enevor Labs builds AI tools that make learning measurable: PrepOne for board exam students and CoachOne for coaching institutes. Based in Bihar."
-        keywords="Enevor Labs, AI educational tools, student evaluation, exam preparation, learning analytics, EdTech India, CoachOne, PrepOne"
+        description="Enevor Labs builds AI tools that make learning measurable: PrepOne for board exam students and CoachOne for coaching institutes and schools. Based in Bihar."
+        keywords="Enevor Labs, AI educational tools, student evaluation, exam preparation, learning analytics, EdTech India, CoachOne, PrepOne, school management software, school ERP India"
         canonicalUrl="https://enevorlabs.com/"
         schema={[
           ENEVOR_ORGANIZATION_SCHEMA,
@@ -491,6 +549,7 @@ export default function App() {
         <Philosophy />
         <PrepOneRow />
         <CoachOneRow />
+        <SchoolsRow />
         <EngineSection />
         <Facts />
       </main>

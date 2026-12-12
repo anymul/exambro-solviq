@@ -1,6 +1,7 @@
 // components/Schema.jsx
 
 import playRating from '../data/play-rating.json';
+import { BASE_RATE as SCHOOL_BASE_RATE } from '../data/schoolPricing';
 
 /**
  * Reusable JSON-LD schema helper components for Schema.org compliance.
@@ -255,5 +256,51 @@ export function buildCoachOneSaasSchema() {
         "description": "For 500+ students, unlimited batches, custom admins, full API access, dedicated onboarding & support."
       }
     ]
+  };
+}
+
+export function buildCoachOneSchoolsSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CoachOne for Schools",
+    "alternateName": "CoachOne school management software",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "School management software (school ERP)",
+    "operatingSystem": "Web, Android and iOS (installable web apps)",
+    "url": "https://enevorlabs.com/coachone/schools",
+    "image": "https://enevorlabs.com/social-banner.jpg",
+    "description": "CoachOne for Schools is school management software for Indian schools: admissions, student records, attendance and leave, fees and receipts, timetable and substitutions, exams and report cards, circulars and homework, certificates, reports and a school website, with a parent app and a teacher app.",
+    "featureList": [
+      "Admissions with an online application form",
+      "Student, parent and staff records",
+      "Daily attendance, leave requests and attendance shortage tracking",
+      "Fee plans, concessions, receipts, dues and online fee payment",
+      "Timetable, teacher absence and substitution cover",
+      "Exams, marks entry, approval and report cards",
+      "Circulars, homework, parent messaging and parent-teacher meetings",
+      "Transfer, bonafide and character certificates and ID cards",
+      "Weekly reports and early-warning flags",
+      "School website with admission enquiries",
+      "Parent app and teacher app that install on the home screen"
+    ],
+    "audience": { "@type": "Audience", "audienceType": "School owners, principals, teachers, school accountants and parents" },
+    "offers": {
+      "@type": "Offer",
+      "name": "CoachOne for Schools base plan",
+      "url": "https://enevorlabs.com/coachone/schools/pricing",
+      "priceCurrency": "INR",
+      "price": String(SCHOOL_BASE_RATE),
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": String(SCHOOL_BASE_RATE),
+        "priceCurrency": "INR",
+        "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitText": "student per month" },
+        "valueAddedTaxIncluded": false
+      },
+      "description": "Per student per month before GST. Includes records, attendance, fees, timetable, exams and report cards, admissions, circulars, the school website, a parent app and a teacher app. Certificates, online fee collection, reports and board prep are paid modules. Minimum bill Rs 1,000 a month."
+    },
+    "author": ENEVOR_ORGANIZATION_SCHEMA,
+    "provider": ENEVOR_ORGANIZATION_SCHEMA
   };
 }

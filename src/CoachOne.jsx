@@ -1230,6 +1230,20 @@ const FAQ = () => {
 };
 
 // --- EPILOGUE: THE NEXT CHAPTER (FINAL CTA) ---
+const SchoolsNote = () => (
+    <section className="bg-[#eef6f5] py-12 border-t border-[#053f43]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div>
+                <h2 className="font-display text-2xl md:text-3xl text-[#032b2e]">Run a school, not a coaching institute?</h2>
+                <p className="mt-2 text-gray-600 max-w-2xl">CoachOne for Schools covers admissions, attendance, fees, timetable, report cards and a parent app and teacher app for your school.</p>
+            </div>
+            <Link to="/coachone/schools" className="inline-flex items-center justify-center whitespace-nowrap bg-[#01696f] hover:bg-[#015257] text-white px-6 py-3.5 rounded-xl font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01696f]">
+                See CoachOne for Schools
+            </Link>
+        </div>
+    </section>
+);
+
 const BottomCTA = () => (
     <section className="co-sheet text-white py-20 lg:py-28 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
@@ -1288,6 +1302,7 @@ export default function CoachOne() {
                 <ROICalculatorSection />
                 <Pricing />
                 <FAQ />
+                <SchoolsNote />
                 <BottomCTA />
             </main>
             <StickyDemoBar />

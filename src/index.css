@@ -387,3 +387,25 @@ button.sticker:hover {
   .animate-draw-path,
   .animate-draw-path-slow { animation: none; stroke-dashoffset: 0; }
 }
+
+/* ---- /coachone/schools scroll reveals ----
+   Elements are only hidden (.sc-pending) by useScrollReveal after JS runs and only if they start below the fold. */
+.sc-sheet { transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms); }
+.sc-sheet.sc-pending { opacity: 0; transform: translateY(44px) scale(0.985); }
+
+/* Red-pen ring draws itself once its sheet has landed, then the note fades in. */
+.sc-ring path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.sc-in .sc-ring path { transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--d, 0ms) + 700ms); }
+.sc-pending .sc-ring path { stroke-dashoffset: 1; }
+.sc-in .sc-note { transition: opacity 0.5s ease calc(var(--d, 0ms) + 1500ms); }
+.sc-pending .sc-note { opacity: 0; }
+
+/* Phones are dealt onto the table, each settling out of a slight tilt. */
+.sc-deal { transition: opacity 0.7s ease var(--d, 0ms), transform 0.9s cubic-bezier(0.22, 1.1, 0.36, 1) var(--d, 0ms); }
+.sc-deal.sc-pending { opacity: 0; transform: translateY(70px) rotate(var(--tilt, 0deg)); }
+
+/* Lenis (smooth scroll on /coachone/schools): the classes exist only while it runs. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }

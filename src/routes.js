@@ -28,6 +28,8 @@ export const loaders = {
   TheoryMarksCalculator: () => import('./pages/TheoryMarksCalculator.jsx'),
   RevisionPlanner: () => import('./pages/RevisionPlanner.jsx'),
   CoachOneGuide: () => import('./pages/CoachOneGuide.jsx'),
+  CoachOneSchools: () => import('./pages/CoachOneSchools.jsx'),
+  CoachOneSchoolsPricing: () => import('./pages/CoachOneSchoolsPricing.jsx'),
   Trust: () => import('./pages/Trust.jsx'),
   NotFound: () => import('./pages/NotFound.jsx'),
 };
@@ -64,6 +66,8 @@ export const PAGE_ROUTES = [
   ['/exams/bihar-board-class-12-exam-2027', 'ExamDates', { kind: 'bseb12' }],
   ['/tools/theory-marks-needed-calculator', 'TheoryMarksCalculator'],
   ['/tools/board-revision-planner', 'RevisionPlanner'],
+  ['/coachone/schools', 'CoachOneSchools'],
+  ['/coachone/schools/pricing', 'CoachOneSchoolsPricing'],
   ['/coachone/pricing', 'CoachOneGuide', { kind: 'pricing' }],
   ['/coachone/coaching-institute-management-software', 'CoachOneGuide', { kind: 'software' }],
   ['/coachone/vs-excel-and-whatsapp', 'CoachOneGuide', { kind: 'compare' }],

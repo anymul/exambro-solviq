@@ -39,6 +39,8 @@ registerPages({
   TheoryMarksCalculator: byFile('./pages/TheoryMarksCalculator.jsx'),
   RevisionPlanner: byFile('./pages/RevisionPlanner.jsx'),
   CoachOneGuide: byFile('./pages/CoachOneGuide.jsx'),
+  CoachOneSchools: byFile('./pages/CoachOneSchools.jsx'),
+  CoachOneSchoolsPricing: byFile('./pages/CoachOneSchoolsPricing.jsx'),
   Trust: byFile('./pages/Trust.jsx'),
   NotFound: byFile('./pages/NotFound.jsx'),
 });

@@ -39,6 +39,8 @@ function checkFile(relPath) {
 checkFile('index.html');
 checkFile('prepone/index.html');
 checkFile('coachone/index.html');
+checkFile('coachone/schools/index.html');
+checkFile('coachone/schools/pricing/index.html');
 checkFile('about/index.html');
 checkFile('blog/index.html');
 checkFile('study-material/class-12-physics-notes-all-chapters-pdf/index.html');

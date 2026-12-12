@@ -1,19 +1,113 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
+import { useLocation } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import { Calendar, CheckCircle2 } from 'lucide-react';
 import Navbar from '../componenets/Navbar';
 import Footer from '../componenets/Footer';
 import SEO from '../componenets/SEO';
 import { buildBreadcrumbSchema } from '../componenets/Schema';
+import { PILOT_DAYS, PILOT_STUDENTS, readPlan, rupees } from '../data/schoolPricing';
 
 const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'A4vZc8WfHhQoTWGyoYVXZ';
 
+const INPUT = 'w-full bg-white border border-gray-300 px-3.5 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#01696f]/30 focus:border-[#01696f] transition-colors text-gray-900 placeholder-gray-400 text-sm';
+const LABEL = 'block text-sm font-bold text-[#032b2e] mb-1.5';
+
+// The two kinds of customer the demo is for. The page opens on coaching institutes (what the prerendered page says) and switches to schools
+// once the browser has loaded with ?for=school, which is where "CoachOne for Schools" sends people.
+const AUDIENCES = {
+    coaching: {
+        label: 'coaching institute',
+        formName: 'CoachOne demo request',
+        eyebrow: 'Book a demo',
+        title: 'See CoachOne on your own question papers.',
+        lede: 'A 20-minute live session with your subjects, your board and your batch size. No sales pressure.',
+        bullets: [
+            'A real handwritten answer sheet, checked live',
+            'The batch report and WhatsApp report card it produces',
+            'A price for your student count: Starter is ₹999 a month for up to 75 students',
+            'A rollout plan for your teachers, if you want to go ahead'
+        ],
+        footnote: 'Prefer to test first? Ask us for a free pilot on your own batch papers.',
+        formTitle: 'Tell us about your institute',
+        formLede: 'We will tailor the demo to your streams and batch schedule.',
+        nameLabel: 'Institute Name',
+        studentsLabel: 'Number of Active Students',
+        students: [
+            ['Under 75 (Starter)', 'Up to 75 Students (Starter)'],
+            ['75 - 200 (Growth)', '75 - 200 Students (Growth)'],
+            ['200 - 500 (Scale)', '200 - 500 Students (Scale)'],
+            ['500+ (Enterprise)', '500+ Students (Enterprise)']
+        ],
+        button: 'Schedule Live Walkthrough',
+        busy: 'Booking your session...'
+    },
+    school: {
+        label: 'school',
+        formName: 'CoachOne for Schools demo request',
+        eyebrow: 'Book a school demo',
+        title: 'See CoachOne on a school like yours.',
+        lede: 'A 20-minute live session on a demo school, with your board, your classes and your questions. No sales pressure.',
+        bullets: [
+            'The morning brief, live: who is away, which lessons need cover, who has been absent for days',
+            'A register, a fee collection and a report card, start to finish',
+            'The parent app and the teacher app on a real phone',
+            'A quote for your number of students and the modules you want'
+        ],
+        footnote: 'Want to start small? Tell us which module you would try first, such as attendance or fees.',
+        formTitle: 'Tell us about your school',
+        formLede: 'We will tailor the demo to your board, classes and the modules you care about.',
+        nameLabel: 'School Name',
+        studentsLabel: 'Number of Students',
+        students: [
+            ['Up to 300', 'Up to 300 students'],
+            ['300 - 800', '300 - 800 students'],
+            ['800 - 1,500', '800 - 1,500 students'],
+            ['1,500+', '1,500+ students']
+        ],
+        button: 'Book My School Demo',
+        busy: 'Booking your demo...'
+    }
+};
+
+// The student band in the form that holds a number of students from the calculator.
+const bandFor = (n) => (n <= 300 ? 'Up to 300' : n <= 800 ? '300 - 800' : n <= 1500 ? '800 - 1,500' : '1,500+');
+
+const BOARDS = ['CBSE', 'ICSE / ISC', 'State board', 'Other'];
+const ROLES = ['Owner or director', 'Principal', 'Administrator or office', 'Accountant', 'Teacher', 'Other'];
+const INTERESTS = [
+    'Morning brief and reports', 'Attendance and leave', 'Fees and online payment', 'Timetable and substitutions',
+    'Exams and report cards', 'Admissions', 'Parent app', 'Teacher app', 'School website'
+];
+
+// True once the page is running in the browser (false while rendering on the server and while hydrating), so the first render matches the prerendered HTML.
+const subscribeNever = () => () => {};
+const useHydrated = () => useSyncExternalStore(subscribeNever, () => true, () => false);
+
 export default function BookDemo() {
     const formRef = useRef(null);
+    const { search } = useLocation();
+    const hydrated = useHydrated();
+    const [choice, setChoice] = useState(null);
     const [status, setStatus] = useState('idle');
     const [message, setMessage] = useState('');
+
+    const asked = hydrated && new URLSearchParams(search).get('for') === 'school' ? 'school' : 'coaching';
+    const audience = choice || asked;
+    const copy = AUDIENCES[audience];
+    const isSchool = audience === 'school';
+    // A plan built in the pricing calculator, or a pilot request, arrives in the link. Read it only in the browser so the prerendered page stays plain.
+    const plan = hydrated && isSchool ? readPlan(search) : null;
+    const pilot = Boolean(plan?.pilot);
+    const picked = plan && !plan.pilot ? plan : null;
+
+    const pick = (next) => {
+        setChoice(next);
+        setStatus('idle');
+        setMessage('');
+    };
 
     const handleSubmit = async (event) => {
         event.preventDefault();
@@ -29,20 +123,43 @@ export default function BookDemo() {
 
         try {
             // The template body renders {{message}}, so build it from the answers instead of sending a blank field.
-            const data = Object.fromEntries(new FormData(formRef.current));
-            const details = [
-                `Name: ${data.from_name}`,
-                `Mobile: ${data.phone}`,
-                `Institute: ${data.institute_name}`,
-                `Active students: ${data.active_students}`
-            ].join('\n');
+            const form = new FormData(formRef.current);
+            const data = Object.fromEntries(form);
+            const interests = form.getAll('interests');
+            const lines = isSchool
+                ? [
+                    'Type: School',
+                    `Name: ${data.from_name}`,
+                    `Mobile: ${data.phone}`,
+                    data.email ? `Email: ${data.email}` : null,
+                    `School: ${data.institute_name}`,
+                    `Role: ${data.role}`,
+                    `City and state: ${data.city}`,
+                    `Board: ${data.board}`,
+                    `Students: ${data.active_students}`,
+                    `Wants to see: ${interests.length ? interests.join(', ') : 'Not specified'}`,
+                    pilot ? `Request: free ${PILOT_DAYS}-day pilot for up to ${PILOT_STUDENTS} students` : null,
+                    picked ? `Plan from the pricing calculator: ${picked.text}` : null
+                ]
+                : [
+                    `Name: ${data.from_name}`,
+                    `Mobile: ${data.phone}`,
+                    `Institute: ${data.institute_name}`,
+                    `Active students: ${data.active_students}`
+                ];
 
             await emailjs.send(
                 EMAILJS_SERVICE_ID,
                 EMAILJS_TEMPLATE_ID,
-                { ...data, message: `${data.form_name}\n\n${details}` },
+                { ...data, interests: interests.join(', '), audience, message: `${data.form_name}\n\n${lines.filter(Boolean).join('\n')}` },
                 EMAILJS_PUBLIC_KEY
             );
+
+            try {
+                window.gtag?.('event', 'coachone_demo_request', { audience });
+            } catch {
+                // analytics may be blocked
+            }
 
             setStatus('success');
             setMessage('Your demo request has been received! Our team will reach out within 24 hours.');
@@ -57,8 +174,8 @@ export default function BookDemo() {
     return (
         <div className="min-h-screen bg-white font-body selection:bg-[#01696f] selection:text-white">
             <SEO
-                title="Book a Demo | CoachOne by Enevor Labs"
-                description="Book a 20-minute CoachOne walkthrough: AI bulk evaluation, student analytics and the test studio for your institute."
+                title="Book a Demo | CoachOne for Coaching Institutes and Schools"
+                description="Book a free 20-minute CoachOne demo. Coaching institutes see AI copy checking and student analytics; schools see attendance, fees, report cards and the parent and teacher apps."
                 canonicalUrl="https://enevorlabs.com/book-demo"
                 schema={[
                     buildBreadcrumbSchema([
@@ -74,21 +191,16 @@ export default function BookDemo() {
                 <section className="co-sheet text-white overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-28 min-h-[80vh]">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
                         <div className="lg:col-span-5">
-                            <p className="co-note text-xl text-[#ffd84d] mb-3 inline-block co-fade">Book a demo</p>
+                            <p className="co-note text-xl text-[#ffd84d] mb-3 inline-block co-fade">{copy.eyebrow}</p>
                             <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.05] co-fade" style={{ '--d': '100ms' }}>
-                                See CoachOne on your own question papers.
+                                {copy.title}
                             </h1>
                             <p className="font-body text-lg text-teal-50/90 mt-6 max-w-md leading-relaxed co-fade" style={{ '--d': '250ms' }}>
-                                A 20-minute live session with your subjects, your board and your batch size. No sales pressure.
+                                {copy.lede}
                             </p>
 
                             <ul className="mt-9 space-y-4 co-fade" style={{ '--d': '400ms' }}>
-                                {[
-                                    'A real handwritten answer sheet, checked live',
-                                    'The batch report and WhatsApp report card it produces',
-                                    'A price for your student count: Starter is ₹999 a month for up to 75 students',
-                                    'A rollout plan for your teachers, if you want to go ahead'
-                                ].map((item) => (
+                                {copy.bullets.map((item) => (
                                     <li key={item} className="flex items-start text-teal-50/95">
                                         <CheckCircle2 className="w-5 h-5 text-[#ffd84d] mr-3 flex-shrink-0 mt-0.5" />
                                         <span className="leading-relaxed">{item}</span>
@@ -97,36 +209,53 @@ export default function BookDemo() {
                             </ul>
 
                             <p className="mt-8 text-sm text-teal-100/75 co-fade" style={{ '--d': '550ms' }}>
-                                Prefer to test first? Ask us for a free pilot on your own batch papers.
+                                {copy.footnote}
                             </p>
                         </div>
 
                         <div className="lg:col-span-7 co-rise">
                             <div className="rounded-2xl bg-white text-gray-900 p-7 sm:p-10 shadow-xl shadow-[#032b2e]/30 max-w-2xl lg:ml-auto">
-                                <h2 className="font-display text-2xl sm:text-3xl text-[#032b2e] mb-1">Tell us about your institute</h2>
-                                <p className="text-sm text-gray-600 mb-6">We will tailor the demo to your streams and batch schedule.</p>
+                                <div role="group" aria-label="What do you run?" className="grid grid-cols-2 gap-1 p-1 mb-7 rounded-xl bg-[#eef6f5]">
+                                    {Object.entries(AUDIENCES).map(([key, option]) => (
+                                        <button
+                                            key={key}
+                                            type="button"
+                                            onClick={() => pick(key)}
+                                            aria-pressed={audience === key}
+                                            className={`px-3 py-2.5 rounded-lg text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01696f] ${audience === key ? 'bg-[#01696f] text-white shadow-sm' : 'text-[#032b2e] hover:bg-white/70'}`}
+                                        >
+                                            I run a {option.label}
+                                        </button>
+                                    ))}
+                                </div>
 
-                                <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
-                                    <input type="hidden" name="form_name" value="CoachOne demo request" />
+                                <h2 className="font-display text-2xl sm:text-3xl text-[#032b2e] mb-1">{copy.formTitle}</h2>
+                                <p className="text-sm text-gray-600 mb-6">{copy.formLede}</p>
+
+                                <form key={`${audience}${picked ? '-plan' : ''}`} ref={formRef} onSubmit={handleSubmit} className="space-y-5">
+                                    <input type="hidden" name="form_name" value={copy.formName} />
                                     <input type="hidden" name="to_name" value="Anmol" />
+
+                                    {pilot && (
+                                        <div role="status" className="rounded-xl border border-[#01696f]/30 bg-[#eef6f5] p-4 text-sm leading-relaxed text-[#032b2e]">
+                                            <strong>Free {PILOT_DAYS}-day pilot.</strong> For up to {PILOT_STUDENTS} students, with every module. We set it up with you and confirm by phone.
+                                        </div>
+                                    )}
+                                    {picked && (
+                                        <div role="status" className="rounded-xl border border-[#01696f]/30 bg-[#eef6f5] p-4 text-sm leading-relaxed text-[#032b2e]">
+                                            <strong>Your plan from the calculator</strong>
+                                            <span className="mt-1 block">{picked.text}.</span>
+                                            <span className="mt-1 block text-xs text-gray-600">About {rupees(Math.round(picked.q.total))} for the first invoice with GST. We confirm the final price in the demo, before you pay anything.</span>
+                                        </div>
+                                    )}
 
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div>
-                                            <label htmlFor="from_name" className="block text-sm font-bold text-[#032b2e] mb-1.5">
-                                                Full Name
-                                            </label>
-                                            <input
-                                                id="from_name"
-                                                name="from_name"
-                                                type="text"
-                                                required
-                                                className="w-full bg-white border border-gray-300 px-3.5 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#01696f]/30 focus:border-[#01696f] transition-colors text-gray-900 placeholder-gray-400 text-sm"
-                                            />
+                                            <label htmlFor="from_name" className={LABEL}>Full Name</label>
+                                            <input id="from_name" name="from_name" type="text" autoComplete="name" required className={INPUT} />
                                         </div>
                                         <div>
-                                            <label htmlFor="phone" className="block text-sm font-bold text-[#032b2e] mb-1.5">
-                                                Mobile Number
-                                            </label>
+                                            <label htmlFor="phone" className={LABEL}>Mobile Number</label>
                                             <input
                                                 id="phone"
                                                 name="phone"
@@ -136,40 +265,68 @@ export default function BookDemo() {
                                                 pattern="(\+91[\s\-]?)?[6-9][0-9]{4}[\s\-]?[0-9]{5}"
                                                 title="Enter a 10-digit mobile number, with or without +91"
                                                 required
-                                                className="w-full bg-white border border-gray-300 px-3.5 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#01696f]/30 focus:border-[#01696f] transition-colors text-gray-900 placeholder-gray-400 text-sm"
+                                                className={INPUT}
                                             />
                                         </div>
                                     </div>
 
                                     <div>
-                                        <label htmlFor="institute_name" className="block text-sm font-bold text-[#032b2e] mb-1.5">
-                                            Institute Name
-                                        </label>
-                                        <input
-                                            id="institute_name"
-                                            name="institute_name"
-                                            type="text"
-                                            required
-                                            className="w-full bg-white border border-gray-300 px-3.5 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#01696f]/30 focus:border-[#01696f] transition-colors text-gray-900 placeholder-gray-400 text-sm"
-                                        />
+                                        <label htmlFor="institute_name" className={LABEL}>{copy.nameLabel}</label>
+                                        <input id="institute_name" name="institute_name" type="text" autoComplete="organization" required className={INPUT} />
                                     </div>
 
+                                    {isSchool && (
+                                        <>
+                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                <div>
+                                                    <label htmlFor="role" className={LABEL}>Your Role</label>
+                                                    <select id="role" name="role" required defaultValue="" className={INPUT}>
+                                                        <option value="" disabled>Choose one</option>
+                                                        {ROLES.map((role) => <option key={role} value={role}>{role}</option>)}
+                                                    </select>
+                                                </div>
+                                                <div>
+                                                    <label htmlFor="city" className={LABEL}>City and State</label>
+                                                    <input id="city" name="city" type="text" autoComplete="address-level2" placeholder="e.g. Patna, Bihar" required className={INPUT} />
+                                                </div>
+                                            </div>
+
+                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                <div>
+                                                    <label htmlFor="board" className={LABEL}>Board</label>
+                                                    <select id="board" name="board" required defaultValue="" className={INPUT}>
+                                                        <option value="" disabled>Choose one</option>
+                                                        {BOARDS.map((board) => <option key={board} value={board}>{board}</option>)}
+                                                    </select>
+                                                </div>
+                                                <div>
+                                                    <label htmlFor="email" className={LABEL}>Email <span className="font-normal text-gray-500">(optional)</span></label>
+                                                    <input id="email" name="email" type="email" autoComplete="email" className={INPUT} />
+                                                </div>
+                                            </div>
+                                        </>
+                                    )}
+
                                     <div>
-                                        <label htmlFor="active_students" className="block text-sm font-bold text-[#032b2e] mb-1.5">
-                                            Number of Active Students
-                                        </label>
-                                        <select
-                                            id="active_students"
-                                            name="active_students"
-                                            required
-                                            className="w-full bg-white border border-gray-300 px-3.5 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#01696f]/30 focus:border-[#01696f] transition-colors text-gray-900 text-sm"
-                                        >
-                                            <option value="Under 75 (Starter)">Up to 75 Students (Starter)</option>
-                                            <option value="75 - 200 (Growth)">75 - 200 Students (Growth)</option>
-                                            <option value="200 - 500 (Scale)">200 - 500 Students (Scale)</option>
-                                            <option value="500+ (Enterprise)">500+ Students (Enterprise)</option>
+                                        <label htmlFor="active_students" className={LABEL}>{copy.studentsLabel}</label>
+                                        <select id="active_students" name="active_students" required defaultValue={picked ? bandFor(picked.q.students) : undefined} className={INPUT}>
+                                            {copy.students.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                                         </select>
                                     </div>
+
+                                    {isSchool && (
+                                        <fieldset>
+                                            <legend className={LABEL}>What would you like to see? <span className="font-normal text-gray-500">(pick any)</span></legend>
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 mt-2">
+                                                {INTERESTS.map((interest) => (
+                                                    <label key={interest} className="flex items-center gap-2.5 text-sm text-gray-800 cursor-pointer">
+                                                        <input type="checkbox" name="interests" value={interest} className="w-4 h-4 rounded border-gray-300 text-[#01696f] focus:ring-[#01696f]" />
+                                                        {interest}
+                                                    </label>
+                                                ))}
+                                            </div>
+                                        </fieldset>
+                                    )}
 
                                     <button
                                         type="submit"
@@ -177,7 +334,7 @@ export default function BookDemo() {
                                         className="w-full bg-[#01696f] hover:bg-[#015257] disabled:bg-gray-300 disabled:cursor-not-allowed text-white px-6 py-4 rounded-xl flex items-center justify-center transition-colors font-bold text-base mt-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01696f]"
                                     >
                                         <Calendar className="w-4 h-4 mr-2" />
-                                        {status === 'submitting' ? 'Booking your session...' : 'Schedule Live Walkthrough'}
+                                        {status === 'submitting' ? copy.busy : pilot ? 'Request My Free Pilot' : copy.button}
                                     </button>
 
                                     {message && (

@@ -51,6 +51,8 @@ export default function Navbar({ theme = 'dark' }) {
 
     const instituteLinks = [
         { name: 'CoachOne Overview', path: '/coachone' },
+        { name: 'CoachOne for Schools', path: '/coachone/schools' },
+        { name: 'School Software Pricing', path: '/coachone/schools/pricing' },
         { name: 'Academic Test Studio', path: '/test-management' },
         { name: 'AI Subjective Evaluation', path: '/ai-evaluation' },
         { name: 'Pedagogical Telemetry', path: '/student-analytics' },
@@ -116,6 +118,7 @@ export default function Navbar({ theme = 'dark' }) {
                                 );
                             })}
 
+                            <Link to="/coachone/schools" className={`px-3 py-2 rounded-lg font-body font-semibold text-sm transition-colors ${linkBase}`}>For Schools</Link>
                             <Link to="/blog" className={`px-3 py-2 rounded-lg font-body font-semibold text-sm transition-colors ${linkBase}`}>Blog</Link>
                             <Link to="/about" className={`px-3 py-2 rounded-lg font-body font-semibold text-sm transition-colors ${linkBase}`}>About</Link>
                         </div>
@@ -197,6 +200,10 @@ export default function Navbar({ theme = 'dark' }) {
                             <Laptop className="w-6 h-6" />
                             <span className="font-body font-bold text-sm">For Institutes</span>
                             <span className="text-[11px] text-white/75">CoachOne</span>
+                        </Link>
+                        <Link to="/coachone/schools" onClick={() => setMobileMenuOpen(false)} className="col-span-2 bg-[#ffd84d] text-[#032b2e] p-4 rounded-2xl flex items-center justify-center text-center gap-3 active:scale-95 transition-transform">
+                            <span className="font-body font-bold text-sm">For Schools</span>
+                            <span className="text-[11px] text-[#032b2e]/75">CoachOne for Schools</span>
                         </Link>
                     </div>
 

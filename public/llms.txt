@@ -5,6 +5,7 @@
 ## Products
 - [PrepOne](https://enevorlabs.com/prepone): AI exam preparation for CBSE and Bihar Board (BSEB) Class 10 and 12 students. Handwritten answer marking in about 60 seconds, chapter-wise PYQs, adaptive practice, mock tests and spaced-repetition revision. Free to download on Google Play.
 - [CoachOne](https://enevorlabs.com/coachone): Software for coaching institutes. AI handwritten copy checking, a test paper builder with a question bank, student analytics and WhatsApp parent reports. Plans start at Rs 999 per month.
+- [CoachOne for Schools](https://enevorlabs.com/coachone/schools): School management software (school ERP) for Indian schools. Admissions, student records, attendance and leave, fees and receipts, timetable and substitutions, exams and report cards, circulars and homework, certificates, weekly reports and a school website, with a parent app and a teacher app that install on the phone. Pricing starts at Rs 4 per student per month before GST.
 
 ## PrepOne features
 - [AutoScore AI: handwritten answer marking](https://enevorlabs.com/prepone/ai-evaluation-students)
@@ -21,6 +22,8 @@
 - [Pricing](https://enevorlabs.com/coachone/pricing): from Rs 999 a month; AI copy checking Rs 1.50 a page
 - [Coaching institute management software](https://enevorlabs.com/coachone/coaching-institute-management-software)
 - [CoachOne vs Excel and WhatsApp](https://enevorlabs.com/coachone/vs-excel-and-whatsapp)
+- [CoachOne for Schools](https://enevorlabs.com/coachone/schools): the school edition, with the morning brief, attendance, fees, timetable, exams, parent app and teacher app
+- [CoachOne for Schools pricing](https://enevorlabs.com/coachone/schools/pricing): from Rs 4 per student per month before GST (Rs 3.40 if paid yearly), paid modules per student, minimum bill Rs 1,000 a month, free 30-day pilot for up to 50 students
 - [Book a demo](https://enevorlabs.com/book-demo)
 
 ## Study material (free, by Anmol Kumar, IITGN)
