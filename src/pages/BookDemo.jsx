@@ -12,6 +12,9 @@ const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'A4vZc8WfHhQoTWGyoYVXZ';
 
+// Google Ads "Submit lead form" conversion (conversion ID / label).
+const LEAD_CONVERSION = 'AW-18339761180/xvhlCP2iqcwdEJyYiqlE';
+
 const INPUT = 'w-full bg-white border border-gray-300 px-3.5 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#01696f]/30 focus:border-[#01696f] transition-colors text-gray-900 placeholder-gray-400 text-sm';
 const LABEL = 'block text-sm font-bold text-[#032b2e] mb-1.5';
 
@@ -157,6 +160,7 @@ export default function BookDemo() {
 
             try {
                 window.gtag?.('event', 'coachone_demo_request', { audience });
+                window.gtag?.('event', 'conversion', { send_to: LEAD_CONVERSION });
             } catch {
                 // analytics may be blocked
             }
