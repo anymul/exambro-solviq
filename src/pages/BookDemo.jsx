@@ -51,8 +51,8 @@ const AUDIENCES = {
     school: {
         label: 'school',
         formName: 'CoachOne for Schools demo request',
-        eyebrow: 'Book a school demo',
-        title: 'See CoachOne on a school like yours.',
+        eyebrow: 'CoachOne for Schools',
+        title: 'Book a free 20-minute demo for your school.',
         lede: 'A 20-minute live session on a demo school, with your board, your classes and your questions. No sales pressure.',
         bullets: [
             'The morning brief, live: who is away, which lessons need cover, who has been absent for days',
@@ -62,12 +62,12 @@ const AUDIENCES = {
         ],
         footnote: 'Want to start small? Tell us which module you would try first, such as attendance or fees.',
         formTitle: 'Tell us about your school',
-        formLede: 'We will tailor the demo to your board, classes and the modules you care about.',
+        formLede: 'Four quick details. We will call you to fix a time.',
         nameLabel: 'School Name',
         studentsLabel: 'Number of Students',
         students: [
-            ['Up to 300', 'Up to 300 students'],
-            ['300 - 800', '300 - 800 students'],
+            ['Less than 500', 'Less than 500 students'],
+            ['500 - 800', '500 - 800 students'],
             ['800 - 1,500', '800 - 1,500 students'],
             ['1,500+', '1,500+ students']
         ],
@@ -77,14 +77,8 @@ const AUDIENCES = {
 };
 
 // The student band in the form that holds a number of students from the calculator.
-const bandFor = (n) => (n <= 300 ? 'Up to 300' : n <= 800 ? '300 - 800' : n <= 1500 ? '800 - 1,500' : '1,500+');
+const bandFor = (n) => (n < 500 ? 'Less than 500' : n <= 800 ? '500 - 800' : n <= 1500 ? '800 - 1,500' : '1,500+');
 
-const BOARDS = ['CBSE', 'ICSE / ISC', 'State board', 'Other'];
-const ROLES = ['Owner or director', 'Principal', 'Administrator or office', 'Accountant', 'Teacher', 'Other'];
-const INTERESTS = [
-    'Morning brief and reports', 'Attendance and leave', 'Fees and online payment', 'Timetable and substitutions',
-    'Exams and report cards', 'Admissions', 'Parent app', 'Teacher app', 'School website'
-];
 
 // True once the page is running in the browser (false while rendering on the server and while hydrating), so the first render matches the prerendered HTML.
 const subscribeNever = () => () => {};
@@ -186,19 +180,13 @@ export default function BookDemo() {
             // The template body renders {{message}}, so build it from the answers instead of sending a blank field.
             const form = new FormData(formRef.current);
             const data = Object.fromEntries(form);
-            const interests = form.getAll('interests');
             const lines = isSchool
                 ? [
                     'Type: School',
                     `Name: ${data.from_name}`,
                     `Mobile: ${data.phone}`,
-                    data.email ? `Email: ${data.email}` : null,
                     `School: ${data.institute_name}`,
-                    `Role: ${data.role}`,
-                    `City and state: ${data.city}`,
-                    `Board: ${data.board}`,
                     `Students: ${data.active_students}`,
-                    `Wants to see: ${interests.length ? interests.join(', ') : 'Not specified'}`,
                     pilot ? `Request: free ${PILOT_DAYS}-day pilot for up to ${PILOT_STUDENTS} students` : null,
                     picked ? `Plan from the pricing calculator: ${picked.text}` : null
                 ]
@@ -212,7 +200,7 @@ export default function BookDemo() {
             await emailjs.send(
                 EMAILJS_SERVICE_ID,
                 EMAILJS_TEMPLATE_ID,
-                { ...data, interests: interests.join(', '), audience, message: `${data.form_name}\n\n${lines.filter(Boolean).join('\n')}` },
+                { ...data, audience, message: `${data.form_name}\n\n${lines.filter(Boolean).join('\n')}` },
                 EMAILJS_PUBLIC_KEY
             );
 
@@ -255,7 +243,7 @@ export default function BookDemo() {
             <main className="coachone">
                 <section className="co-sheet text-white overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-28 min-h-[80vh]">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-                        <div className="lg:col-span-5">
+                        <div className="lg:col-span-5 order-2 lg:order-none">
                             <p className="co-note text-xl text-[#ffd84d] mb-3 inline-block co-fade">{copy.eyebrow}</p>
                             <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.05] co-fade" style={{ '--d': '100ms' }}>
                                 {copy.title}
@@ -278,7 +266,7 @@ export default function BookDemo() {
                             </p>
                         </div>
 
-                        <div className="lg:col-span-7 co-rise">
+                        <div className="lg:col-span-7 co-rise order-1 lg:order-none">
                             <div className="rounded-2xl bg-white text-gray-900 p-7 sm:p-10 shadow-xl shadow-[#032b2e]/30 max-w-2xl lg:ml-auto">
                                 <div role="group" aria-label="What do you run?" className="grid grid-cols-2 gap-1 p-1 mb-7 rounded-xl bg-[#eef6f5]">
                                     {Object.entries(AUDIENCES).map(([key, option]) => (
@@ -340,58 +328,13 @@ export default function BookDemo() {
                                         <input id="institute_name" name="institute_name" type="text" autoComplete="organization" required className={INPUT} />
                                     </div>
 
-                                    {isSchool && (
-                                        <>
-                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                                <div>
-                                                    <label htmlFor="role" className={LABEL}>Your Role</label>
-                                                    <select id="role" name="role" required defaultValue="" className={INPUT}>
-                                                        <option value="" disabled>Choose one</option>
-                                                        {ROLES.map((role) => <option key={role} value={role}>{role}</option>)}
-                                                    </select>
-                                                </div>
-                                                <div>
-                                                    <label htmlFor="city" className={LABEL}>City and State</label>
-                                                    <input id="city" name="city" type="text" autoComplete="address-level2" placeholder="e.g. Patna, Bihar" required className={INPUT} />
-                                                </div>
-                                            </div>
-
-                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                                <div>
-                                                    <label htmlFor="board" className={LABEL}>Board</label>
-                                                    <select id="board" name="board" required defaultValue="" className={INPUT}>
-                                                        <option value="" disabled>Choose one</option>
-                                                        {BOARDS.map((board) => <option key={board} value={board}>{board}</option>)}
-                                                    </select>
-                                                </div>
-                                                <div>
-                                                    <label htmlFor="email" className={LABEL}>Email <span className="font-normal text-gray-500">(optional)</span></label>
-                                                    <input id="email" name="email" type="email" autoComplete="email" className={INPUT} />
-                                                </div>
-                                            </div>
-                                        </>
-                                    )}
-
                                     <div>
                                         <label htmlFor="active_students" className={LABEL}>{copy.studentsLabel}</label>
-                                        <select id="active_students" name="active_students" required defaultValue={picked ? bandFor(picked.q.students) : undefined} className={INPUT}>
+                                        <select id="active_students" name="active_students" required defaultValue={picked ? bandFor(picked.q.students) : ''} className={INPUT}>
+                                            <option value="" disabled>Choose one</option>
                                             {copy.students.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                                         </select>
                                     </div>
-
-                                    {isSchool && (
-                                        <fieldset>
-                                            <legend className={LABEL}>What would you like to see? <span className="font-normal text-gray-500">(pick any)</span></legend>
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 mt-2">
-                                                {INTERESTS.map((interest) => (
-                                                    <label key={interest} className="flex items-center gap-2.5 text-sm text-gray-800 cursor-pointer">
-                                                        <input type="checkbox" name="interests" value={interest} className="w-4 h-4 rounded border-gray-300 text-[#01696f] focus:ring-[#01696f]" />
-                                                        {interest}
-                                                    </label>
-                                                ))}
-                                            </div>
-                                        </fieldset>
-                                    )}
 
                                     <button
                                         type="submit"
