@@ -336,7 +336,7 @@ const CoachOneRow = () => (
         </ul>
         <div className="mt-9 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-6 gap-y-4">
           <Link
-            to="/book-demo"
+            to="/book-demo?for=coaching"
             className="inline-flex items-center justify-center gap-2 whitespace-nowrap bg-[#ffd84d] hover:bg-[#ffe27a] text-[#032b2e] px-6 py-3.5 rounded-xl font-bold transition-colors shadow-lg shadow-black/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <Calendar className="w-5 h-5" />

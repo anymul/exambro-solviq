@@ -781,7 +781,7 @@ const ROICalculatorSection = () => {
                                     </p>
                                 </div>
                                 <Link
-                                    to="/book-demo"
+                                    to="/book-demo?for=coaching"
                                     className="bg-white text-[#01696f] hover:bg-teal-50 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-center transition-all whitespace-nowrap shadow-md flex items-center justify-center gap-1.5 flex-shrink-0"
                                 >
                                     <Calendar className="w-4 h-4 text-[#01696f]" />
@@ -870,7 +870,7 @@ const Pricing = () => {
                                 <li className="flex items-center"><CheckCircle2 className="w-4 h-4 text-teal-600 mr-2.5 flex-shrink-0" /> Standard Support</li>
                             </ul>
                         </div>
-                        <Link to="/book-demo" className="w-full bg-gray-100 hover:bg-gray-200 text-gray-900 py-3 rounded-xl font-bold text-xs text-center transition-colors">
+                        <Link to="/book-demo?for=coaching" className="w-full bg-gray-100 hover:bg-gray-200 text-gray-900 py-3 rounded-xl font-bold text-xs text-center transition-colors">
                             Choose Starter
                         </Link>
                     </div>
@@ -903,7 +903,7 @@ const Pricing = () => {
                                 <li className="flex items-center"><CheckCircle2 className="w-4 h-4 text-[#01696f] mr-2.5 flex-shrink-0" /> <span>AI Evaluation: <strong>₹1.50 / page</strong></span></li>
                             </ul>
                         </div>
-                        <Link to="/book-demo" className="w-full bg-[#01696f] hover:bg-[#015257] text-white py-3 rounded-xl font-bold text-xs text-center transition-all shadow-md">
+                        <Link to="/book-demo?for=coaching" className="w-full bg-[#01696f] hover:bg-[#015257] text-white py-3 rounded-xl font-bold text-xs text-center transition-all shadow-md">
                             Get Started with Growth
                         </Link>
                     </div>
@@ -933,7 +933,7 @@ const Pricing = () => {
                                 <li className="flex items-center"><CheckCircle2 className="w-4 h-4 text-teal-600 mr-2.5 flex-shrink-0" /> <span>AI Evaluation: <strong>₹1.50 / page</strong></span></li>
                             </ul>
                         </div>
-                        <Link to="/book-demo" className="w-full bg-gray-100 hover:bg-gray-200 text-gray-900 py-3 rounded-xl font-bold text-xs text-center transition-colors">
+                        <Link to="/book-demo?for=coaching" className="w-full bg-gray-100 hover:bg-gray-200 text-gray-900 py-3 rounded-xl font-bold text-xs text-center transition-colors">
                             Choose Scale
                         </Link>
                     </div>
@@ -963,7 +963,7 @@ const Pricing = () => {
                                 <li className="flex items-center"><CheckCircle2 className="w-4 h-4 text-purple-600 mr-2.5 flex-shrink-0" /> <span>AI Evaluation: <strong>₹1.50 / page</strong></span></li>
                             </ul>
                         </div>
-                        <Link to="/book-demo" className="w-full bg-[#0F172A] hover:bg-black text-white py-3 rounded-xl font-bold text-xs text-center transition-colors">
+                        <Link to="/book-demo?for=coaching" className="w-full bg-[#0F172A] hover:bg-black text-white py-3 rounded-xl font-bold text-xs text-center transition-colors">
                             Contact Enterprise
                         </Link>
                     </div>
@@ -1050,7 +1050,7 @@ const Pricing = () => {
                             <p className="text-[11px] text-gray-600 mb-4 leading-relaxed">
                                 Tell prospective parents during admissions that your academy provides daily digital exam practice &amp; instant AI checks.
                             </p>
-                            <Link to="/book-demo" className="inline-block w-full bg-[#01696f] hover:bg-[#015257] text-white py-2.5 rounded-xl font-bold text-xs transition-colors shadow-sm">
+                            <Link to="/book-demo?for=coaching" className="inline-block w-full bg-[#01696f] hover:bg-[#015257] text-white py-2.5 rounded-xl font-bold text-xs transition-colors shadow-sm">
                                 Ask About Student Access
                             </Link>
                         </div>
@@ -1138,7 +1138,7 @@ const Pricing = () => {
                         <h4 className="font-bold text-gray-900 text-base">Need help choosing the right plan for your institute?</h4>
                         <p className="text-gray-600 text-xs mt-0.5">Talk to our team for a personalized 20-minute walkthrough of CoachOne.</p>
                     </div>
-                    <Link to="/book-demo" onClick={() => trackCta('pricing')} className="bg-[#0F172A] hover:bg-black text-white text-xs font-bold px-5 py-3 rounded-xl whitespace-nowrap transition-colors flex items-center gap-1.5">
+                    <Link to="/book-demo?for=coaching" onClick={() => trackCta('pricing')} className="bg-[#0F172A] hover:bg-black text-white text-xs font-bold px-5 py-3 rounded-xl whitespace-nowrap transition-colors flex items-center gap-1.5">
                         <Calendar className="w-4 h-4" /> Book a Demo
                     </Link>
                 </div>
