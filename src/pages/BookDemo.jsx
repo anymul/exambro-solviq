@@ -45,8 +45,7 @@ const AUDIENCES = {
             ['200 - 500 (Scale)', '200 - 500 Students (Scale)'],
             ['500+ (Enterprise)', '500+ Students (Enterprise)']
         ],
-        button: 'Schedule Live Walkthrough',
-        busy: 'Booking your session...'
+        button: 'Schedule Live Walkthrough'
     },
     school: {
         label: 'school',
@@ -73,8 +72,7 @@ const AUDIENCES = {
             ['800 - 1,500', '800 - 1,500 students'],
             ['1,500+', '1,500+ students']
         ],
-        button: 'Book My School Demo',
-        busy: 'Booking your demo...'
+        button: 'Book My School Demo'
     }
 };
 
@@ -348,10 +346,19 @@ export default function BookDemo() {
                                     <button
                                         type="submit"
                                         disabled={status === 'submitting' || status === 'success'}
-                                        className="w-full bg-[#01696f] hover:bg-[#015257] disabled:bg-gray-300 disabled:cursor-not-allowed text-white px-6 py-4 rounded-xl flex items-center justify-center transition-colors font-bold text-base mt-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01696f]"
+                                        className="w-full bg-[#01696f] hover:bg-[#015257] disabled:bg-[#01696f]/80 disabled:cursor-wait text-white px-6 py-4 rounded-xl flex items-center justify-center transition-colors font-bold text-base mt-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01696f]"
                                     >
-                                        <Calendar className="w-4 h-4 mr-2" />
-                                        {status === 'submitting' ? copy.busy : pilot ? 'Request My Free Pilot' : copy.button}
+                                        {status === 'idle' || status === 'error' ? (
+                                            <>
+                                                <Calendar className="w-4 h-4 mr-2" />
+                                                {pilot ? 'Request My Free Pilot' : copy.button}
+                                            </>
+                                        ) : (
+                                            <>
+                                                <span className="w-4 h-4 mr-2.5 rounded-full border-2 border-white/40 border-t-white animate-spin" aria-hidden="true" />
+                                                Submitting, Please Wait...
+                                            </>
+                                        )}
                                     </button>
 
                                     {message && (
