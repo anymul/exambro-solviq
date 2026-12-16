@@ -61,7 +61,9 @@ const AUDIENCES = {
             'A quote for your number of students and the modules you want'
         ],
         footnote: 'Want to start small? Tell us which module you would try first, such as attendance or fees.',
+        // On phones the form comes before the page heading, so it leads with the offer; on wider screens the heading beside it already says so.
         formTitle: 'Book a free 20-minute demo',
+        formTitleWide: 'Tell us about your school',
         formLede: 'Four quick details. We will call you to fix a time.',
         nameLabel: 'School Name',
         studentsLabel: 'Number of Students',
@@ -282,7 +284,14 @@ export default function BookDemo() {
                                     ))}
                                 </div>
 
-                                <h2 className="font-display text-2xl sm:text-3xl text-[#032b2e] mb-1">{copy.formTitle}</h2>
+                                <h2 className="font-display text-2xl sm:text-3xl text-[#032b2e] mb-1">
+                                    {copy.formTitleWide ? (
+                                        <>
+                                            <span className="lg:hidden">{copy.formTitle}</span>
+                                            <span className="hidden lg:inline">{copy.formTitleWide}</span>
+                                        </>
+                                    ) : copy.formTitle}
+                                </h2>
                                 <p className="text-sm text-gray-600 mb-6">{copy.formLede}</p>
 
                                 <form key={`${audience}${picked ? '-plan' : ''}`} ref={formRef} onSubmit={handleSubmit} className="space-y-5">
