@@ -51,8 +51,8 @@ const AUDIENCES = {
     school: {
         label: 'school',
         formName: 'CoachOne for Schools demo request',
-        eyebrow: 'Book a school demo',
-        title: 'See CoachOne on a school like yours.',
+        eyebrow: 'CoachOne for Schools',
+        title: 'Book a free 20-minute demo for your school.',
         lede: 'A 20-minute live session on a demo school, with your board, your classes and your questions. No sales pressure.',
         bullets: [
             'The morning brief, live: who is away, which lessons need cover, who has been absent for days',
