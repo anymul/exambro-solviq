@@ -61,7 +61,7 @@ const AUDIENCES = {
             'A quote for your number of students and the modules you want'
         ],
         footnote: 'Want to start small? Tell us which module you would try first, such as attendance or fees.',
-        formTitle: 'Tell us about your school',
+        formTitle: 'Book a free 20-minute demo',
         formLede: 'Four quick details. We will call you to fix a time.',
         nameLabel: 'School Name',
         studentsLabel: 'Number of Students',
