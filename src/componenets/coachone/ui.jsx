@@ -28,7 +28,7 @@ export const PhoneScreenshot = ({ src, alt, className = '', width = 540, height 
     </figure>
 );
 
-export const DemoLink = ({ location, to = '/book-demo', className, children, ...rest }) => (
+export const DemoLink = ({ location, to = '/book-demo?for=coaching', className, children, ...rest }) => (
     <Link to={to} onClick={() => trackCta(location)} className={className} {...rest}>
         {children}
     </Link>

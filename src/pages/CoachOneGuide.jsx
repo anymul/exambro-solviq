@@ -138,7 +138,7 @@ function PricingBody() {
                                         <li key={x} className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#01696f]" aria-hidden="true" /> {x}</li>
                                     ))}
                                 </ul>
-                                <Link to="/book-demo" className={`${BTN_TEAL} mt-7 w-full !px-4 !py-3 text-sm`}>{p.name === 'Enterprise' ? 'Talk to us' : `Choose ${p.name}`}</Link>
+                                <Link to="/book-demo?for=coaching" className={`${BTN_TEAL} mt-7 w-full !px-4 !py-3 text-sm`}>{p.name === 'Enterprise' ? 'Talk to us' : `Choose ${p.name}`}</Link>
                             </article>
                         ))}
                     </div>

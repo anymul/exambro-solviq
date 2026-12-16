@@ -1,5 +1,5 @@
-import { useRef, useState, useSyncExternalStore } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import { Calendar, CheckCircle2 } from 'lucide-react';
 import Navbar from '../componenets/Navbar';
@@ -18,8 +18,9 @@ const LEAD_CONVERSION = 'AW-18339761180/xvhlCP2iqcwdEJyYiqlE';
 const INPUT = 'w-full bg-white border border-gray-300 px-3.5 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#01696f]/30 focus:border-[#01696f] transition-colors text-gray-900 placeholder-gray-400 text-sm';
 const LABEL = 'block text-sm font-bold text-[#032b2e] mb-1.5';
 
-// The two kinds of customer the demo is for. The page opens on coaching institutes (what the prerendered page says) and switches to schools
-// once the browser has loaded with ?for=school, which is where "CoachOne for Schools" sends people.
+// The two kinds of customer the demo is for. The page opens on schools (what the prerendered page says, and where the Google Ads send people)
+// and switches to coaching institutes once the browser has loaded with ?for=coaching or ?type=coaching, which is what coaching pages and
+// links shared with institutes carry.
 const AUDIENCES = {
     coaching: {
         label: 'coaching institute',
@@ -89,6 +90,58 @@ const INTERESTS = [
 const subscribeNever = () => () => {};
 const useHydrated = () => useSyncExternalStore(subscribeNever, () => true, () => false);
 
+// Which form a link asks for: ?for=coaching or ?type=coaching opens the coaching form, anything else the school form.
+const audienceFrom = (search) => {
+    const params = new URLSearchParams(search);
+    return [params.get('for'), params.get('type')].includes('coaching') ? 'coaching' : 'school';
+};
+
+// Full-screen confirmation after a request goes through, so nobody wonders whether to press the button again.
+function SuccessScreen({ phone, isSchool }) {
+    const headingRef = useRef(null);
+
+    useEffect(() => {
+        headingRef.current?.focus();
+        const { overflow } = document.body.style;
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.body.style.overflow = overflow;
+        };
+    }, []);
+
+    return (
+        <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="demo-success-title"
+            className="coachone co-sheet fixed inset-0 z-[100] overflow-y-auto text-white flex items-center justify-center px-6 py-16"
+        >
+            <div className="max-w-lg w-full text-center co-rise">
+                <CheckCircle2 className="w-20 h-20 text-[#ffd84d] mx-auto" aria-hidden="true" />
+                <h1
+                    id="demo-success-title"
+                    ref={headingRef}
+                    tabIndex={-1}
+                    className="font-display text-4xl sm:text-5xl leading-[1.05] mt-8 focus:outline-none"
+                >
+                    Thank you! We will contact you.
+                </h1>
+                <p className="font-body text-lg text-teal-50/90 mt-6 leading-relaxed">
+                    We have received your request for a {isSchool ? 'school' : 'CoachOne'} demo. Our team will call you
+                    {phone ? <> on <strong className="text-white whitespace-nowrap">{phone}</strong></> : null} within 24 hours to fix a time.
+                </p>
+                <p className="text-sm text-teal-100/75 mt-4">There is no need to submit the form again.</p>
+                <Link
+                    to="/"
+                    className="inline-flex items-center justify-center mt-10 bg-[#ffd84d] hover:bg-[#ffe27a] text-[#032b2e] px-7 py-3.5 rounded-xl font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                    Back to home page
+                </Link>
+            </div>
+        </div>
+    );
+}
+
 export default function BookDemo() {
     const formRef = useRef(null);
     const { search } = useLocation();
@@ -96,8 +149,11 @@ export default function BookDemo() {
     const [choice, setChoice] = useState(null);
     const [status, setStatus] = useState('idle');
     const [message, setMessage] = useState('');
+    const [sentPhone, setSentPhone] = useState('');
+    // Set on the first tap, before React re-renders, so a quick second tap cannot send a second request.
+    const sending = useRef(false);
 
-    const asked = hydrated && new URLSearchParams(search).get('for') === 'school' ? 'school' : 'coaching';
+    const asked = hydrated ? audienceFrom(search) : 'school';
     const audience = choice || asked;
     const copy = AUDIENCES[audience];
     const isSchool = audience === 'school';
@@ -114,6 +170,7 @@ export default function BookDemo() {
 
     const handleSubmit = async (event) => {
         event.preventDefault();
+        if (sending.current) return;
 
         if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID) {
             setStatus('error');
@@ -121,6 +178,7 @@ export default function BookDemo() {
             return;
         }
 
+        sending.current = true;
         setStatus('submitting');
         setMessage('');
 
@@ -165,11 +223,12 @@ export default function BookDemo() {
                 // analytics may be blocked
             }
 
+            setSentPhone(String(data.phone || '').trim());
             setStatus('success');
-            setMessage('Your demo request has been received! Our team will reach out within 24 hours.');
-            formRef.current.reset();
+            formRef.current?.reset();
         } catch (error) {
             console.error('Email sending failed:', error);
+            sending.current = false;
             setStatus('error');
             setMessage('Failed to send request. Please try again or email us directly.');
         }
@@ -190,6 +249,8 @@ export default function BookDemo() {
                 ]}
             />
             <Navbar />
+
+            {status === 'success' && <SuccessScreen phone={sentPhone} isSchool={isSchool} />}
 
             <main className="coachone">
                 <section className="co-sheet text-white overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-28 min-h-[80vh]">
@@ -334,7 +395,7 @@ export default function BookDemo() {
 
                                     <button
                                         type="submit"
-                                        disabled={status === 'submitting'}
+                                        disabled={status === 'submitting' || status === 'success'}
                                         className="w-full bg-[#01696f] hover:bg-[#015257] disabled:bg-gray-300 disabled:cursor-not-allowed text-white px-6 py-4 rounded-xl flex items-center justify-center transition-colors font-bold text-base mt-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01696f]"
                                     >
                                         <Calendar className="w-4 h-4 mr-2" />
