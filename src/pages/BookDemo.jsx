@@ -63,7 +63,7 @@ const AUDIENCES = {
         // On phones the form comes before the page heading, so it leads with the offer; on wider screens the heading beside it already says so.
         formTitle: 'Book a free 20-minute demo',
         formTitleWide: 'Tell us about your school',
-        formLede: 'Four quick details. We will call you to fix a time.',
+        formLede: 'Five quick details. We will call you to fix a time.',
         nameLabel: 'School Name',
         studentsLabel: 'Number of Students',
         students: [
@@ -78,6 +78,8 @@ const AUDIENCES = {
 
 // The student band in the form that holds a number of students from the calculator.
 const bandFor = (n) => (n < 500 ? 'Less than 500' : n <= 800 ? '500 - 800' : n <= 1500 ? '800 - 1,500' : '1,500+');
+
+const ROLES = ['Principal', 'Owner', 'Teacher', 'Student', 'Parent'];
 
 
 // True once the page is running in the browser (false while rendering on the server and while hydrating), so the first render matches the prerendered HTML.
@@ -184,6 +186,7 @@ export default function BookDemo() {
                 ? [
                     'Type: School',
                     `Name: ${data.from_name}`,
+                    `Role: ${data.role}`,
                     `Mobile: ${data.phone}`,
                     `School: ${data.institute_name}`,
                     `Students: ${data.active_students}`,
@@ -334,6 +337,34 @@ export default function BookDemo() {
                                         <label htmlFor="institute_name" className={LABEL}>{copy.nameLabel}</label>
                                         <input id="institute_name" name="institute_name" type="text" autoComplete="organization" required className={INPUT} />
                                     </div>
+
+                                    {isSchool && (
+                                        <fieldset>
+                                            <legend className={LABEL}>I am</legend>
+                                            <div className="flex flex-wrap gap-2.5">
+                                                {ROLES.map((role) => {
+                                                    const roleId = `role-${role.toLowerCase()}`;
+                                                    return (
+                                                        <label
+                                                            key={role}
+                                                            htmlFor={roleId}
+                                                            className="inline-flex items-center gap-2 min-h-[48px] px-3.5 py-2 rounded-xl border border-gray-300 bg-white text-sm font-medium text-[#032b2e] cursor-pointer transition-colors hover:border-[#01696f]/50 has-[:checked]:border-[#01696f] has-[:checked]:bg-[#eef6f5] has-[:checked]:font-bold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#01696f]"
+                                                        >
+                                                            <input
+                                                                id={roleId}
+                                                                type="radio"
+                                                                name="role"
+                                                                value={role}
+                                                                required
+                                                                className="h-4 w-4 shrink-0 accent-[#01696f] focus:outline-none"
+                                                            />
+                                                            <span>{role}</span>
+                                                        </label>
+                                                    );
+                                                })}
+                                            </div>
+                                        </fieldset>
+                                    )}
 
                                     <div>
                                         <label htmlFor="active_students" className={LABEL}>{copy.studentsLabel}</label>
