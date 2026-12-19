@@ -7,6 +7,7 @@ import Footer from '../componenets/Footer';
 import SEO from '../componenets/SEO';
 import { buildBreadcrumbSchema } from '../componenets/Schema';
 import { PILOT_DAYS, PILOT_STUDENTS, readPlan, rupees } from '../data/schoolPricing';
+import { submitDemoRequest } from '../services/demoRequests';
 
 const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -93,7 +94,7 @@ const audienceFrom = (search) => {
 };
 
 // Full-screen confirmation after a request goes through, so nobody wonders whether to press the button again.
-function SuccessScreen({ phone, isSchool }) {
+function SuccessScreen({ phone, isSchool, whatsappSent }) {
     const headingRef = useRef(null);
 
     useEffect(() => {
@@ -123,8 +124,10 @@ function SuccessScreen({ phone, isSchool }) {
                     Thank you! We will contact you.
                 </h1>
                 <p className="font-body text-lg text-teal-50/90 mt-6 leading-relaxed">
-                    We have received your request for a {isSchool ? 'school' : 'CoachOne'} demo. Our team will call you
-                    {phone ? <> on <strong className="text-white whitespace-nowrap">{phone}</strong></> : null} within 24 hours to fix a time.
+                    We have received your request for a {isSchool ? 'school' : 'CoachOne'} demo.
+                    {whatsappSent
+                        ? <> We have sent a WhatsApp message{phone ? <> to <strong className="text-white whitespace-nowrap">{phone}</strong></> : null} so you can pick a time that suits you.</>
+                        : <> Our team will call you{phone ? <> on <strong className="text-white whitespace-nowrap">{phone}</strong></> : null} within 24 hours to fix a time.</>}
                 </p>
                 <p className="text-sm text-teal-100/75 mt-4">There is no need to submit the form again.</p>
                 <Link
@@ -146,6 +149,7 @@ export default function BookDemo() {
     const [status, setStatus] = useState('idle');
     const [message, setMessage] = useState('');
     const [sentPhone, setSentPhone] = useState('');
+    const [whatsappSent, setWhatsappSent] = useState(false);
     // Set on the first tap, before React re-renders, so a quick second tap cannot send a second request.
     const sending = useRef(false);
 
@@ -167,12 +171,6 @@ export default function BookDemo() {
     const handleSubmit = async (event) => {
         event.preventDefault();
         if (sending.current) return;
-
-        if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID) {
-            setStatus('error');
-            setMessage('Email service is not configured yet. Please add the EmailJS service and template IDs.');
-            return;
-        }
 
         sending.current = true;
         setStatus('submitting');
@@ -200,12 +198,29 @@ export default function BookDemo() {
                     `Active students: ${data.active_students}`
                 ];
 
-            await emailjs.send(
-                EMAILJS_SERVICE_ID,
-                EMAILJS_TEMPLATE_ID,
-                { ...data, audience, message: `${data.form_name}\n\n${lines.filter(Boolean).join('\n')}` },
-                EMAILJS_PUBLIC_KEY
-            );
+            const saved = await submitDemoRequest({
+                audience,
+                name: String(data.from_name || '').trim(),
+                phone: String(data.phone || '').trim(),
+                organizationName: String(data.institute_name || '').trim(),
+                role: isSchool ? String(data.role || '').trim() : undefined,
+                studentBand: String(data.active_students || '').trim(),
+                isPilot: pilot,
+                planText: picked ? picked.text : (pilot ? `Free ${PILOT_DAYS}-day pilot (up to ${PILOT_STUDENTS} students)` : undefined),
+                source: typeof window !== 'undefined' ? `${window.location.pathname}${window.location.search}` : '/book-demo',
+                website: data.website || '',
+            });
+
+            if (EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID) {
+                emailjs.send(
+                    EMAILJS_SERVICE_ID,
+                    EMAILJS_TEMPLATE_ID,
+                    { ...data, audience, message: `${data.form_name}\n\n${lines.filter(Boolean).join('\n')}` },
+                    EMAILJS_PUBLIC_KEY
+                ).catch((err) => {
+                    console.warn('EmailJS notification failed (lead already saved in DB):', err);
+                });
+            }
 
             try {
                 window.gtag?.('event', 'coachone_demo_request', { audience });
@@ -215,13 +230,14 @@ export default function BookDemo() {
             }
 
             setSentPhone(String(data.phone || '').trim());
+            setWhatsappSent(Boolean(saved?.whatsappSent));
             setStatus('success');
             formRef.current?.reset();
         } catch (error) {
-            console.error('Email sending failed:', error);
+            console.error('Demo request submission failed:', error);
             sending.current = false;
             setStatus('error');
-            setMessage('Failed to send request. Please try again or email us directly.');
+            setMessage(error?.message || 'Failed to send request. Please try again or email us directly.');
         }
     };
 
@@ -241,7 +257,7 @@ export default function BookDemo() {
             />
             <Navbar />
 
-            {status === 'success' && <SuccessScreen phone={sentPhone} isSchool={isSchool} />}
+            {status === 'success' && <SuccessScreen phone={sentPhone} isSchool={isSchool} whatsappSent={whatsappSent} />}
 
             <main className="coachone">
                 <section className="co-sheet text-white overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-28 min-h-[80vh]">
@@ -298,6 +314,7 @@ export default function BookDemo() {
                                 <form key={`${audience}${picked ? '-plan' : ''}`} ref={formRef} onSubmit={handleSubmit} className="space-y-5">
                                     <input type="hidden" name="form_name" value={copy.formName} />
                                     <input type="hidden" name="to_name" value="Anmol" />
+                                    <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
                                     {pilot && (
                                         <div role="status" className="rounded-xl border border-[#01696f]/30 bg-[#eef6f5] p-4 text-sm leading-relaxed text-[#032b2e]">
