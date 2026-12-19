@@ -84,7 +84,7 @@ const ROLES = ['Principal', 'Owner', 'Teacher'];
 
 // CoachOne for Schools is sold to private schools, so school names that mark a government school get a note instead of a booking.
 // Words match at the start of a word, so "Madhuban" or "Rajkumar" still pass; "madh" only blocks as a whole word.
-const GOVT_WORDS = /\b(raj(a)?k(i|ee)y\w*|u(chc?h|cch)\w*|madhy\w*|madh|gov|govt|government|sarkari|utkramit\w*|prath(a)?mik|kendriya|navodaya|middle\s+school)\b/i;
+const GOVT_WORDS = /\b(raj(a)?k(i|ee)y\w*|u(chc?h|cch)\w*|madhy\w*|madh|gov|govt|government|sarkari|utkramit\w*|prath(a)?mik|kendriya|navodaya|middle[\s-]*school)\b/i;
 const GOVT_WORDS_HINDI = /(सरकारी|राजकीय|उच्च|मध्य|उत्क्रमित|प्राथमिक|केन्द्रीय|केंद्रीय|नवोदय)/;
 const isGovtSchool = (name = '') => GOVT_WORDS.test(name) || GOVT_WORDS_HINDI.test(name);
 const GOVT_NOTE = 'Thank you for your interest. CoachOne for Schools is built for private schools, so we are not able to book a demo for a government school.';
