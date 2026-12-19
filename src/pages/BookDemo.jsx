@@ -87,6 +87,25 @@ const ROLES = ['Principal', 'Owner', 'Teacher'];
 const GOVT_WORDS = /\b(raj(a)?k(i|ee)y\w*|u(chc?h|cch)\w*|madhy\w*|madh|gov|govt|government|sarkari|utkramit\w*|prath(a)?mik|kendriya|navodaya|middle[\s-]*school)\b/i;
 const GOVT_WORDS_HINDI = /(सरकारी|राजकीय|उच्च|मध्य|उत्क्रमित|प्राथमिक|केन्द्रीय|केंद्रीय|नवोदय)/;
 const isGovtSchool = (name = '') => GOVT_WORDS.test(name) || GOVT_WORDS_HINDI.test(name);
+// One request per mobile number. With no server behind the form, this only remembers numbers sent from this browser.
+const SENT_KEY = 'coachone_demo_phones';
+const phoneKey = (phone = '') => String(phone).replace(/\D/g, '').slice(-10);
+const sentPhones = () => {
+    try {
+        return JSON.parse(window.localStorage.getItem(SENT_KEY) || '[]');
+    } catch {
+        return [];
+    }
+};
+const rememberPhone = (phone) => {
+    try {
+        const key = phoneKey(phone);
+        if (key) window.localStorage.setItem(SENT_KEY, JSON.stringify([...new Set([...sentPhones(), key])]));
+    } catch {
+        // storage may be blocked
+    }
+};
+const REPEAT_NOTE = 'We already have a demo request from this mobile number. Our team will call you on it within 24 hours, so there is no need to send it again.';
 const GOVT_NOTE = 'Thank you for your interest. CoachOne for Schools is built for private schools, so we are not able to book a demo for a government school.';
 
 
@@ -179,9 +198,15 @@ export default function BookDemo() {
         event.preventDefault();
         if (sending.current) return;
 
-        if (isSchool && isGovtSchool(String(new FormData(formRef.current).get('institute_name') || ''))) {
+        const answers = new FormData(formRef.current);
+        if (isSchool && isGovtSchool(String(answers.get('institute_name') || ''))) {
             setStatus('blocked');
             setMessage(GOVT_NOTE);
+            return;
+        }
+        if (sentPhones().includes(phoneKey(answers.get('phone')))) {
+            setStatus('blocked');
+            setMessage(REPEAT_NOTE);
             return;
         }
 
@@ -242,6 +267,7 @@ export default function BookDemo() {
                 // analytics may be blocked
             }
 
+            rememberPhone(data.phone);
             setSentPhone(String(data.phone || '').trim());
             setWhatsappSent(Boolean(saved?.whatsappSent));
             setStatus('success');
