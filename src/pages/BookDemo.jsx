@@ -80,7 +80,14 @@ const AUDIENCES = {
 // The student band in the form that holds a number of students from the calculator.
 const bandFor = (n) => (n < 500 ? 'Less than 500' : n <= 800 ? '500 - 800' : n <= 1500 ? '800 - 1,500' : '1,500+');
 
-const ROLES = ['Principal', 'Owner', 'Teacher', 'Student', 'Parent'];
+const ROLES = ['Principal', 'Owner', 'Teacher'];
+
+// CoachOne for Schools is sold to private schools, so school names that mark a government school get a note instead of a booking.
+// Words match at the start of a word, so "Madhuban" or "Rajkumar" still pass; "madh" only blocks as a whole word.
+const GOVT_WORDS = /\b(raj(a)?k(i|ee)y\w*|u(chc?h|cch)\w*|madhy\w*|madh|gov|govt|government|sarkari|utkramit\w*|prath(a)?mik|kendriya|navodaya)\b/i;
+const GOVT_WORDS_HINDI = /(सरकारी|राजकीय|उच्च|मध्य|उत्क्रमित|प्राथमिक|केन्द्रीय|केंद्रीय|नवोदय)/;
+const isGovtSchool = (name = '') => GOVT_WORDS.test(name) || GOVT_WORDS_HINDI.test(name);
+const GOVT_NOTE = 'Thank you for your interest. CoachOne for Schools is built for private schools, so we are not able to book a demo for a government school.';
 
 
 // True once the page is running in the browser (false while rendering on the server and while hydrating), so the first render matches the prerendered HTML.
@@ -171,6 +178,12 @@ export default function BookDemo() {
     const handleSubmit = async (event) => {
         event.preventDefault();
         if (sending.current) return;
+
+        if (isSchool && isGovtSchool(String(new FormData(formRef.current).get('institute_name') || ''))) {
+            setStatus('blocked');
+            setMessage(GOVT_NOTE);
+            return;
+        }
 
         sending.current = true;
         setStatus('submitting');
@@ -396,7 +409,7 @@ export default function BookDemo() {
                                         disabled={status === 'submitting' || status === 'success'}
                                         className="w-full bg-[#01696f] hover:bg-[#015257] disabled:bg-[#01696f]/80 disabled:cursor-wait text-white px-6 py-4 rounded-xl flex items-center justify-center transition-colors font-bold text-base mt-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01696f]"
                                     >
-                                        {status === 'idle' || status === 'error' ? (
+                                        {status === 'idle' || status === 'error' || status === 'blocked' ? (
                                             <>
                                                 <Calendar className="w-4 h-4 mr-2" />
                                                 {pilot ? 'Request My Free Pilot' : copy.button}
@@ -411,7 +424,7 @@ export default function BookDemo() {
 
                                     {message && (
                                         <div
-                                            className={`p-3 rounded-xl text-center text-xs font-semibold ${status === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'}`}
+                                            className={`p-3 rounded-xl text-center text-xs font-semibold ${status === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : status === 'blocked' ? 'bg-[#eef6f5] text-[#032b2e] border border-[#01696f]/30' : 'bg-rose-50 text-rose-800 border border-rose-200'}`}
                                             role="status"
                                         >
                                             {message}
