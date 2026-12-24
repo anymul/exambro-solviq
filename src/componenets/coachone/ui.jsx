@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, CheckCircle2 } from 'lucide-react';
-import { trackCta, BTN_ON_TEAL, BTN_GHOST_ON_TEAL } from './tokens';
+import { trackCta, trackWhatsApp, BTN_ON_TEAL, BTN_GHOST_ON_TEAL } from './tokens';
+import { WHATSAPP_NUMBER, whatsappUrl } from '../../data/contact';
 
 // Shared design system for the CoachOne pages (/coachone and the institute-suite pages):
 // answer-sheet teal bands, real product screenshots, tracked demo links.
@@ -48,6 +49,15 @@ export const SectionHead = ({ title, children, light, center }) => (
 );
 
 // Teal ruled-sheet hero. `visual` is the right-hand real screenshot.
+// Opens WhatsApp with a ready message. Renders nothing until a number is set in data/contact.js.
+export const WhatsAppLink = ({ location, text = 'Hi, I would like to see a CoachOne demo for my institute.', className = BTN_GHOST_ON_TEAL, children = 'Chat on WhatsApp' }) => (
+    WHATSAPP_NUMBER ? (
+        <a href={whatsappUrl(text)} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsApp(location)} className={className}>
+            {children}
+        </a>
+    ) : null
+);
+
 export const PageHero = ({ eyebrow, title, sub, cta = 'Book a 20-minute demo', location, demoTo, secondary, note, visual }) => (
     <section className="co-sheet text-white overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
@@ -64,6 +74,7 @@ export const PageHero = ({ eyebrow, title, sub, cta = 'Book a 20-minute demo', l
                         <Calendar className="w-5 h-5 mr-3" />
                         {cta}
                     </DemoLink>
+                    <WhatsAppLink location={`${location}_whatsapp`} />
                     {secondary && (
                         <a href={secondary.href} className={BTN_GHOST_ON_TEAL}>
                             {secondary.label}
@@ -160,6 +171,7 @@ export const CtaBand = ({ title, body, location, demoTo }) => (
                     <Calendar className="w-5 h-5 mr-3" />
                     Book a 20-minute demo
                 </DemoLink>
+                <WhatsAppLink location={`${location}_whatsapp`} className={`${BTN_GHOST_ON_TEAL} mt-3 lg:ml-auto`} />
                 <p className="mt-4 text-sm text-teal-100/75">We reply within 24 hours.</p>
             </div>
         </div>

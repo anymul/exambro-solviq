@@ -41,7 +41,7 @@ import feeManagementImg from './assets/coachone/fee-management.webp';
 import reviewBoosterImg from './assets/coachone/google-review-booster.webp';
 import micrositeImg from './assets/coachone/microsite-preview.webp';
 import aiStudioImg from './assets/coachone/ai-question-studio.webp';
-import { AppScreenshot, DemoLink, SectionHead } from './componenets/coachone/ui';
+import { AppScreenshot, DemoLink, SectionHead, WhatsAppLink } from './componenets/coachone/ui';
 import { trackCta, BTN_ON_TEAL } from './componenets/coachone/tokens';
 
 // Marks a card whose figures are an example, not read from a live account.
@@ -68,7 +68,7 @@ const Hero = () => (
                 <p className="font-body text-lg text-teal-50/90 mt-6 max-w-md leading-relaxed co-fade" style={{ '--d': '650ms' }}>
                     It reads handwritten answer sheets and awards step marks, shows where each batch loses marks, and sends every parent a WhatsApp report the same evening.
                 </p>
-                <div className="mt-8 flex flex-col sm:flex-row gap-3 co-fade" style={{ '--d': '800ms' }}>
+                <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3 co-fade" style={{ '--d': '800ms' }}>
                     <DemoLink location="hero" className={BTN_ON_TEAL}>
                         <Calendar className="w-5 h-5 mr-3" />
                         Book a 20-minute demo
@@ -81,6 +81,7 @@ const Hero = () => (
                         Go to dashboard
                         <ArrowRight className="w-4 h-4 ml-2" />
                     </a>
+                    <WhatsAppLink location="hero_whatsapp" />
                 </div>
                 <p className="mt-4 text-sm text-teal-100/70 co-fade" style={{ '--d': '950ms' }}>
                     A live walkthrough with your subjects and batch size. No sales pressure.
@@ -1260,6 +1261,7 @@ const BottomCTA = () => (
                     <Calendar className="w-5 h-5 mr-3" />
                     Book a 20-minute demo
                 </DemoLink>
+                <WhatsAppLink location="final_whatsapp" className="mt-3 text-white border border-white/35 hover:bg-white/10 px-6 py-4 rounded-xl inline-flex items-center justify-center whitespace-nowrap transition-colors font-bold text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:ml-auto" />
                 <p className="mt-4 text-sm text-teal-100/75">We reply within 24 hours.</p>
             </div>
         </div>

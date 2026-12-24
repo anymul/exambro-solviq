@@ -118,6 +118,16 @@ const sitemapEntries = [
   ...blogs.map(b => ({ url: `https://enevorlabs.com/study-material/${b.slug}`, lastmod: b.dateModified }))
 ];
 
+// React 19 renders <title>, <meta>, <link> and JSON-LD <script> tags at the very start of the rendered markup,
+// and react-helmet-async leaves its context empty. Left in place they end up inside <div id="root"> in <body>,
+// where Google ignores a canonical or robots tag. Move that leading run into <head>. On hydration React 19
+// finds the tags already in <head> and reuses them.
+const HOISTED_RUN = /^(?:\s*(?:<link\b[^>]*>|<meta\b[^>]*>|<title\b[^>]*>[\s\S]*?<\/title>|<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>))*/;
+function splitHoisted(appHtml) {
+  const hoisted = appHtml.match(HOISTED_RUN)[0];
+  return { hoisted, body: appHtml.slice(hoisted.length) };
+}
+
 async function prerender() {
   console.log('🚀 Starting Static Site Prerendering (SSG)...');
 
@@ -163,9 +173,10 @@ async function prerender() {
   const failed = [];
   for (const url of allRoutes) {
     try {
-      const { appHtml, helmet } = render(url);
+      const { appHtml: renderedHtml, helmet } = render(url);
+      const { hoisted, body: appHtml } = splitHoisted(renderedHtml);
 
-      let headTags = '';
+      let headTags = hoisted + '\n';
       if (helmet) {
         if (helmet.title) headTags += helmet.title.toString() + '\n';
         if (helmet.meta) headTags += helmet.meta.toString() + '\n';
@@ -207,10 +218,11 @@ async function prerender() {
 
   // Step B: 404 page (served by nginx for unknown URLs with a real 404 status)
   {
-    const { appHtml, helmet } = render('/__not-found__');
-    let headTags = '';
+    const { appHtml: renderedHtml, helmet } = render('/__not-found__');
+    const { hoisted, body: appHtml } = splitHoisted(renderedHtml);
+    let headTags = hoisted + '\n';
     if (helmet) {
-      headTags = [helmet.title, helmet.meta, helmet.link].filter(Boolean).map(x => x.toString()).join('\n');
+      headTags += [helmet.title, helmet.meta, helmet.link].filter(Boolean).map(x => x.toString()).join('\n');
     }
     const html = cleanTemplate
       .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)

@@ -262,6 +262,7 @@ export default function BookDemo() {
 
             try {
                 window.gtag?.('event', 'coachone_demo_request', { audience });
+                window.gtag?.('event', 'generate_lead', { audience, method: 'demo_form', source_path: window.location.pathname });
                 window.gtag?.('event', 'conversion', { send_to: LEAD_CONVERSION });
             } catch {
                 // analytics may be blocked

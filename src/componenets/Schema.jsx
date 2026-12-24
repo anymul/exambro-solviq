@@ -2,6 +2,7 @@
 
 import playRating from '../data/play-rating.json';
 import { BASE_RATE as SCHOOL_BASE_RATE } from '../data/schoolPricing';
+import { PLAN_TIERS } from '../data/coachonePlans';
 
 /**
  * Reusable JSON-LD schema helper components for Schema.org compliance.
@@ -211,6 +212,12 @@ export function buildPrepOneAppSchema() {
   };
 }
 
+const COACHONE_OFFER_TEXT = {
+  starter: "For up to 75 students, 5 batches, 2 teachers/admins, unlimited MCQ tests & DPPs. AI handwritten evaluation is ₹1.50 a page.",
+  growth: "For up to 200 students, 15 batches, 5 teachers/admins, WhatsApp parent reports, chapter analytics, AI test generation. AI handwritten evaluation is ₹1.50 a page.",
+  scale: "For up to 500 students, unlimited batches, 15 teachers/admins, custom branding, multiple branches, advanced analytics. AI handwritten evaluation is ₹1.50 a page."
+};
+
 export function buildCoachOneSaasSchema() {
   return {
     "@context": "https://schema.org",
@@ -223,37 +230,29 @@ export function buildCoachOneSaasSchema() {
     "description": "CoachOne is an all-in-one software platform for coaching institutes in India. Integrates student management, AI handwritten copy checking with authentic step-marking, 1 lakh+ verified question test maker (MCQ and subjective), student mistake diagnostics, and automated WhatsApp parent reports.",
     "author": ENEVOR_ORGANIZATION_SCHEMA,
     "offers": [
-      {
+      ...PLAN_TIERS.map((t) => ({
         "@type": "Offer",
-        "name": "Starter Plan",
-        "price": "999",
+        "name": `${t.name} Plan`,
+        "url": `${SITE_URL}/coachone/pricing`,
+        "price": String(t.monthly),
         "priceCurrency": "INR",
-        "billingDuration": "P1M",
-        "description": "For up to 75 students, 5 batches, 2 teachers/admins, unlimited MCQ tests & DPPs, ₹1.50/page AI handwritten evaluation."
-      },
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": String(t.monthly),
+          "priceCurrency": "INR",
+          "billingDuration": "P1M",
+          "unitCode": "MON"
+        },
+        "description": COACHONE_OFFER_TEXT[t.id]
+      })),
       {
-        "@type": "Offer",
-        "name": "Growth Plan",
-        "price": "1999",
-        "priceCurrency": "INR",
-        "billingDuration": "P1M",
-        "description": "For up to 200 students, 15 batches, 5 teachers/admins, WhatsApp parent reports, chapter analytics, AI test generation, ₹1.50/page AI evaluation."
-      },
-      {
-        "@type": "Offer",
-        "name": "Scale Plan",
-        "price": "4499",
-        "priceCurrency": "INR",
-        "billingDuration": "P1M",
-        "description": "For up to 500 students, unlimited batches, 15 teachers/admins, custom branding, multiple branches, advanced analytics, ₹1.50/page AI evaluation."
-      },
-      {
+        // Custom price: no number, because Offer.price must be numeric.
         "@type": "Offer",
         "name": "Enterprise Plan",
-        "price": "Custom",
-        "priceCurrency": "INR",
-        "billingDuration": "P1M",
-        "description": "For 500+ students, unlimited batches, custom admins, full API access, dedicated onboarding & support."
+        "url": `${SITE_URL}/coachone/pricing`,
+        "availability": "https://schema.org/InStock",
+        "description": "For 500+ students, unlimited batches, custom admins, full API access, dedicated onboarding & support. Price on a quote after a demo."
       }
     ]
   };

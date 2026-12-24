@@ -7,6 +7,7 @@ import { buildBreadcrumbSchema, buildFaqSchema, buildCoachOneSaasSchema, SITE_UR
 import { PageHero, SectionHead, IconGrid, CtaBand } from '../componenets/coachone/ui';
 import { BTN_TEAL } from '../componenets/coachone/tokens';
 import { PRICING_COMPARISON_GROUPS } from '../data/coachonePricing';
+import PlanFinder from '../componenets/coachone/PlanFinder';
 
 // Three CoachOne search-intent pages: pricing, "coaching institute management software", and CoachOne vs
 // Excel and WhatsApp. Every claim comes from what the CoachOne pages already state about the product.
@@ -147,6 +148,8 @@ function PricingBody() {
                     </p>
                 </div>
             </section>
+
+            <PlanFinder />
 
             <section className="bg-[#eef6f5] py-20 lg:py-28">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
