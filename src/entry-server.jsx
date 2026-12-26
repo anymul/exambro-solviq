@@ -41,6 +41,7 @@ registerPages({
   CoachOneGuide: byFile('./pages/CoachOneGuide.jsx'),
   CoachOneSchools: byFile('./pages/CoachOneSchools.jsx'),
   CoachOneSchoolsPricing: byFile('./pages/CoachOneSchoolsPricing.jsx'),
+  CoachOneBlog: byFile('./pages/CoachOneBlog.jsx'),
   Trust: byFile('./pages/Trust.jsx'),
   NotFound: byFile('./pages/NotFound.jsx'),
 });

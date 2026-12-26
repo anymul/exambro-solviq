@@ -159,7 +159,7 @@ export const IconGrid = ({ bg = 'bg-white', title, intro, items, cols = 'lg:grid
 );
 
 // Closing teal band with the demo button.
-export const CtaBand = ({ title, body, location, demoTo }) => (
+export const CtaBand = ({ title, body, location, demoTo, whatsappText }) => (
     <section className="co-sheet text-white py-20 lg:py-28 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-8">
@@ -171,7 +171,7 @@ export const CtaBand = ({ title, body, location, demoTo }) => (
                     <Calendar className="w-5 h-5 mr-3" />
                     Book a 20-minute demo
                 </DemoLink>
-                <WhatsAppLink location={`${location}_whatsapp`} className={`${BTN_GHOST_ON_TEAL} mt-3 lg:ml-auto`} />
+                <WhatsAppLink location={`${location}_whatsapp`} text={whatsappText} className={`${BTN_GHOST_ON_TEAL} mt-3 lg:ml-auto`} />
                 <p className="mt-4 text-sm text-teal-100/75">We reply within 24 hours.</p>
             </div>
         </div>

@@ -30,6 +30,7 @@ export const loaders = {
   CoachOneGuide: () => import('./pages/CoachOneGuide.jsx'),
   CoachOneSchools: () => import('./pages/CoachOneSchools.jsx'),
   CoachOneSchoolsPricing: () => import('./pages/CoachOneSchoolsPricing.jsx'),
+  CoachOneBlog: () => import('./pages/CoachOneBlog.jsx'),
   Trust: () => import('./pages/Trust.jsx'),
   NotFound: () => import('./pages/NotFound.jsx'),
 };
@@ -71,6 +72,8 @@ export const PAGE_ROUTES = [
   ['/coachone/pricing', 'CoachOneGuide', { kind: 'pricing' }],
   ['/coachone/coaching-institute-management-software', 'CoachOneGuide', { kind: 'software' }],
   ['/coachone/vs-excel-and-whatsapp', 'CoachOneGuide', { kind: 'compare' }],
+  ['/coachone/blog', 'CoachOneBlog'],
+  ['/coachone/blog/:slug', 'CoachOneBlog'],
   ['/team', 'Trust', { kind: 'team' }],
   ['/editorial-policy', 'Trust', { kind: 'editorial' }],
   ['/study-material/:slug', 'ArticlePage'],

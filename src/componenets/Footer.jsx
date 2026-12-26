@@ -53,6 +53,7 @@ export default function Footer() {
                 { name: 'CoachOne for Schools', to: '/coachone/schools' },
                 { name: 'AI answer evaluation', to: '/prepone/ai-evaluation-students' },
                 { name: 'CoachOne pricing', to: '/coachone/pricing' },
+                { name: 'Guides for schools and coaching', to: '/coachone/blog' },
                 { name: 'School software pricing', to: '/coachone/schools/pricing' },
                 { name: 'Book a demo', to: '/book-demo' }
             ]

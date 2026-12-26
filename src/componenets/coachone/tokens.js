@@ -19,3 +19,6 @@ export const trackWhatsApp = (location) => {
         // analytics may be blocked
     }
 };
+
+// Printing shows only the element with id="print-sheet".
+export const PRINT_SHEET_CSS = '@media print { body :not(:has(#print-sheet)):not(#print-sheet):not(#print-sheet *) { display: none !important; } body :has(#print-sheet) { display: block !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; } }';

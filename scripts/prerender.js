@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { execSync } from 'child_process';
 import { build } from 'vite';
+import { COACHONE_POSTS } from '../src/data/coachoneBlog.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -47,6 +48,8 @@ const staticRoutes = [
   '/coachone/coaching-institute-management-software',
   '/coachone/vs-excel-and-whatsapp',
   '/team',
+  '/coachone/blog',
+  ...COACHONE_POSTS.map(post => `/coachone/blog/${post.slug}`),
   '/editorial-policy',
   '/terms-of-service',
   '/privacy-policy'
@@ -88,6 +91,8 @@ const routeSources = {
   '/coachone/pricing': ['src/pages/CoachOneGuide.jsx', 'src/data/coachonePricing.js'],
   '/coachone/coaching-institute-management-software': ['src/pages/CoachOneGuide.jsx'],
   '/coachone/vs-excel-and-whatsapp': ['src/pages/CoachOneGuide.jsx'],
+  '/coachone/blog': ['src/data/coachoneBlog.js'],
+  ...Object.fromEntries(COACHONE_POSTS.map(post => [`/coachone/blog/${post.slug}`, ['src/data/coachoneBlog.js']])),
   '/team': ['src/pages/Trust.jsx'],
   '/editorial-policy': ['src/pages/Trust.jsx'],
   '/terms-of-service': ['src/pages/Terms.jsx'],
