@@ -32,7 +32,7 @@ export default function PrivacyPolicy() {
                         <Shield className="w-8 h-8" />
                     </div>
                     <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">Privacy Policy</h1>
-                    <p className="text-gray-400 text-lg">Enevor Labs Pvt. Ltd. • Last Updated: November 29, 2026</p>
+                    <p className="text-gray-400 text-lg">Enevor Labs Pvt. Ltd. • Last Updated: December 26, 2026</p>
                 </div>
             </div>
 
@@ -278,7 +278,7 @@ export default function PrivacyPolicy() {
                                 <p className="text-gray-600"><strong>Company:</strong> Enevor Labs Pvt. Ltd.</p>
                                 <p className="text-gray-600"><strong>Product:</strong> CoachOne (Institute Management Platform)</p>
                                 <p className="text-gray-600"><strong>Effective Date:</strong> June 14, 2026</p>
-                                <p className="text-gray-600"><strong>Last Updated:</strong> November 29, 2026</p>
+                                <p className="text-gray-600"><strong>Last Updated:</strong> December 26, 2026</p>
                             </div>
 
                             <hr className="border-gray-200" />
@@ -340,11 +340,15 @@ export default function PrivacyPolicy() {
                                 </ul>
 
                                 <h4 className="font-bold text-[#0F172A] text-lg mb-2">3.4 Technical & Usage Data</h4>
-                                <ul className="space-y-2 pl-5 list-disc text-gray-700">
+                                <ul className="space-y-2 pl-5 list-disc text-gray-700 mb-6">
                                     <li>Platform login events, IP addresses, browser/device information (for web dashboard)</li>
                                     <li>API usage logs for integrations</li>
                                     <li>Error logs and system performance data</li>
                                 </ul>
+
+                                <h4 className="font-bold text-[#0F172A] text-lg mb-2">3.5 CoachOne Mobile App</h4>
+                                <p className="text-gray-700 mb-3">We record on our own servers how often the app is opened, how long it is used and which main sections are visited, along with your phone's make, model, Android version, screen size, language, time zone and a random install ID made by the app. When you are signed in, this is linked to your account. We use it to understand how the app is used and to improve it. Daily usage records are deleted after 180 days; phone details and the install ID are kept until you ask us to delete them.</p>
+                                <p className="text-gray-700">What you type or view in the app is not recorded, and this usage data is not given to advertising or third-party analytics tools. Crash reports, with the type of error and device details, go to Google Firebase Crashlytics. To ask for deletion, write to <strong>support@enevorlabs.com</strong>.</p>
                             </section>
 
                             <hr className="border-gray-200" />
