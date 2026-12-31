@@ -191,7 +191,7 @@ export default function Footer() {
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="Enter your email"
                                 required
-                                className="bg-transparent border border-white/20 text-white placeholder-gray-500 px-4 py-2.5 rounded-xl focus:outline-none focus:border-[#ffd84d] w-full lg:w-72 text-sm"
+                                className="bg-transparent border border-white/20 text-white placeholder-gray-400 px-4 py-2.5 rounded-xl focus:outline-none focus:border-[#ffd84d] w-full lg:w-72 text-sm"
                             />
                             <button
                                 type="submit"
@@ -203,7 +203,7 @@ export default function Footer() {
                     )}
                 </div>
 
-                <div className="border-t border-white/10 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-gray-500 text-xs sm:text-sm">
+                <div className="border-t border-white/10 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-gray-400 text-xs sm:text-sm">
                     <p>&copy; {currentYear} Enevor Labs Pvt Ltd. All rights reserved.</p>
                     <div className="flex items-center gap-6">
                         <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy policy</Link>

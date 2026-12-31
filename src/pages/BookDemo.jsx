@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
-import { Calendar, CheckCircle2 } from 'lucide-react';
+import { Calendar, Check, CheckCircle2 } from 'lucide-react';
 import Navbar from '../componenets/Navbar';
 import Footer from '../componenets/Footer';
 import SEO from '../componenets/SEO';
 import { buildBreadcrumbSchema } from '../componenets/Schema';
 import { PILOT_DAYS, PILOT_STUDENTS, readPlan, rupees } from '../data/schoolPricing';
 import { submitDemoRequest } from '../services/demoRequests';
+import schoolShot from '../assets/schools/school-morning-brief.webp';
+import coachingShot from '../assets/coachone/dashboard-home.webp';
 
 const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -16,7 +18,7 @@ const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'A4vZc8WfH
 // Google Ads "Submit lead form" conversion (conversion ID / label).
 const LEAD_CONVERSION = 'AW-18339761180/xvhlCP2iqcwdEJyYiqlE';
 
-const INPUT = 'w-full bg-white border border-gray-300 px-3.5 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#01696f]/30 focus:border-[#01696f] transition-colors text-gray-900 placeholder-gray-400 text-sm';
+const INPUT = 'w-full bg-white border border-gray-300 px-3.5 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#01696f]/30 focus:border-[#01696f] transition-colors text-gray-900 placeholder-gray-400 text-base';
 const LABEL = 'block text-sm font-bold text-[#032b2e] mb-1.5';
 
 // The two kinds of customer the demo is for. The page opens on schools (what the prerendered page says, and where the Google Ads send people)
@@ -36,6 +38,11 @@ const AUDIENCES = {
             'A rollout plan for your teachers, if you want to go ahead'
         ],
         footnote: 'Prefer to test first? Ask us for a free pilot on your own batch papers.',
+        shot: {
+            src: coachingShot,
+            alt: 'CoachOne dashboard for an institute showing collected fees, pending fees, active students, running batches, and alerts',
+            caption: 'The CoachOne dashboard for an institute.'
+        },
         formTitle: 'Tell us about your institute',
         formLede: 'We will tailor the demo to your streams and batch schedule.',
         nameLabel: 'Institute Name',
@@ -61,6 +68,11 @@ const AUDIENCES = {
             'A quote for your number of students and the modules you want'
         ],
         footnote: 'Want to start small? Tell us which module you would try first, such as attendance or fees.',
+        shot: {
+            src: schoolShot,
+            alt: 'CoachOne morning brief for a school: a period with no cover, marks sheets that are late, and fees collected yesterday',
+            caption: 'The morning brief, shown on a demo school.'
+        },
         // On phones the form comes before the page heading, so it leads with the offer; on wider screens the heading beside it already says so.
         formTitle: 'Book a free 20-minute demo',
         formTitleWide: 'Tell us about your school',
@@ -105,7 +117,10 @@ const rememberPhone = (phone) => {
         // storage may be blocked
     }
 };
-const REPEAT_NOTE = 'We already have a demo request from this mobile number. Our team will call you on it within 24 hours, so there is no need to send it again.';
+const PHONE_MESSAGE = 'Enter a 10-digit mobile number, like 98765 43210.';
+// What survives switching between the school and institute forms. The student band differs per audience, so it is not carried.
+const NO_CARRY = { from_name: '', phone: '', institute_name: '' };
+const REPEAT_NOTE ='We already have a demo request from this mobile number. Our team will call you on it within 24 hours, so there is no need to send it again.';
 const GOVT_NOTE = 'Thank you for your interest. CoachOne for Schools is built for private schools, so we are not able to book a demo for a government school.';
 
 
@@ -176,6 +191,9 @@ export default function BookDemo() {
     const [message, setMessage] = useState('');
     const [sentPhone, setSentPhone] = useState('');
     const [whatsappSent, setWhatsappSent] = useState(false);
+    const [carried, setCarried] = useState(NO_CARRY);
+    const [formVersion, setFormVersion] = useState(0);
+    const messageRef = useRef(null);
     // Set on the first tap, before React re-renders, so a quick second tap cannot send a second request.
     const sending = useRef(false);
 
@@ -189,10 +207,25 @@ export default function BookDemo() {
     const picked = plan && !plan.pilot ? plan : null;
 
     const pick = (next) => {
+        if (next === audience) return;
+        // The form remounts for the other audience, so keep what was already typed in the fields both forms share.
+        if (formRef.current) {
+            const typed = new FormData(formRef.current);
+            setCarried({
+                from_name: String(typed.get('from_name') || ''),
+                phone: String(typed.get('phone') || ''),
+                institute_name: String(typed.get('institute_name') || '')
+            });
+        }
         setChoice(next);
         setStatus('idle');
         setMessage('');
     };
+
+    // A failed send puts the reason under the button; move focus to it so it is read out and in view.
+    useEffect(() => {
+        if (status === 'error') messageRef.current?.focus();
+    }, [status, message]);
 
     const handleSubmit = async (event) => {
         event.preventDefault();
@@ -272,7 +305,8 @@ export default function BookDemo() {
             setSentPhone(String(data.phone || '').trim());
             setWhatsappSent(Boolean(saved?.whatsappSent));
             setStatus('success');
-            formRef.current?.reset();
+            setCarried(NO_CARRY);
+            setFormVersion((version) => version + 1);
         } catch (error) {
             console.error('Demo request submission failed:', error);
             sending.current = false;
@@ -304,10 +338,10 @@ export default function BookDemo() {
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
                         <div className="lg:col-span-5 order-2 lg:order-none">
                             <p className="co-note text-xl text-[#ffd84d] mb-3 inline-block co-fade">{copy.eyebrow}</p>
-                            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.05] co-fade" style={{ '--d': '100ms' }}>
+                            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.05] text-balance co-fade" style={{ '--d': '100ms' }}>
                                 {copy.title}
                             </h1>
-                            <p className="font-body text-lg text-teal-50/90 mt-6 max-w-md leading-relaxed co-fade" style={{ '--d': '250ms' }}>
+                            <p className="font-body text-lg text-teal-50/90 mt-6 max-w-md leading-relaxed text-pretty co-fade" style={{ '--d': '250ms' }}>
                                 {copy.lede}
                             </p>
 
@@ -323,6 +357,19 @@ export default function BookDemo() {
                             <p className="mt-8 text-sm text-teal-100/75 co-fade" style={{ '--d': '550ms' }}>
                                 {copy.footnote}
                             </p>
+
+                            <figure className="mt-10 co-fade" style={{ '--d': '700ms' }}>
+                                <img
+                                    src={copy.shot.src}
+                                    alt={copy.shot.alt}
+                                    width="2000"
+                                    height="1250"
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="block w-full h-auto rounded-xl border border-white/15 shadow-xl shadow-black/25"
+                                />
+                                <figcaption className="mt-2.5 text-sm text-teal-100/75">{copy.shot.caption}</figcaption>
+                            </figure>
                         </div>
 
                         <div className="lg:col-span-7 co-rise order-1 lg:order-none">
@@ -341,7 +388,7 @@ export default function BookDemo() {
                                     ))}
                                 </div>
 
-                                <h2 className="font-display text-2xl sm:text-3xl text-[#032b2e] mb-1">
+                                <h2 className="font-display text-2xl sm:text-3xl text-[#032b2e] mb-1 text-balance">
                                     {copy.formTitleWide ? (
                                         <>
                                             <span className="lg:hidden">{copy.formTitle}</span>
@@ -351,7 +398,7 @@ export default function BookDemo() {
                                 </h2>
                                 <p className="text-sm text-gray-600 mb-6">{copy.formLede}</p>
 
-                                <form key={`${audience}${picked ? '-plan' : ''}`} ref={formRef} onSubmit={handleSubmit} className="space-y-5">
+                                <form key={`${audience}-${formVersion}${picked ? '-plan' : ''}`} ref={formRef} onSubmit={handleSubmit} className="space-y-5">
                                     <input type="hidden" name="form_name" value={copy.formName} />
                                     <input type="hidden" name="to_name" value="Anmol" />
                                     <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
@@ -372,7 +419,7 @@ export default function BookDemo() {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div>
                                             <label htmlFor="from_name" className={LABEL}>Full Name</label>
-                                            <input id="from_name" name="from_name" type="text" autoComplete="name" required className={INPUT} />
+                                            <input id="from_name" name="from_name" type="text" autoComplete="name" defaultValue={carried.from_name} required className={INPUT} />
                                         </div>
                                         <div>
                                             <label htmlFor="phone" className={LABEL}>Mobile Number</label>
@@ -382,30 +429,34 @@ export default function BookDemo() {
                                                 type="tel"
                                                 inputMode="tel"
                                                 autoComplete="tel"
+                                                defaultValue={carried.phone}
                                                 pattern="(\+91[\s\-]?)?[6-9][0-9]{4}[\s\-]?[0-9]{5}"
-                                                title="Enter a 10-digit mobile number, with or without +91"
+                                                aria-describedby="phone-hint"
+                                                onInvalid={(event) => event.currentTarget.setCustomValidity(event.currentTarget.validity.valueMissing ? '' : PHONE_MESSAGE)}
+                                                onInput={(event) => event.currentTarget.setCustomValidity('')}
                                                 required
                                                 className={INPUT}
                                             />
+                                            <p id="phone-hint" className="mt-1.5 text-[13px] leading-snug text-gray-600">10 digits, with or without +91.</p>
                                         </div>
                                     </div>
 
                                     <div>
                                         <label htmlFor="institute_name" className={LABEL}>{copy.nameLabel}</label>
-                                        <input id="institute_name" name="institute_name" type="text" autoComplete="organization" required className={INPUT} />
+                                        <input id="institute_name" name="institute_name" type="text" autoComplete="organization" defaultValue={carried.institute_name} required className={INPUT} />
                                     </div>
 
                                     {isSchool && (
                                         <fieldset>
                                             <legend className={LABEL}>I am</legend>
-                                            <div className="flex flex-wrap gap-2.5">
+                                            <div className="grid grid-cols-3 gap-2.5">
                                                 {ROLES.map((role) => {
                                                     const roleId = `role-${role.toLowerCase()}`;
                                                     return (
                                                         <label
                                                             key={role}
                                                             htmlFor={roleId}
-                                                            className="inline-flex items-center gap-2 min-h-[48px] px-3.5 py-2 rounded-xl border border-gray-300 bg-white text-sm font-medium text-[#032b2e] cursor-pointer transition-colors hover:border-[#01696f]/50 has-[:checked]:border-[#01696f] has-[:checked]:bg-[#eef6f5] has-[:checked]:font-bold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#01696f]"
+                                                            className="flex items-center justify-center min-h-[48px] px-2 py-2 rounded-xl border border-gray-300 bg-white text-sm font-semibold text-[#032b2e] text-center cursor-pointer transition-colors hover:border-[#01696f]/50 has-[:checked]:border-[#01696f] has-[:checked]:bg-[#01696f] has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#01696f]"
                                                         >
                                                             <input
                                                                 id={roleId}
@@ -413,7 +464,7 @@ export default function BookDemo() {
                                                                 name="role"
                                                                 value={role}
                                                                 required
-                                                                className="h-4 w-4 shrink-0 accent-[#01696f] focus:outline-none"
+                                                                className="sr-only"
                                                             />
                                                             <span>{role}</span>
                                                         </label>
@@ -451,18 +502,23 @@ export default function BookDemo() {
 
                                     {message && (
                                         <div
-                                            className={`p-3 rounded-xl text-center text-xs font-semibold ${status === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : status === 'blocked' ? 'bg-[#eef6f5] text-[#032b2e] border border-[#01696f]/30' : 'bg-rose-50 text-rose-800 border border-rose-200'}`}
-                                            role="status"
+                                            ref={messageRef}
+                                            tabIndex={-1}
+                                            className={`p-3 rounded-xl text-center text-sm font-semibold focus:outline-none ${status === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : status === 'blocked' ? 'bg-[#eef6f5] text-[#032b2e] border border-[#01696f]/30' : 'bg-rose-50 text-rose-800 border border-rose-200'}`}
+                                            role={status === 'error' ? 'alert' : 'status'}
                                         >
                                             {message}
                                         </div>
                                     )}
 
-                                    <div className="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-gray-500 text-center">
-                                        <span>✓ Free 20-min session</span>
-                                        <span>✓ Over Zoom or Google Meet</span>
-                                        <span>✓ We reply within 24 hours</span>
-                                    </div>
+                                    <ul className="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[13px] text-gray-600 text-center">
+                                        {['Free 20-min session', 'Over Zoom or Google Meet', 'We reply within 24 hours'].map((item) => (
+                                            <li key={item} className="inline-flex items-center gap-1.5">
+                                                <Check className="w-3.5 h-3.5 text-[#01696f]" aria-hidden="true" />
+                                                {item}
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </form>
                             </div>
                         </div>
