@@ -264,7 +264,7 @@ export default function PrivacyPolicy() {
                                 </div>
                             </section>
 
-                            <p className="text-sm text-gray-400 mt-8 text-center italic">© 2026 Enevor Labs Pvt. Ltd. All rights reserved.</p>
+                            <p className="text-sm text-gray-400 mt-8 text-center italic">© {new Date().getFullYear()} Enevor Labs Pvt. Ltd. All rights reserved.</p>
                         </div>
                     )}
 
@@ -514,7 +514,7 @@ export default function PrivacyPolicy() {
                                 </div>
                             </section>
 
-                            <p className="text-sm text-gray-400 mt-8 text-center italic">© 2026 Enevor Labs Pvt. Ltd. All rights reserved.</p>
+                            <p className="text-sm text-gray-400 mt-8 text-center italic">© {new Date().getFullYear()} Enevor Labs Pvt. Ltd. All rights reserved.</p>
                         </div>
                     )}
                 </div>
